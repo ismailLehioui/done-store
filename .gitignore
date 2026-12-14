@@ -1,0 +1,42 @@
+# Dependencies
+node_modules/
+.pnp
+.pnp.js
+
+# Test output
+coverage/
+
+# Next.js
+client/.next/
+client/out/
+client/next-env.d.ts
+
+# Build output
+client/build/
+api/dist/
+
+# Prisma
+api/prisma/migrations/
+
+# Environment files and credentials
+.env
+.env*.local
+client/src/assets/client_secret_*.json
+*.pem
+
+# Vercel
+.vercel/
+
+# Debug logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# TypeScript
+*.tsbuildinfo
+
+# Operating system files
+.DS_Store
+
+# Modernization runtime-generated hooks
+.github/modernize/.runtime/agent-hooks/*

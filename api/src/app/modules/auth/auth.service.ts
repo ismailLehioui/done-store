@@ -1,0 +1,118 @@
+import { User } from '@prisma/client';
+import prisma from "../../../shared/prisma";
+import ApiError from "../../errors/apiError";
+import httpStatus from "http-status";
+import bcrypt from 'bcrypt';
+import { JwtHelpers } from "../../../helpers/jwtHelpers";
+import { ILoginResponse, IProps } from "./auth.interface";
+import { CloudinaryHelper } from '../../../helpers/uploadHelper';
+import { Request } from 'express';
+import { ICloudinaryResponse, IUpload } from '../../../interfaces/file';
+import { OAuth2Client } from 'google-auth-library';
+import config from '../../../config';
+import crypto from 'crypto';
+
+const LoginUser = async (user: IProps): Promise<ILoginResponse> => {
+    const { email: IEmail } = user;
+    const isUserExist = await prisma.user.findUnique({
+        where: {
+            email: IEmail,
+        }
+    })
+    if (!isUserExist) {
+        throw new ApiError(httpStatus.NOT_FOUND, 'User is not Found !!');
+    }
+
+    const isPassMatched = await bcrypt.compare(user.password, isUserExist.password);
+
+    const { email, role, id, profileImg } = isUserExist
+    if (isUserExist && !isPassMatched) {
+        throw new ApiError(httpStatus.NOT_FOUND, 'Password is not mathced !!');
+    }
+    const accessToken = JwtHelpers.createAccessToken(
+        { email, role, id, profileImg }
+    )
+    return { accessToken, user: {email, role, id, profileImg} }
+}
+
+const SignUpUser = async (req: Request): Promise<User | null> => {
+    let user: User = JSON.parse(req.body.data)
+    const file = req.file as IUpload;
+    if(file){
+        const uploadImage: ICloudinaryResponse = await CloudinaryHelper.uploadFile(file);
+        if (uploadImage) {
+            user.profileImg = uploadImage.secure_url;
+        }else{
+            throw new ApiError(httpStatus.EXPECTATION_FAILED, 'Failed to upload image')
+        }
+    }
+
+    const { password } = user;
+    if (password) {
+        user.password = await bcrypt.hashSync(password, 12)
+    }
+    const result = await prisma.user.create({
+        data: user
+    })
+    return result;
+}
+
+const LoginWithGoogle = async (credential: string): Promise<ILoginResponse> => {
+    if (!credential) {
+        throw new ApiError(httpStatus.BAD_REQUEST, 'Google credential is required');
+    }
+
+    const client = new OAuth2Client(config.google.clientId);
+    const ticket = await client.verifyIdToken({
+        idToken: credential,
+        audience: config.google.clientId,
+    });
+    const payload = ticket.getPayload();
+
+    if (!payload?.email || !payload.email_verified) {
+        throw new ApiError(httpStatus.UNAUTHORIZED, 'Google account email is not verified');
+    }
+
+    let user = await prisma.user.findUnique({
+        where: { email: payload.email },
+    });
+
+    if (!user) {
+        const randomPassword = await bcrypt.hash(
+            `google-${payload.sub}-${crypto.randomUUID()}`,
+            12
+        );
+        user = await prisma.user.create({
+            data: {
+                name: payload.name || payload.email.split('@')[0],
+                email: payload.email,
+                password: randomPassword,
+                role: 'customer',
+                profileImg: payload.picture || null,
+            },
+        });
+    }
+
+    const accessToken = JwtHelpers.createAccessToken({
+        email: user.email,
+        role: user.role,
+        id: user.id,
+        profileImg: user.profileImg,
+    });
+
+    return {
+        accessToken,
+        user: {
+            email: user.email,
+            role: user.role,
+            id: user.id,
+            profileImg: user.profileImg,
+        },
+    };
+}
+
+export const AuthService = {
+    LoginUser,
+    SignUpUser,
+    LoginWithGoogle
+}
