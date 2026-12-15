@@ -1,6 +1,6 @@
 .section {
     margin: 88px 0;
-    background: #fff;
+    background: linear-gradient(180deg, #f8f8f8 0%, #fff 100%);
     padding: 72px 0;
 }
 
@@ -10,10 +10,15 @@
 
 .sectionHeader {
     display: flex;
-    align-items: flex-end;
-    justify-content: space-between;
-    gap: 24px;
+    align-items: center;
+    flex-direction: column;
+    gap: 18px;
     margin-bottom: 34px;
+    text-align: center;
+}
+
+.sectionHeader > div {
+    max-width: 680px;
 }
 
 .eyebrow {
@@ -54,6 +59,7 @@
 }
 
 .allArticlesLink {
+    align-self: center;
     min-height: 42px;
     flex: 0 0 auto;
     justify-content: center;
@@ -274,8 +280,6 @@
     }
 
     .sectionHeader {
-        align-items: flex-start;
-        flex-direction: column;
         margin-bottom: 25px;
     }
 
