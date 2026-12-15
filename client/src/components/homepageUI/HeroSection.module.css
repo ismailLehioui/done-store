@@ -1,0 +1,169 @@
+.hero {
+    position: relative;
+    isolation: isolate;
+    display: flex;
+    align-items: center;
+    min-height: clamp(31rem, 56vw, 42rem);
+    overflow: hidden;
+    color: #fff;
+    background: #111;
+}
+
+.background {
+    z-index: -2;
+    object-fit: cover;
+    object-position: center 48%;
+}
+
+.overlay {
+    position: absolute;
+    z-index: -1;
+    inset: 0;
+    background:
+        linear-gradient(90deg, rgb(12 13 15 / 94%) 0%, rgb(12 13 15 / 82%) 47%, rgb(12 13 15 / 24%) 100%),
+        linear-gradient(0deg, rgb(12 13 15 / 35%), transparent 55%);
+}
+
+.container {
+    width: min(calc(100% - 3rem), 1160px);
+    margin: 0 auto;
+    padding: 5rem 0;
+}
+
+.content {
+    max-width: 760px;
+}
+
+.eyebrow {
+    margin: 0 0 1rem;
+    color: #ffc400;
+    font-size: 0.82rem;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+}
+
+.title {
+    max-width: 760px;
+    margin: 0;
+    font-size: clamp(2.8rem, 6.5vw, 5.2rem);
+    font-weight: 700;
+    line-height: 1.02;
+    letter-spacing: -0.035em;
+}
+
+.title span {
+    display: block;
+    color: #ffc400;
+}
+
+.description {
+    max-width: 620px;
+    margin: 1.5rem 0 0;
+    color: rgb(255 255 255 / 84%);
+    font-size: clamp(1rem, 1.6vw, 1.2rem);
+    line-height: 1.7;
+}
+
+.actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.85rem;
+    margin-top: 2rem;
+}
+
+.primaryAction,
+.secondaryAction {
+    display: inline-flex;
+    min-height: 3.25rem;
+    align-items: center;
+    justify-content: center;
+    gap: 0.7rem;
+    padding: 0.8rem 1.2rem;
+    border: 1px solid transparent;
+    border-radius: 0.55rem;
+    font-weight: 700;
+    transition: transform 160ms ease, background-color 160ms ease, border-color 160ms ease;
+}
+
+.primaryAction {
+    color: #111;
+    background: #ffc400;
+}
+
+.primaryAction:hover {
+    color: #111;
+    background: #ffd43b;
+    transform: translateY(-2px);
+}
+
+.secondaryAction {
+    color: #fff;
+    border-color: rgb(255 255 255 / 45%);
+    background: rgb(17 17 17 / 25%);
+}
+
+.secondaryAction:hover {
+    color: #fff;
+    border-color: #ffc400;
+    background: rgb(17 17 17 / 65%);
+}
+
+.phoneLink {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+    margin-top: 1.6rem;
+    color: rgb(255 255 255 / 82%);
+    font-size: 0.95rem;
+}
+
+.phoneLink strong {
+    color: #ffc400;
+}
+
+.phoneLink:hover {
+    color: #fff;
+}
+
+@media (max-width: 700px) {
+    .hero {
+        min-height: 36rem;
+    }
+
+    .background {
+        object-position: 58% center;
+    }
+
+    .overlay {
+        background:
+            linear-gradient(90deg, rgb(12 13 15 / 88%), rgb(12 13 15 / 66%)),
+            linear-gradient(0deg, rgb(12 13 15 / 40%), transparent);
+    }
+
+    .container {
+        width: min(calc(100% - 2rem), 1160px);
+        padding: 4rem 0;
+    }
+
+    .title {
+        font-size: clamp(2.6rem, 11vw, 4rem);
+    }
+
+    .actions {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    .primaryAction,
+    .secondaryAction {
+        width: 100%;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .primaryAction,
+    .secondaryAction {
+        transition: none;
+    }
+}

@@ -4,7 +4,7 @@ import { Metadata } from "next";
 
 export const metadata: Metadata = {
   title: 'DONE TECH | Vente et réparation',
-  description: 'Bienvenue chez DONE TECH',
+  description: 'Vente, échange, accessoires et réparation de smartphones, tablettes, PC et Mac chez DONE TECH.',
 }
 
 export default function Home() {

@@ -1,78 +1,59 @@
-import Image from "next/image"
-import pImage from '@/assets/homepage/phone repair.png';
+import { ArrowRightOutlined, CheckCircleFilled } from '@ant-design/icons';
+import Image from 'next/image';
+import Link from 'next/link';
+import repairImage from '@/assets/homepage/phone repair.png';
+import styles from './IntroPage.module.css';
 
-const IntroPage = () => {
-    return (
-        <div className="mx-5" style={{ marginTop: '7.5rem', marginBottom: '7rem' }}>
-            <div className="row container justify-content-center mx-auto">
-                <div className="col-5">
-                    <Image src={pImage} className="w-100 h-100" alt="Image" />
-                </div>
-                <div className="col-7">
-                    <h2 className="text-bold mb-3">BIENVENUE CHEZ <span className="text-secondary">DONE TECH</span>
-                    </h2>
-                    <p className="text-black mb-4">
-                        Votre spécialiste local pour l’achat, l’échange, les accessoires et la réparation de smartphones, tablettes, ordinateurs PC et Mac.
-                    </p>
+const highlights = [
+    'Smartphones, tablettes, PC et Mac',
+    'Vente, échange et accessoires',
+    'Une équipe à votre écoute',
+];
 
-                    <div className="row container rounded py-4" style={{background:'#fff4c4'}}>
-                        <div className="col-6 mb-4">
-                            <div className="d-flex gap-3">
-                                <div className="bg-secondary p-2 rounded-circle d-flex align-items-center" style={{ height: "70px", width: "70px" }}>
-                                    <i className="ri-time-line text-white" style={{ fontSize: "3.5rem" }}></i>
-                                </div>
-                                <div>
-                                    <h4 className="mb-0">Life Time Warrenty</h4>
-                                    <p className="form-text text-black">
-                                        Lorem ipsum dolor sit amet, consectetur adipisicing elit. Molestias non nulla placeat, odio, qui dicta alias.
-                                    </p>
-                                </div>
-                            </div>
-                        </div>
-                        <div className="col-6 mb-4">
-                            <div className="d-flex gap-3">
-                                <div className="bg-secondary p-2 rounded-circle d-flex align-items-center" style={{ height: "70px", width: "70px" }}>
-                                    <i className="ri-price-tag-line text-white" style={{ fontSize: "3rem" }}></i>
-                                </div>
-                                <div>
-                                    <h4 className="mb-0">Low Cost Services</h4>
-                                    <p className="form-text text-black">
-                                        Lorem ipsum dolor sit amet, consectetur adipisicing elit. Molestias non nulla placeat, odio, qui dicta alias.
-                                    </p>
-                                </div>
-                            </div>
-                        </div>
-                        <div className="col-6">
-                            <div className="d-flex gap-3">
-                                <div className="bg-secondary p-2 rounded-circle d-flex align-items-center" style={{ height: "70px", width: "70px" }}>
-                                    <i className="ri-truck-line text-white" style={{ fontSize: "3.5rem" }}></i>
-                                </div>
-                                <div>
-                                    <h4 className="mb-0">Fast Delivery</h4>
-                                    <p className="form-text text-black">
-                                        Lorem ipsum dolor sit amet, consectetur adipisicing elit. Molestias non nulla placeat, odio, qui dicta alias.
-                                    </p>
-                                </div>
-                            </div>
-                        </div>
-                        <div className="col-6">
-                            <div className="d-flex gap-3">
-                                <div className="bg-secondary p-2 rounded-circle d-flex align-items-center" style={{ height: "70px", width: "70px" }}>
-                                    <i className="ri-customer-service-2-line text-white" style={{ fontSize: "3.5rem" }}></i>
-                                </div>
-                                <div>
-                                    <h4>24/7 Live Support</h4>
-                                    <p className="form-text text-black">
-                                        Lorem ipsum dolor sit amet, consectetur adipisicing elit. Molestias non nulla placeat, odio, qui dicta alias.
-                                    </p>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
+const IntroPage = () => (
+    <section className={styles.section} aria-labelledby="welcome-title">
+        <div className={styles.container}>
+            <div className={styles.imagePanel}>
+                <Image
+                    src={repairImage}
+                    alt="Technicien réparant un smartphone"
+                    fill
+                    sizes="(max-width: 800px) 100vw, 50vw"
+                    className={styles.image}
+                />
+                <div className={styles.imageCaption}>
+                    <span className={styles.captionDot} />
+                    <span>DONE TECH · Vente & réparation</span>
                 </div>
             </div>
-        </div>
-    )
-}
 
-export default IntroPage
+            <div className={styles.content}>
+                <span className={styles.eyebrow}>Bienvenue chez DONE TECH</span>
+                <h2 id="welcome-title">
+                    La technologie, <span>en toute simplicité.</span>
+                </h2>
+                <p className={styles.description}>
+                    Besoin d’un nouvel appareil, d’un accessoire ou d’aide pour une
+                    réparation ? DONE TECH vous accompagne avec des solutions adaptées
+                    à votre quotidien.
+                </p>
+
+                <ul className={styles.highlights}>
+                    {highlights.map((highlight) => (
+                        <li key={highlight}>
+                            <CheckCircleFilled aria-hidden="true" />
+                            {highlight}
+                        </li>
+                    ))}
+                </ul>
+
+                <Link href="/about" className={styles.aboutLink}>
+                    En savoir plus sur DONE TECH
+                    <ArrowRightOutlined aria-hidden="true" />
+                </Link>
+            </div>
+        </div>
+    </section>
+);
+
+export default IntroPage;

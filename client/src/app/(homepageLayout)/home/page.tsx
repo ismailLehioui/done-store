@@ -1,5 +1,4 @@
 import Blog from "@/components/homepageUI/Blog";
-import HappyClient from "@/components/homepageUI/HappyClient";
 import HeroSection from "@/components/homepageUI/HeroSection";
 import IntroPage from "@/components/homepageUI/IntroPage";
 import NeedContact from "@/components/homepageUI/NeedContact";
@@ -9,16 +8,15 @@ import Testimonial from "@/components/homepageUI/Testimonial";
 
 const HomePage = () => {
   return (
-    <div>
+    <main>
       <HeroSection />
       <ServiceHeading />
-      <OurService/>
       <IntroPage />
-      <HappyClient />
+      <OurService />
       <NeedContact />
       <Testimonial />
       <Blog />
-    </div>
+    </main>
   )
 }
 

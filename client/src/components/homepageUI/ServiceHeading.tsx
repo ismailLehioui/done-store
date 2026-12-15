@@ -1,53 +1,48 @@
-import Image from "next/image";
-import dImage from '@/assets/homepage/daignostic.png';
-import helloImpage from '@/assets/homepage/hellow.png';
-import leptopImage from '@/assets/homepage/leptop.png';
+import {
+    ArrowRightOutlined,
+    CustomerServiceOutlined,
+    ShoppingOutlined,
+    ToolOutlined,
+} from '@ant-design/icons';
+import Link from 'next/link';
+import styles from './ServiceHeading.module.css';
 
-const ServiceHeading = () => {
-    return (
-        <div className="mb-5 mx-5 d-flex justify-content-center" style={{ marginTop: "-5rem" }}>
-            <div className="row">
-                <div className="col" style={{maxWidth:'22rem'}}>
-                    <div className="card shadow text-center rounded bg-secondary border-0">
-                        <div className="rounded-top bg-white rounded-top">
-                            <Image src={dImage} className="" width={220} alt="Fissure in Sandstone" />
-                        </div>
-                        <div className="card-body">
-                            <h5 className="card-title text-white">FREE DIAGNOSTICS.</h5>
-                            <p className="card-text text-white" style={{fontSize:'0.9rem'}}>Some quick example text to build on the card title and make up the bulk of the cards content.lorem10  the bulk of the cards content.lorem10  the bulk of the cards content.lorem10  the bulk of the cards content.lorem10</p>
-                            <a href="/" className="btn btn-primary w-50">Read More</a>
-                        </div>
-                    </div>
-                </div>
+const shortcuts = [
+    {
+        title: 'Vente & échange',
+        description: 'Choisissez votre prochain appareil.',
+        href: '/products',
+        icon: <ShoppingOutlined aria-hidden="true" />,
+    },
+    {
+        title: 'Réparation',
+        description: 'Parlons du problème rencontré.',
+        href: '/get-appointment',
+        icon: <ToolOutlined aria-hidden="true" />,
+    },
+    {
+        title: 'Conseil en boutique',
+        description: 'Contactez DONE TECH directement.',
+        href: '/contact',
+        icon: <CustomerServiceOutlined aria-hidden="true" />,
+    },
+];
 
-                <div className="col" style={{maxWidth:'22rem'}}>
-                    <div className="card shadow text-center rounded bg-secondary border-0">
-                        <div className="rounded-top bg-white rounded-top">
-                            <Image src={helloImpage} className="" width={220} alt="Fissure in Sandstone" />
-                        </div>
-                        <div className="card-body">
-                            <h5 className="card-title text-white">ONLINE HELP.</h5>
-                            <p className="card-text text-white" style={{fontSize:'0.9rem'}}>Some quick example text to build on the card title and make up the bulk of the cards content.lorem10  the bulk of the cards content.lorem10  the bulk of the cards content.lorem10  the bulk of the cards content.lorem10</p>
-                            <a href="/" className="btn btn-primary w-50">Read More</a>
-                        </div>
-                    </div>
-                </div>
-
-                <div className="col" style={{maxWidth:'22rem'}}>
-                    <div className="card shadow text-center rounded bg-secondary border-0">
-                        <div className="rounded-top bg-white rounded-top">
-                            <Image src={leptopImage} className="" width={220} alt="Fissure in Sandstone" />
-                        </div>
-                        <div className="card-body">
-                            <h5 className="card-title text-white">PROFESSIONAL REPAIR.</h5>
-                            <p className="card-text text-white" style={{fontSize:'0.9rem'}}>Some quick example text to build on the card title and make up the bulk of the cards content.lorem10  the bulk of the cards content.lorem10  the bulk of the cards content.lorem10  the bulk of the cards content.lorem10</p>
-                            <a href="/" className="btn btn-primary w-50">Read More</a>
-                        </div>
-                    </div>
-                </div>
-            </div>
+const ServiceHeading = () => (
+    <section className={styles.section} aria-label="Découvrir les services DONE TECH">
+        <div className={styles.grid}>
+            {shortcuts.map((item) => (
+                <Link href={item.href} className={styles.card} key={item.title}>
+                    <span className={styles.icon}>{item.icon}</span>
+                    <span className={styles.copy}>
+                        <strong>{item.title}</strong>
+                        <span>{item.description}</span>
+                    </span>
+                    <ArrowRightOutlined className={styles.arrow} aria-hidden="true" />
+                </Link>
+            ))}
         </div>
-    )
-}
+    </section>
+);
 
-export default ServiceHeading
+export default ServiceHeading;

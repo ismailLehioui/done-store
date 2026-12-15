@@ -1,4 +1,5 @@
 import Image from "next/image"
+import Link from "next/link"
 import logo from '@/assets/logo.png';
 
 const Footer = () => {
@@ -42,19 +43,19 @@ const Footer = () => {
 
                             <div className="col-md-3 col-lg-2 col-xl-2 mx-auto mt-3">
                                 <h6 className="text-uppercase mb-4 font-weight-bold">
-                                    Useful links
+                                    Liens utiles
                                 </h6>
                                 <p>
-                                    <a className="text-white">Account</a>
+                                    <Link className="text-white" href="/products">Nos produits</Link>
                                 </p>
                                 <p>
-                                    <a className="text-white">Become an Affiliate</a>
+                                    <Link className="text-white" href="/login">Se connecter</Link>
                                 </p>
                                 <p>
-                                    <a className="text-white">Shipping Rates</a>
+                                    <Link className="text-white" href="/signup">Créer un compte</Link>
                                 </p>
                                 <p>
-                                    <a className="text-white">Help</a>
+                                    <Link className="text-white" href="/contact">Besoin d’aide ?</Link>
                                 </p>
                             </div>
 
@@ -62,8 +63,8 @@ const Footer = () => {
 
                             <div className="col-md-4 col-lg-3 col-xl-3 mx-auto mt-3">
                                 <h6 className="text-uppercase mb-4 font-weight-bold">Contact</h6>
-                                <p><i className="fas fa-home mr-3"></i> Yasser Arafet, rond-point mosquée Errahmen</p>
-                                <p><i className="fas fa-phone mr-3"></i> 52 548 570</p>
+                                <p><i className="ri-map-pin-line mr-3" aria-hidden="true"></i> Yasser Arafet, rond-point mosquée Errahmen</p>
+                                <p><i className="ri-phone-line mr-3" aria-hidden="true"></i> <a className="text-white" href="tel:+21652548570">52 548 570</a></p>
                             </div>
                         </div>
                     </section>
