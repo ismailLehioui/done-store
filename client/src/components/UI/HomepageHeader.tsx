@@ -1,7 +1,7 @@
 'use client'
 
 import Image from 'next/image';
-import logo from '@/assets/logo.png';
+import logoDark from '@/assets/logo-dark.png';
 import Link from 'next/link';
 import { Dropdown, MenuProps } from 'antd';
 import { usePathname, useRouter } from 'next/navigation';
@@ -103,9 +103,9 @@ export default function HomepageHeader() {
           onClick={() => setIsMenuOpen(false)}
         >
           <Image
-            src={logo}
-            width={160}
-            height={60}
+            src={logoDark}
+            width={140}
+            height={72}
             alt="DONE TECH"
             priority
             className={styles.logo}
