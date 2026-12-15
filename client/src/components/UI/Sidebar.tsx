@@ -21,7 +21,7 @@ const SideBar = () => {
     const id = userInfo?.id;
     const { data } = useCustomerQuery(id, { skip: !id });
     const pathname = usePathname();
-    const items = sidebarItems(data?.role);
+    const items = useMemo(() => sidebarItems(data?.role), [data?.role]);
     const selectedKey = useMemo(() => {
         const keys = (items ?? [])
             .map((item) => item && "key" in item ? item.key : undefined)
