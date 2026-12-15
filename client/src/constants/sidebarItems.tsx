@@ -1,65 +1,90 @@
 import type { MenuProps } from "antd";
 import Link from "next/link";
 import { USER_ROLE } from "./role";
+import {
+    AppstoreOutlined,
+    CalendarOutlined,
+    DashboardOutlined,
+    FileTextOutlined,
+    ReadOutlined,
+    ShoppingOutlined,
+    StarOutlined,
+    TeamOutlined,
+    ToolOutlined,
+} from "@ant-design/icons";
 
-export const sidebarItems = (role: string) => {
+export const sidebarItems = (role?: string) => {
     const AdminSidebarItems: MenuProps['items'] = [
         {
-            label: <Link href={`/admin/dashboard`}>Dashboard</Link>,
-            key: `dashboard`
+            icon: <DashboardOutlined />,
+            label: <Link href="/admin/dashboard">Tableau de bord</Link>,
+            key: "/admin/dashboard"
         },
         {
-            label: <Link href={`/admin`}>Manage Admin</Link>,
-            key: `/admin/manage`
+            icon: <TeamOutlined />,
+            label: <Link href="/admin">Administrateurs</Link>,
+            key: "/admin"
         },
         {
-            label: <Link href={`/admin/appointments`}>Appointments</Link>,
-            key: `/admin/admin/appointments`
+            icon: <CalendarOutlined />,
+            label: <Link href="/admin/appointments">Rendez-vous</Link>,
+            key: "/admin/appointments"
         },
         {
-            label: <Link href={`/admin/customers`}>Customers</Link>,
-            key: `/admin/customers`
+            icon: <TeamOutlined />,
+            label: <Link href="/admin/customers">Clients</Link>,
+            key: "/admin/customers"
         },
         {
-            label: <Link href={`/admin/order`}>Order</Link>,
-            key: `/admin/order`,
+            icon: <ShoppingOutlined />,
+            label: <Link href="/admin/order">Commandes</Link>,
+            key: "/admin/order",
         },
         {
-            label: <Link href={`/admin/service-request`}>Services</Link>,
-            key: `/admin/service-request`,
+            icon: <ToolOutlined />,
+            label: <Link href="/admin/service-request">Réparations</Link>,
+            key: "/admin/service-request",
         },
         {
-            label: <Link href={`/admin/blog`}>Blog</Link>,
-            key: `/admin/blog`
+            icon: <ReadOutlined />,
+            label: <Link href="/admin/blog">Blog</Link>,
+            key: "/admin/blog"
         },
         {
-            label: <Link href={`/admin/products`}>Produits</Link>,
-            key: `/admin/products`
+            icon: <AppstoreOutlined />,
+            label: <Link href="/admin/products">Produits</Link>,
+            key: "/admin/products"
         },
         {
-            label: <Link href={`/admin/testimonials`}>Reviews</Link>,
-            key: `/admin/testimonials`
+            icon: <StarOutlined />,
+            label: <Link href="/admin/testimonials">Avis clients</Link>,
+            key: "/admin/testimonials"
         },
     ]
 
     const customerItems: MenuProps['items'] = [
         {
-            label: <Link href={`/${role}/service-request`}>Services</Link>,
+            icon: <ToolOutlined />,
+            label: <Link href={`/${role}/service-request`}>Mes réparations</Link>,
             key: `/${role}/service-request`,
         },
         {
-            label: <Link href={`/${role}/order`}>My Order</Link>,
+            icon: <ShoppingOutlined />,
+            label: <Link href={`/${role}/order`}>Mes commandes</Link>,
             key: `/${role}/order`,
         },
         {
-            label: <Link href={`/${role}/appointments`}>My Appointment</Link>,
-            key: `/${role}/appointment`,
+            icon: <CalendarOutlined />,
+            label: <Link href={`/${role}/appointments`}>Mes rendez-vous</Link>,
+            key: `/${role}/appointments`,
         },
         {
-            label: <Link href={`/${role}/testimonials`}>My Reviews</Link>,
+            icon: <FileTextOutlined />,
+            label: <Link href={`/${role}/testimonials`}>Mes avis</Link>,
             key: `/${role}/testimonials`
         },
     ];
     if (role === USER_ROLE.ADMIN || role === USER_ROLE.SUPER_ADMIN) return AdminSidebarItems;
     if (role === USER_ROLE.CUSTOMER) return customerItems;
+    return [];
 }

@@ -1,82 +1,129 @@
 'use client';
 
-import Image from "next/image"
-import Link from "next/link";
-import { useBlogsQuery } from "@/redux/api/blogApi";
+import Image from 'next/image';
+import Link from 'next/link';
 import dayjs from 'dayjs';
-import { truncate } from "@/helpers/truncate";
-import { Empty, message } from 'antd';
-import BlogSkeleton from "../UI/BlogSkeleton";
+import 'dayjs/locale/fr';
+import { Alert, Empty } from 'antd';
+import { ArrowRightOutlined, CalendarOutlined, UserOutlined } from '@ant-design/icons';
+import { useBlogsQuery } from '@/redux/api/blogApi';
+import { truncate } from '@/helpers/truncate';
+import styles from './Blog.module.css';
 
 const Blog = () => {
     const { data, isError, isLoading } = useBlogsQuery({ limit: 3 });
-    const blogData = data?.blogs?.data;
-    let content = null;
-    if (!isLoading && isError) content = <div>{message.error('something went Wrong!')}</div>
-    if (!isLoading && !isError && blogData?.length === 0) content = <Empty />
-    if (!isLoading && !isError && blogData?.length > 0) content =
-        <>
-            {
-                blogData?.map((item: any) => (
-                    <div className="col-md-4 col-sm-12 mb-3" style={{ maxWidth: '18rem' }} key={item?.id}>
-                        <div className="card shadow text-center border-0 rounded-bottom">
-                            {item?.img &&
-                                <div className="flex-column p-0 border-0 d-flex justify-content-center align-items-center" style={{ height: '11rem', overflow: 'hidden' }}>
-                                    <Image src={item?.img} alt="blog Image" width={300} height={300} className="w-100 h-100 rounded-top image-hover object-fit-cover" />
-                                </div>
-                            }
-                            <div className="card-body p-0">
-                                <div className="p-2">
-                                    <Link href={`/blog/${item?.id}`}>
-                                    <h6 className="text-black text-start mb-1 text-primary">{truncate(item?.title, 80)}</h6>
-                                    </Link>
-                                    <div className="d-flex text-start gap-2">
-                                        <div className="d-flex gap-1 text-muted align-items-center justify-content-center">
-                                            <i className="ri-user-3-line"></i>
-                                            <span className="form-text">{item?.user?.name}</span>
-                                        </div>
-                                        <div className="d-flex gap-1 text-muted align-items-center justify-content-center">
-                                            <i className="ri-calendar-line"></i>
-                                            <span className="form-text">{dayjs(item?.createdAt).format('MMM D, YYYY hh:mm A')}</span>
-                                        </div>
-                                    </div>
-                                    <hr className="my-1 p-0" />
-                                </div>
-                                <div className="px-2">
-                                    <p className="form-text text-start">{truncate(item?.description, 180)}</p>
-                                </div>
-                                <div className="mt-1 mb-3 text-start">
-                                    <Link href={`blog/${item?.id}`}>
-                                        <button className="btn btn-link border-0 text-primary">Read More</button>
-                                    </Link>
+    const articles = data?.blogs?.data || [];
+
+    return (
+        <section className={styles.section}>
+            <div className={`container ${styles.container}`}>
+                <header className={styles.sectionHeader}>
+                    <div>
+                        <span className={styles.eyebrow}>Conseils & actualités</span>
+                        <h2 className={styles.title}>Le journal DONE TECH</h2>
+                        <p className={styles.description}>
+                            Nouveautés, conseils pratiques et actualités de la boutique.
+                        </p>
+                    </div>
+                    <Link href="/blog" className={styles.allArticlesLink}>
+                        Toutes les actualités
+                        <ArrowRightOutlined aria-hidden="true" />
+                    </Link>
+                </header>
+
+                {isLoading ? (
+                    <div className={styles.articleGrid} aria-label="Chargement des articles">
+                        {Array.from({ length: 3 }).map((_, index) => (
+                            <div className={styles.skeletonCard} key={index}>
+                                <div className={styles.skeletonImage} />
+                                <div className={styles.skeletonBody}>
+                                    <span className={styles.skeletonLine} />
+                                    <span className={`${styles.skeletonLine} ${styles.skeletonLineShort}`} />
+                                    <span className={styles.skeletonParagraph} />
                                 </div>
                             </div>
-                        </div>
+                        ))}
                     </div>
-                ))
-            }
-        </>
+                ) : isError ? (
+                    <Alert
+                        className={styles.stateMessage}
+                        type="error"
+                        showIcon
+                        message="Les articles ne sont pas disponibles pour le moment."
+                    />
+                ) : articles.length > 0 ? (
+                    <div
+                        className={[
+                            styles.articleGrid,
+                            articles.length === 1 ? styles.singleArticle : '',
+                            articles.length === 2 ? styles.twoArticles : '',
+                        ].filter(Boolean).join(' ')}
+                    >
+                        {articles.map((article: any) => {
+                            const publishedAt =
+                                article.createdAt && dayjs(article.createdAt).isValid()
+                                    ? dayjs(article.createdAt).locale('fr').format('D MMMM YYYY')
+                                    : null;
 
-    if (isLoading) content =
-        <>
-            {Array.from({ length: 3 }).map((_, index) => (
-                <div className="col-4" style={{ maxWidth: '18rem' }} key={index + 55}>
-                    <BlogSkeleton />
-                </div>
-            ))}
-        </>
-    return (
-        <div className="mx-5" style={{ marginTop: "8.5rem", marginBottom: '7rem' }}>
-            <div className="mb-5 text-center">
-                <h3 style={{ fontWeight: "900" }} className="text-center text-uppercase p-0">OUR BLOG</h3>
-                <p className="form-text">Lorem ipsum dolor sit amet consectetur, adipisicing elit. Repellat, mollitia!</p>
+                            return (
+                                <article className={styles.articleCard} key={article.id}>
+                                    <Link
+                                        href={`/blog/${article.id}`}
+                                        className={styles.imageLink}
+                                        aria-label={`Lire l’article : ${article.title}`}
+                                    >
+                                        {article.img ? (
+                                            <Image
+                                                src={article.img}
+                                                alt={article.title || 'Illustration de l’article'}
+                                                fill
+                                                sizes="(max-width: 767px) 100vw, (max-width: 1100px) 50vw, 33vw"
+                                                className={styles.articleImage}
+                                            />
+                                        ) : (
+                                            <span className={styles.imageFallback}>DONE TECH</span>
+                                        )}
+                                        <span className={styles.imageBadge}>Actualité</span>
+                                    </Link>
+
+                                    <div className={styles.articleBody}>
+                                        <div className={styles.articleMeta}>
+                                            {publishedAt && (
+                                                <span>
+                                                    <CalendarOutlined aria-hidden="true" />
+                                                    {publishedAt}
+                                                </span>
+                                            )}
+                                            <span>
+                                                <UserOutlined aria-hidden="true" />
+                                                {article.user?.name || 'DONE TECH'}
+                                            </span>
+                                        </div>
+                                        <h3 className={styles.articleTitle}>
+                                            <Link href={`/blog/${article.id}`}>
+                                                {truncate(article.title, 72)}
+                                            </Link>
+                                        </h3>
+                                        <p className={styles.articleExcerpt}>
+                                            {truncate(article.description, 150)}
+                                        </p>
+                                        <Link href={`/blog/${article.id}`} className={styles.readMore}>
+                                            Lire l’article
+                                            <ArrowRightOutlined aria-hidden="true" />
+                                        </Link>
+                                    </div>
+                                </article>
+                            );
+                        })}
+                    </div>
+                ) : (
+                    <div className={styles.stateMessage}>
+                        <Empty description="Les prochains articles seront bientôt publiés." />
+                    </div>
+                )}
             </div>
-            <div className="container">
-                <div className="row p-5 align-items-center justify-content-center rounded" style={{ background: '#fff4c4' }}>
-                    {content}
-                </div>
-            </div>
-        </div>
-    )
-}
-export default Blog
+        </section>
+    );
+};
+
+export default Blog;

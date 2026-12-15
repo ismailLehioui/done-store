@@ -1,12 +1,17 @@
 "use client";
-import { useState } from "react";
-import { Button, Layout, Menu } from "antd";
+
+import { useMemo, useState } from "react";
+import { Layout, Menu } from "antd";
 import { sidebarItems } from "@/constants/sidebarItems";
 import Image from "next/image";
-import avatar from '@/assets/avatar.jpg';
+import avatar from "@/assets/avatar.jpg";
 import { getUserInfo } from "@/service/auth.service";
 import { useCustomerQuery } from "@/redux/api/customersApi";
 import Link from "next/link";
+import { USER_ROLE } from "@/constants/role";
+import { UserOutlined } from "@ant-design/icons";
+import { usePathname } from "next/navigation";
+import styles from "./Sidebar.module.css";
 
 const { Sider } = Layout;
 
@@ -15,60 +20,82 @@ const SideBar = () => {
     const userInfo = getUserInfo();
     const id = userInfo?.id;
     const { data } = useCustomerQuery(id, { skip: !id });
+    const pathname = usePathname();
+    const items = sidebarItems(data?.role);
+    const selectedKey = useMemo(() => {
+        const keys = (items ?? [])
+            .map((item) => item && "key" in item ? item.key : undefined)
+            .filter((key): key is string => typeof key === "string")
+            .sort((left, right) => right.length - left.length);
+
+        return keys.find((key) => pathname === key || pathname.startsWith(`${key}/`));
+    }, [items, pathname]);
+
+    const isAdmin = data?.role === USER_ROLE.ADMIN || data?.role === USER_ROLE.SUPER_ADMIN;
+    const profileHref = data?.role ? `/${data.role}/view-profile` : "/";
+    const displayName = data?.name || "Mon compte";
+
     return (
         <Sider
             collapsible
             collapsed={collapsed}
-            onCollapse={(value) => setCollapsed(value)}
+            onCollapse={setCollapsed}
             width={280}
-            style={{
-                overflow: "auto",
-                height: "100vh",
-                position: "sticky",
-                left: 0,
-                top: 0,
-                bottom: 0,
-            }}
+            collapsedWidth={76}
+            className={styles.sider}
         >
-            <div className="text-center p-3">
-                <div className="h-100 w-100 border-rounded">
-                    {
-                        data && data?.profileImg ? <Image src={data?.profileImg} width={80} height={80} alt="user image" style={{
-                            borderRadius: '50%',
-                            border: "5px solid #296eb0",
-                            objectFit: "cover"
-                        }}
-                        />
-                        :
-                        <Image src={avatar} width={80} height={80} alt="user image" style={{
-                            borderRadius: '50%',
-                            border: "5px solid #296eb0",
-                            objectFit: "cover"
-                        }}
-                        />
-                    }
-
-                </div>
-                <div className="mt-2">
-                    <h4 className="text-capitalize text-white">{data?.name}</h4>
-                    <p className="text-white">{data?.email}</p>
-                    <div className="gap-2 d-flex">
-                    <Link href={data?.role ? `/${data.role}/view-profile` : "/"} className="shadow">
-                        <Button type="primary" className="bg-secondary">View Profile</Button>
-                    </Link>
-                    <Link href={`/`} className="shadow">
-                        <Button type="primary" className="bg-primary">Back To Home</Button>
-                    </Link>
-                    </div>
-                </div>
+            <div className={styles.brand}>
+                <span className={styles.brandMark}>D</span>
+                {!collapsed && (
+                    <span className={styles.brandText}>
+                        DONE TECH
+                        <small>{isAdmin ? "ESPACE ADMINISTRATION" : "ESPACE CLIENT"}</small>
+                    </span>
+                )}
             </div>
 
-            <Menu
-                theme="dark"
-                defaultSelectedKeys={["1"]}
-                mode="inline"
-                items={sidebarItems(data?.role)}
-            />
+            <div className={`${styles.profile} ${collapsed ? styles.profileCollapsed : ""}`}>
+                <div className={styles.avatarFrame}>
+                    <Image
+                        src={data?.profileImg || avatar}
+                        width={76}
+                        height={76}
+                        alt=""
+                        className={styles.avatar}
+                    />
+                </div>
+                {!collapsed && (
+                    <div className={styles.profileDetails}>
+                        <h2 className={styles.name}>{displayName}</h2>
+                        <p className={styles.email} title={data?.email || undefined}>
+                            {data?.email || "Bienvenue chez DONE TECH"}
+                        </p>
+                        <span className={styles.roleBadge}>
+                            {isAdmin ? "Administrateur" : "Client"}
+                        </span>
+                        <div className={styles.profileActions}>
+                            <Link href={profileHref} className={styles.profileLink}>
+                                <UserOutlined />
+                                <span>Profil</span>
+                            </Link>
+                            <Link href="/" className={styles.homeLink}>
+                                Accueil
+                            </Link>
+                        </div>
+                    </div>
+                )}
+            </div>
+
+            <div className={styles.menuSection}>
+                {!collapsed && <p className={styles.sectionLabel}>MENU PRINCIPAL</p>}
+                <Menu
+                    theme="dark"
+                    mode="inline"
+                    selectedKeys={selectedKey ? [selectedKey] : []}
+                    items={items}
+                    className={styles.menu}
+                />
+            </div>
         </Sider>
     );
 };
