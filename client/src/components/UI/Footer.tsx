@@ -1,99 +1,102 @@
-import Image from "next/image"
-import Link from "next/link"
+import Image from 'next/image';
+import Link from 'next/link';
+import { EnvironmentOutlined, PhoneOutlined } from '@ant-design/icons';
 import logo from '@/assets/logo.png';
+import styles from './Footer.module.css';
 
-const Footer = () => {
-    return (
-        <div className="">
-            <footer className="text-center text-lg-start text-white bg-secondary">
-                <div className="container p-4 pb-0">
-                    <section className="">
-                        <div className="row">
-                            <div className="col-md-3 col-lg-3 col-xl-3 mx-auto mt-3">
-                                <h6 className="text-uppercase mb-2 font-weight-bold">
-                                    DONE TECH
-                                </h6>
-                                <div className="mb-2">
-                                    <Image src={logo} width={140} height={53} alt="DONE TECH" />
-                                </div>
-                                <p>
-                                    Vente, échange, accessoires et réparation de smartphones, tablettes, PC et Mac.
-                                </p>
-                            </div>
+const discoveryLinks = [
+    { label: 'Nos produits', href: '/products' },
+    { label: 'Actualités', href: '/blog' },
+    { label: 'À propos', href: '/about' },
+];
 
-                            <hr className="w-100 clearfix d-md-none" />
+const accountLinks = [
+    { label: 'Se connecter', href: '/login' },
+    { label: 'Créer un compte', href: '/signup' },
+    { label: 'Prendre rendez-vous', href: '/get-appointment' },
+];
 
-                            <div className="col-md-2 col-lg-2 col-xl-2 mx-auto mt-3">
-                                <h6 className="text-uppercase mb-4 font-weight-bold">Services</h6>
-                                <p>
-                                    <a className="text-white" href="/contact">Nous contacter</a>
-                                </p>
-                                <p>
-                                    <a className="text-white" href="/blog">Actualités</a>
-                                </p>
-                                <p>
-                                    <a className="text-white" href="/get-appointment">Prendre rendez-vous</a>
-                                </p>
-                                <p>
-                                    <a className="text-white" href="/about">À propos</a>
-                                </p>
-                            </div>
-
-                            <hr className="w-100 clearfix d-md-none" />
-
-                            <div className="col-md-3 col-lg-2 col-xl-2 mx-auto mt-3">
-                                <h6 className="text-uppercase mb-4 font-weight-bold">
-                                    Liens utiles
-                                </h6>
-                                <p>
-                                    <Link className="text-white" href="/products">Nos produits</Link>
-                                </p>
-                                <p>
-                                    <Link className="text-white" href="/login">Se connecter</Link>
-                                </p>
-                                <p>
-                                    <Link className="text-white" href="/signup">Créer un compte</Link>
-                                </p>
-                                <p>
-                                    <Link className="text-white" href="/contact">Besoin d’aide ?</Link>
-                                </p>
-                            </div>
-
-                            <hr className="w-100 clearfix d-md-none" />
-
-                            <div className="col-md-4 col-lg-3 col-xl-3 mx-auto mt-3">
-                                <h6 className="text-uppercase mb-4 font-weight-bold">Contact</h6>
-                                <p><i className="ri-map-pin-line mr-3" aria-hidden="true"></i> Yasser Arafet, rond-point mosquée Errahmen</p>
-                                <p><i className="ri-phone-line mr-3" aria-hidden="true"></i> <a className="text-white" href="tel:+21652548570">52 548 570</a></p>
-                            </div>
-                        </div>
-                    </section>
-
-                    <hr className="my-3" />
-
-                    <section className="p-3 pt-0">
-                        <div className="row d-flex align-items-center">
-
-                            <div className="col-md-7 col-lg-8 text-center text-md-start">
-                                <div className="p-3">
-                                    © {new Date().getFullYear()} DONE TECH
-                                </div>
-                            </div>
-                            <div className="col-md-5 col-lg-4 ml-lg-0 text-center text-md-end">
-
-                                <a className="btn btn-outline-light btn-floating m-1" href="https://www.facebook.com/DONETECHSAHLOUL" target="_blank" rel="noreferrer" aria-label="Facebook">
-                                    <i className="ri-facebook-fill"></i>
-                                </a>
-
-                                <a className="btn btn-outline-light btn-floating m-1" href="https://www.instagram.com/done_tech_sahloull/" target="_blank" rel="noreferrer" aria-label="Instagram">
-                                    <i className="ri-instagram-line"></i>
-                                </a>
-                            </div>
-                        </div>
-                    </section>
+const Footer = () => (
+    <footer className={styles.footer}>
+        <div className={styles.container}>
+            <div className={styles.main}>
+                <div className={styles.brand}>
+                    <Link href="/" className={styles.logoBox} aria-label="DONE TECH, accueil">
+                        <Image src={logo} width={160} height={64} alt="DONE TECH" />
+                    </Link>
+                    <p>
+                        Vente, échange, accessoires et réparation de smartphones, tablettes,
+                        PC et Mac.
+                    </p>
+                    <strong className={styles.tagline}>
+                        Votre technologie, notre passion !
+                    </strong>
                 </div>
-            </footer>
+
+                <nav className={styles.column} aria-label="Découvrir DONE TECH">
+                    <h2>Découvrir</h2>
+                    <ul>
+                        {discoveryLinks.map((item) => (
+                            <li key={item.href}>
+                                <Link href={item.href}>{item.label}</Link>
+                            </li>
+                        ))}
+                    </ul>
+                </nav>
+
+                <nav className={styles.column} aria-label="Espace client">
+                    <h2>Espace client</h2>
+                    <ul>
+                        {accountLinks.map((item) => (
+                            <li key={item.href}>
+                                <Link href={item.href}>{item.label}</Link>
+                            </li>
+                        ))}
+                    </ul>
+                </nav>
+
+                <div className={styles.column}>
+                    <h2>Nous contacter</h2>
+                    <a
+                        className={styles.contactLink}
+                        href="https://www.google.com/maps/search/?api=1&query=Yasser+Arafet%2C+rond-point+mosqu%C3%A9e+Errahmen"
+                        target="_blank"
+                        rel="noreferrer"
+                    >
+                        <EnvironmentOutlined aria-hidden="true" />
+                        <span>Yasser Arafet, rond-point mosquée Errahmen</span>
+                    </a>
+                    <a className={styles.contactLink} href="tel:+21652548570">
+                        <PhoneOutlined aria-hidden="true" />
+                        <span>+216 52 548 570</span>
+                    </a>
+                    <div className={styles.socialLinks} aria-label="Réseaux sociaux">
+                        <a
+                            href="https://www.facebook.com/DONETECHSAHLOUL"
+                            target="_blank"
+                            rel="noreferrer"
+                            aria-label="Facebook"
+                        >
+                            <i className="ri-facebook-fill" aria-hidden="true" />
+                        </a>
+                        <a
+                            href="https://www.instagram.com/done_tech_sahloull/"
+                            target="_blank"
+                            rel="noreferrer"
+                            aria-label="Instagram"
+                        >
+                            <i className="ri-instagram-line" aria-hidden="true" />
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <div className={styles.bottom}>
+                <span>© {new Date().getFullYear()} DONE TECH. Tous droits réservés.</span>
+                <span>Vente · Réparation · Accessoires</span>
+            </div>
         </div>
-    )
-}
-export default Footer
+    </footer>
+);
+
+export default Footer;
