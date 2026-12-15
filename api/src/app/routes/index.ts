@@ -6,6 +6,7 @@ import { BlogRoutes } from '../modules/blog/blog.route';
 import { ServicesRoutes } from '../modules/service/service.route';
 import { OrderRoutes } from '../modules/orders/order.route';
 import { PaymentRoutes } from '../modules/payment/payment.route';
+import { ProductsRoutes } from '../modules/products/products.route';
 
 const router = express.Router();
 
@@ -17,6 +18,7 @@ const modulesRoutes = [
     { path: '/services', route: ServicesRoutes },
     { path: '/order', route: OrderRoutes },
     { path: '/payment', route: PaymentRoutes },
+    { path: '/products', route: ProductsRoutes },
 ]
 
 modulesRoutes.map((route) => router.use(route.path, route.route))

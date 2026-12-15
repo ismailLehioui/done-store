@@ -33,6 +33,10 @@ export const sidebarItems = (role: string) => {
             key: `/admin/blog`
         },
         {
+            label: <Link href={`/admin/products`}>Produits</Link>,
+            key: `/admin/products`
+        },
+        {
             label: <Link href={`/admin/testimonials`}>Reviews</Link>,
             key: `/admin/testimonials`
         },

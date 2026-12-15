@@ -1,0 +1,256 @@
+.header {
+  position: relative;
+  z-index: 20;
+  background: #111;
+  border-bottom: 1px solid rgba(255, 196, 0, 0.22);
+}
+
+.container {
+  min-height: 82px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 32px;
+}
+
+.brand {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+}
+
+.logo {
+  display: block;
+  width: 160px;
+  height: 60px;
+  object-fit: contain;
+}
+
+.navigation {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: clamp(24px, 3.2vw, 48px);
+}
+
+.links {
+  display: flex;
+  align-items: center;
+  gap: clamp(20px, 2.7vw, 38px);
+  margin: 0;
+  padding: 0;
+}
+
+.navLink {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  min-height: 42px;
+  color: #e7e7e7;
+  font-size: 15px;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+  transition: color 160ms ease;
+}
+
+.navLink::after {
+  position: absolute;
+  right: 0;
+  bottom: 1px;
+  left: 0;
+  height: 2px;
+  background: #ffc400;
+  content: "";
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 160ms ease;
+}
+
+.navLink:hover,
+.navLinkActive {
+  color: #ffc400;
+}
+
+.navLinkActive::after,
+.navLink:hover::after {
+  transform: scaleX(1);
+}
+
+.actions {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 10px;
+}
+
+.loginLink,
+.signupLink,
+.dashboardLink {
+  display: inline-flex;
+  min-height: 42px;
+  align-items: center;
+  justify-content: center;
+  border-radius: 8px;
+  padding: 0 16px;
+  font-size: 14px;
+  font-weight: 600;
+  white-space: nowrap;
+  transition: background-color 160ms ease, color 160ms ease, border-color 160ms ease;
+}
+
+.loginLink {
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  color: #fff;
+}
+
+.loginLink:hover {
+  border-color: #ffc400;
+  color: #ffc400;
+}
+
+.signupLink,
+.dashboardLink {
+  border: 1px solid #ffc400;
+  background: #ffc400;
+  color: #111;
+}
+
+.signupLink:hover,
+.dashboardLink:hover {
+  border-color: #ffd84d;
+  background: #ffd84d;
+  color: #111;
+}
+
+.profileButton {
+  display: inline-flex;
+  width: 42px;
+  height: 42px;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  border-radius: 8px;
+  background: transparent;
+  cursor: pointer;
+  transition: border-color 160ms ease;
+}
+
+.profileButton:hover {
+  border-color: #ffc400;
+}
+
+.profileImage {
+  width: 30px;
+  height: 30px;
+  border: 2px solid #ffc400;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.chevron {
+  width: 7px;
+  height: 7px;
+  margin-top: -4px;
+  border-right: 1.5px solid #eee;
+  border-bottom: 1.5px solid #eee;
+  transform: rotate(45deg);
+}
+
+.logoutButton {
+  border: 0;
+  background: transparent;
+  color: #cf1322;
+  cursor: pointer;
+  font: inherit;
+}
+
+.menuToggle {
+  display: none;
+}
+
+@media (max-width: 900px) {
+  .container {
+    min-height: 76px;
+    gap: 16px;
+  }
+
+  .menuToggle {
+    display: flex;
+    width: 44px;
+    height: 42px;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    border: 1px solid rgba(255, 196, 0, 0.75);
+    border-radius: 8px;
+    background: transparent;
+    cursor: pointer;
+  }
+
+  .menuToggle span {
+    width: 20px;
+    height: 2px;
+    border-radius: 2px;
+    background: #ffc400;
+  }
+
+  .navigation {
+    position: absolute;
+    top: 100%;
+    right: 0;
+    left: 0;
+    display: none;
+    align-items: stretch;
+    gap: 18px;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    background: #111;
+    padding: 16px max(16px, calc((100vw - 720px) / 2));
+    box-shadow: 0 14px 24px rgba(0, 0, 0, 0.22);
+  }
+
+  .navigationOpen {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .links {
+    align-items: stretch;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .navLink {
+    min-height: 44px;
+  }
+
+  .navLink::after {
+    right: auto;
+    width: 28px;
+  }
+
+  .actions {
+    flex-wrap: wrap;
+    padding-top: 12px;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+  }
+}
+
+@media (max-width: 575px) {
+  .container {
+    min-height: 70px;
+  }
+
+  .logo {
+    width: 142px;
+    height: 54px;
+  }
+
+  .navigation {
+    padding-right: 20px;
+    padding-left: 20px;
+  }
+}

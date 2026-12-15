@@ -35,6 +35,7 @@ const FTable = ({
             loading={loading}
             dataSource={dataSource}
             columns={columns}
+            rowKey="id"
             onChange={onTableChange}
             pagination={paginationConfig}
         />

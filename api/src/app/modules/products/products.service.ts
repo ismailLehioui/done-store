@@ -1,0 +1,253 @@
+import { Prisma, Product, ProductCategory } from "@prisma/client";
+import { Request } from "express";
+import httpStatus from "http-status";
+import { CloudinaryHelper } from "../../../helpers/uploadHelper";
+import { IPaginationOtpions } from "../../../interfaces/pagination";
+import prisma from "../../../shared/prisma";
+import ApiError from "../../errors/apiError";
+import {
+    CategoryInput,
+    productInputSchema,
+    ProductInput,
+    ProductQuery,
+    ProductUpdateInput,
+} from "./products.validation";
+
+const toSlug = (value: string) => value
+    .normalize("NFKD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .toLowerCase()
+    .trim()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-|-$/g, "");
+
+const rejectDuplicateKey = async <T>(operation: () => Promise<T>): Promise<T> => {
+    try {
+        return await operation();
+    } catch (error) {
+        if (error instanceof Prisma.PrismaClientKnownRequestError && error.code === "P2002") {
+            throw new ApiError(httpStatus.CONFLICT, "A product or category with this name or slug already exists");
+        }
+        throw error;
+    }
+};
+
+const parseFormData = (value: unknown): unknown => {
+    if (typeof value !== "string") {
+        throw new ApiError(httpStatus.BAD_REQUEST, "Product data is required");
+    }
+
+    try {
+        return JSON.parse(value);
+    } catch {
+        throw new ApiError(httpStatus.BAD_REQUEST, "Product data must be valid JSON");
+    }
+};
+
+const uploadImages = async (files: Express.Multer.File[] = []): Promise<string[]> => {
+    try {
+        const uploaded = await Promise.all(files.map((file) => CloudinaryHelper.uploadFile(file)));
+        return uploaded.map((image) => image.secure_url);
+    } catch {
+        throw new ApiError(httpStatus.EXPECTATION_FAILED, "Failed to upload product images");
+    }
+};
+
+const getCategories = async (activeOnly = true): Promise<ProductCategory[]> => {
+    return prisma.productCategory.findMany({
+        where: activeOnly ? { isActive: true } : undefined,
+        orderBy: { name: "asc" },
+    });
+};
+
+const createCategory = async (data: CategoryInput): Promise<ProductCategory> => {
+    return rejectDuplicateKey(() => prisma.productCategory.create({
+        data: {
+            name: data.name,
+            slug: toSlug(data.slug || data.name),
+            description: data.description || null,
+            isActive: data.isActive ?? true,
+        },
+    }));
+};
+
+const updateCategory = async (id: string, data: Partial<CategoryInput>): Promise<ProductCategory> => {
+    const existing = await prisma.productCategory.findUnique({ where: { id } });
+    if (!existing) throw new ApiError(httpStatus.NOT_FOUND, "Category not found");
+    return rejectDuplicateKey(() => prisma.productCategory.update({
+        where: { id },
+        data: {
+            ...(data.name !== undefined && { name: data.name }),
+            ...(data.slug !== undefined && { slug: toSlug(data.slug || data.name || existing.name) }),
+            ...(data.description !== undefined && { description: data.description || null }),
+            ...(data.isActive !== undefined && { isActive: data.isActive }),
+        },
+    }));
+};
+
+const deleteCategory = async (id: string): Promise<void> => {
+    const productCount = await prisma.product.count({ where: { categoryId: id } });
+    if (productCount > 0) {
+        throw new ApiError(httpStatus.CONFLICT, "Move or delete this category's products before deleting it");
+    }
+    await prisma.productCategory.delete({ where: { id } });
+};
+
+const productWhere = (query: ProductQuery, publicOnly = true): Prisma.ProductWhereInput => {
+    const conditions: Prisma.ProductWhereInput[] = [];
+    if (publicOnly) {
+        conditions.push({ isPublished: true }, { category: { isActive: true } });
+    }
+    else if (query.isPublished) conditions.push({ isPublished: query.isPublished === "true" });
+
+    if (query.searchTerm) {
+        conditions.push({
+            OR: ["name", "brand", "model"].map((field) => ({
+                [field]: { contains: query.searchTerm, mode: "insensitive" },
+            })),
+        });
+    }
+    if (query.category) conditions.push({ category: { slug: query.category } });
+    if (query.condition) conditions.push({ condition: query.condition });
+    if (query.minPrice !== undefined || query.maxPrice !== undefined) {
+        conditions.push({
+            price: {
+                ...(query.minPrice !== undefined && { gte: new Prisma.Decimal(query.minPrice) }),
+                ...(query.maxPrice !== undefined && { lte: new Prisma.Decimal(query.maxPrice) }),
+            },
+        });
+    }
+    if (query.available === "true") conditions.push({ stock: { gt: 0 } });
+    if (query.available === "false") conditions.push({ stock: 0 });
+
+    return { AND: conditions };
+};
+
+const getPublishedProducts = async (query: ProductQuery) => {
+    const where = productWhere(query);
+    const skip = (query.page - 1) * query.limit;
+    const [data, total] = await Promise.all([
+        prisma.product.findMany({
+            where,
+            include: { category: true },
+            skip,
+            take: query.limit,
+            orderBy: { [query.sortBy]: query.sortOrder },
+        }),
+        prisma.product.count({ where }),
+    ]);
+
+    return {
+        data,
+        meta: { page: query.page, limit: query.limit, total },
+    };
+};
+
+const getAdminProducts = async (query: ProductQuery) => {
+    const where = productWhere(query, false);
+    const skip = (query.page - 1) * query.limit;
+    const [data, total] = await Promise.all([
+        prisma.product.findMany({
+            where,
+            include: { category: true },
+            skip,
+            take: query.limit,
+            orderBy: { [query.sortBy]: query.sortOrder },
+        }),
+        prisma.product.count({ where }),
+    ]);
+    return { data, meta: { page: query.page, limit: query.limit, total } };
+};
+
+const getPublishedProduct = async (slug: string): Promise<Product | null> => {
+    return prisma.product.findFirst({
+        where: { slug, isPublished: true },
+        include: { category: true },
+    });
+};
+
+const createProduct = async (req: Request): Promise<Product> => {
+    const parsed = parseProductData(parseFormData(req.body.data));
+    const files = (req.files as Express.Multer.File[] | undefined) || [];
+    if ((parsed.images?.length || 0) + files.length > 8) {
+        throw new ApiError(httpStatus.BAD_REQUEST, "A product can have up to 8 images");
+    }
+    const category = await prisma.productCategory.findUnique({ where: { id: parsed.categoryId } });
+    if (!category || !category.isActive) {
+        throw new ApiError(httpStatus.BAD_REQUEST, "Select an active product category");
+    }
+
+    const images = await uploadImages(files);
+    const { categoryId, images: suppliedImages, ...data } = parsed;
+    return rejectDuplicateKey(() => prisma.product.create({
+        data: {
+            ...data,
+            slug: toSlug(data.slug || data.name),
+            price: new Prisma.Decimal(data.price),
+            category: { connect: { id: categoryId } },
+            images: [...(suppliedImages || []), ...images],
+        },
+    }));
+};
+
+const updateProduct = async (req: Request): Promise<Product> => {
+    const input = parseProductUpdateData(parseFormData(req.body.data));
+    const existing = await prisma.product.findUnique({ where: { id: req.params.id } });
+    if (!existing) throw new ApiError(httpStatus.NOT_FOUND, "Product not found");
+
+    if (input.categoryId) {
+        const category = await prisma.productCategory.findUnique({ where: { id: input.categoryId } });
+        if (!category || !category.isActive) {
+            throw new ApiError(httpStatus.BAD_REQUEST, "Select an active product category");
+        }
+    }
+
+    const files = (req.files as Express.Multer.File[] | undefined) || [];
+    const images = input.images === undefined ? existing.images : input.images;
+    if (images.length + files.length > 8) {
+        throw new ApiError(httpStatus.BAD_REQUEST, "A product can have up to 8 images");
+    }
+    const uploadedImages = await uploadImages(files);
+    const { categoryId, images: _images, ...data } = input;
+
+    return rejectDuplicateKey(() => prisma.product.update({
+        where: { id: req.params.id },
+        data: {
+            ...data,
+            ...(data.slug !== undefined && { slug: toSlug(data.slug || data.name || existing.name) }),
+            ...(data.price !== undefined && { price: new Prisma.Decimal(data.price) }),
+            ...(categoryId !== undefined && { category: { connect: { id: categoryId } } }),
+            images: [...images, ...uploadedImages],
+        },
+    }));
+};
+
+const parseProductData = (value: unknown): ProductInput => {
+    const parsed = productInputSchema.safeParse(value);
+    if (!parsed.success) {
+        throw new ApiError(httpStatus.BAD_REQUEST, parsed.error.issues[0]?.message || "Invalid product data");
+    }
+    return parsed.data;
+};
+
+const parseProductUpdateData = (value: unknown): ProductUpdateInput => {
+    const parsed = productInputSchema.partial().safeParse(value);
+    if (!parsed.success) {
+        throw new ApiError(httpStatus.BAD_REQUEST, parsed.error.issues[0]?.message || "Invalid product data");
+    }
+    return parsed.data;
+};
+
+export const ProductsService = {
+    buildProductWhere: productWhere,
+    getCategories,
+    createCategory,
+    updateCategory,
+    deleteCategory,
+    getPublishedProducts,
+    getAdminProducts,
+    getPublishedProduct,
+    createProduct,
+    updateProduct,
+    deleteProduct: async (id: string) => prisma.product.delete({ where: { id } }),
+};

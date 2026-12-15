@@ -8,6 +8,8 @@ export enum tagTypes {
     blog = 'blog',
     service = 'service',
     order = 'order',
+    product = 'product',
+    productCategory = 'product-category',
 }
 
 export const tagTypeList = [
@@ -19,5 +21,7 @@ export const tagTypeList = [
     tagTypes.userReview,
     tagTypes.blog,
     tagTypes.order,
+    tagTypes.product,
+    tagTypes.productCategory,
     tagTypes.service,
 ]
