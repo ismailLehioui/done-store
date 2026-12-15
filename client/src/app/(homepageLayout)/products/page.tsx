@@ -1,13 +1,22 @@
 "use client";
 
-import { Alert, ConfigProvider, Empty, Input, InputNumber, Pagination, Select, Skeleton } from "antd";
+import { Alert, ConfigProvider, Empty, Input, InputNumber, Pagination, Select } from "antd";
 import frFR from "antd/locale/fr_FR";
+import {
+    ArrowRightOutlined,
+    FilterOutlined,
+    LaptopOutlined,
+    MobileOutlined,
+    PhoneOutlined,
+    SearchOutlined,
+} from "@ant-design/icons";
 import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
 import { useDebounced } from "@/redux/hooks";
 import { useGetProductCategoriesQuery, useGetProductsQuery } from "@/redux/api/productsApi";
 import { Product } from "@/types/products";
+import styles from "./products.module.css";
 
 const formatPrice = (price: number | string) =>
     new Intl.NumberFormat("fr-TN", { style: "currency", currency: "TND" }).format(Number(price));
@@ -59,179 +68,286 @@ export default function ProductsPage() {
 
     return (
         <ConfigProvider locale={frFR}>
-        <main className="container py-5">
-            <header className="mb-4">
-                <p className="text-uppercase fw-bold mb-1" style={{ color: "#e5aa00" }}>DONE TECH</p>
-                <h1 className="fw-bold">Nos produits</h1>
-                <p className="text-muted">Découvrez notre sélection de smartphones, ordinateurs et accessoires.</p>
-            </header>
-
-            <div className="row g-4">
-                <aside className="col-12 col-lg-3">
-                    <div className="border rounded-3 p-3 bg-white">
-                        <h2 className="h5 mb-3">Filtrer les produits</h2>
-                        <label className="form-label fw-semibold" htmlFor="product-search">Recherche</label>
-                        <Input
-                            id="product-search"
-                            placeholder="Nom, marque ou modèle"
-                            value={search}
-                            onChange={(event) => updateFilter(() => setSearch(event.target.value))}
-                            className="mb-3"
-                            allowClear
-                        />
-                        <label className="form-label fw-semibold">Catégorie</label>
-                        <Select
-                            aria-label="Catégorie"
-                            value={category}
-                            onChange={(value) => updateFilter(() => setCategory(value))}
-                            options={categories.map((item) => ({ value: item.slug, label: item.name }))}
-                            loading={categoriesLoading}
-                            allowClear
-                            placeholder="Toutes les catégories"
-                            className="w-100 mb-3"
-                        />
-                        <label className="form-label fw-semibold">État</label>
-                        <Select
-                            aria-label="État du produit"
-                            value={condition}
-                            onChange={(value) => updateFilter(() => setCondition(value))}
-                            options={[
-                                { value: "new", label: "Neuf" },
-                                { value: "used", label: "Occasion" },
-                            ]}
-                            allowClear
-                            placeholder="Tous les états"
-                            className="w-100 mb-3"
-                        />
-                        <label className="form-label fw-semibold">Disponibilité</label>
-                        <Select
-                            aria-label="Disponibilité"
-                            value={availability}
-                            onChange={(value) => updateFilter(() => setAvailability(value))}
-                            options={[
-                                { value: "true", label: "En stock" },
-                                { value: "false", label: "Indisponible" },
-                            ]}
-                            allowClear
-                            placeholder="Toutes"
-                            className="w-100 mb-3"
-                        />
-                        <label className="form-label fw-semibold">Prix (TND)</label>
-                        <div className="d-flex gap-2">
-                            <InputNumber
-                                aria-label="Prix minimum"
-                                min={0}
-                                precision={3}
-                                controls={false}
-                                placeholder="Min."
-                                value={minPrice}
-                                onChange={(value) => updateFilter(() => setMinPrice(value ?? undefined))}
-                                className="w-50"
-                            />
-                            <InputNumber
-                                aria-label="Prix maximum"
-                                min={0}
-                                precision={3}
-                                controls={false}
-                                placeholder="Max."
-                                value={maxPrice}
-                                onChange={(value) => updateFilter(() => setMaxPrice(value ?? undefined))}
-                                className="w-50"
-                            />
+            <main className={styles.page}>
+                <section className={styles.hero}>
+                    <div className={`container ${styles.heroInner}`}>
+                        <div className={styles.heroCopy}>
+                            <span className={styles.eyebrow}>La boutique DONE TECH</span>
+                            <h1>
+                                Le bon équipement,
+                                <span> au bon endroit.</span>
+                            </h1>
+                            <p>
+                                Smartphones, tablettes, ordinateurs et accessoires sélectionnés pour vous.
+                            </p>
+                            <a className={styles.heroContact} href="tel:+21652548570">
+                                <PhoneOutlined aria-hidden="true" />
+                                <span>Besoin d’un conseil ?</span>
+                                <strong>52 548 570</strong>
+                            </a>
                         </div>
-                    </div>
-                </aside>
-
-                <section className="col-12 col-lg-9">
-                    <div className="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
-                        <span className="text-muted">
-                            {data ? `${data.meta.total} produit(s)` : isLoading ? "Chargement des produits…" : "0 produit"}
-                        </span>
-                        {hasActiveFilters && (
-                            <button type="button" className="btn btn-link text-dark p-0" onClick={resetFilters}>
-                                Réinitialiser les filtres
-                            </button>
-                        )}
-                        <Select
-                            aria-label="Trier les produits"
-                            value={`${sortBy}-${sortOrder}`}
-                            onChange={(value) => {
-                                const [field, order] = value.split("-") as ["createdAt" | "price", "asc" | "desc"];
-                                setSortBy(field);
-                                setSortOrder(order);
-                                setPage(1);
-                            }}
-                            options={[
-                                { value: "createdAt-desc", label: "Plus récents" },
-                                { value: "price-asc", label: "Prix croissant" },
-                                { value: "price-desc", label: "Prix décroissant" },
-                            ]}
-                            style={{ minWidth: 190 }}
-                        />
-                    </div>
-
-                    {isError && <Alert type="error" showIcon message="Impossible de charger les produits" description="Veuillez réessayer dans quelques instants." />}
-                    {isLoading && (
-                        <div className="row g-3">
-                            {Array.from({ length: 6 }).map((_, index) => (
-                                <div className="col-6 col-md-4" key={index}><Skeleton active /></div>
-                            ))}
-                        </div>
-                    )}
-                    {!isLoading && !isError && products.length === 0 && (
-                        <div className="py-5">
-                            <Empty
-                                description={hasActiveFilters
-                                    ? "Aucun produit ne correspond à votre recherche."
-                                    : "Aucun produit n’est disponible pour le moment."}
-                            />
-                        </div>
-                    )}
-                    {!isLoading && !isError && products.length > 0 && (
-                        <>
-                            <div className="row g-3">
-                                {products.map((product: Product) => (
-                                    <div className="col-6 col-md-4" key={product.id}>
-                                        <ProductCard product={product} />
-                                    </div>
-                                ))}
+                        <div className={styles.heroVisual} aria-hidden="true">
+                            <div className={styles.heroIconCard}>
+                                <MobileOutlined />
                             </div>
-                            <div className="d-flex justify-content-center mt-4">
-                                <Pagination
-                                    current={page}
-                                    pageSize={12}
-                                    total={data?.meta.total || 0}
-                                    onChange={setPage}
-                                    showSizeChanger={false}
+                            <div className={styles.heroIconCardSmall}>
+                                <LaptopOutlined />
+                            </div>
+                            <span>TECH & ACCESSOIRES</span>
+                        </div>
+                    </div>
+                </section>
+
+                <div className={`container ${styles.catalogue}`}>
+                    <div className={styles.catalogueHeading}>
+                        <div>
+                            <span className={styles.sectionEyebrow}>Notre sélection</span>
+                            <h2>Explorez le catalogue</h2>
+                        </div>
+                        <p>Choisissez votre prochain appareil en quelques clics.</p>
+                    </div>
+
+                    <div className={styles.catalogueLayout}>
+                        <aside className={styles.filterPanel} aria-label="Filtres des produits">
+                            <div className={styles.filterHeading}>
+                                <div>
+                                    <FilterOutlined aria-hidden="true" />
+                                    <h2>Filtres</h2>
+                                </div>
+                                {hasActiveFilters && (
+                                    <button type="button" onClick={resetFilters} className={styles.resetLink}>
+                                        Effacer
+                                    </button>
+                                )}
+                            </div>
+
+                            <label className={styles.fieldLabel} htmlFor="product-search">Recherche</label>
+                            <Input
+                                id="product-search"
+                                placeholder="Nom, marque ou modèle"
+                                prefix={<SearchOutlined className={styles.searchIcon} />}
+                                value={search}
+                                onChange={(event) => updateFilter(() => setSearch(event.target.value))}
+                                allowClear
+                                className={styles.searchInput}
+                            />
+
+                            <label className={styles.fieldLabel} htmlFor="product-category">Catégorie</label>
+                            <Select
+                                id="product-category"
+                                aria-label="Catégorie"
+                                value={category}
+                                onChange={(value) => updateFilter(() => setCategory(value))}
+                                options={categories.map((item) => ({ value: item.slug, label: item.name }))}
+                                loading={categoriesLoading}
+                                allowClear
+                                placeholder="Toutes les catégories"
+                                className={styles.select}
+                            />
+
+                            <label className={styles.fieldLabel} htmlFor="product-condition">État</label>
+                            <Select
+                                id="product-condition"
+                                aria-label="État du produit"
+                                value={condition}
+                                onChange={(value) => updateFilter(() => setCondition(value))}
+                                options={[
+                                    { value: "new", label: "Neuf" },
+                                    { value: "used", label: "Occasion" },
+                                ]}
+                                allowClear
+                                placeholder="Tous les états"
+                                className={styles.select}
+                            />
+
+                            <label className={styles.fieldLabel} htmlFor="product-availability">Disponibilité</label>
+                            <Select
+                                id="product-availability"
+                                aria-label="Disponibilité"
+                                value={availability}
+                                onChange={(value) => updateFilter(() => setAvailability(value))}
+                                options={[
+                                    { value: "true", label: "En stock" },
+                                    { value: "false", label: "Indisponible" },
+                                ]}
+                                allowClear
+                                placeholder="Toutes"
+                                className={styles.select}
+                            />
+
+                            <span className={styles.fieldLabel}>Budget (TND)</span>
+                            <div className={styles.priceRange}>
+                                <InputNumber
+                                    aria-label="Prix minimum"
+                                    min={0}
+                                    precision={3}
+                                    controls={false}
+                                    placeholder="Min."
+                                    value={minPrice}
+                                    onChange={(value) => updateFilter(() => setMinPrice(value ?? undefined))}
+                                    className={styles.priceInput}
+                                />
+                                <span aria-hidden="true">—</span>
+                                <InputNumber
+                                    aria-label="Prix maximum"
+                                    min={0}
+                                    precision={3}
+                                    controls={false}
+                                    placeholder="Max."
+                                    value={maxPrice}
+                                    onChange={(value) => updateFilter(() => setMaxPrice(value ?? undefined))}
+                                    className={styles.priceInput}
                                 />
                             </div>
-                        </>
-                    )}
-                </section>
-            </div>
-        </main>
+                        </aside>
+
+                        <section className={styles.results} aria-label="Résultats du catalogue">
+                            <div className={styles.resultsToolbar}>
+                                <div className={styles.resultsCount}>
+                                    <strong>
+                                        {data ? data.meta.total : isLoading ? "…" : "0"}
+                                    </strong>
+                                    <span>{data?.meta.total === 1 ? "produit trouvé" : "produits trouvés"}</span>
+                                </div>
+                                <label className={styles.sortControl}>
+                                    <span>Trier par</span>
+                                    <Select
+                                        aria-label="Trier les produits"
+                                        value={`${sortBy}-${sortOrder}`}
+                                        onChange={(value) => {
+                                            const [field, order] = value.split("-") as ["createdAt" | "price", "asc" | "desc"];
+                                            setSortBy(field);
+                                            setSortOrder(order);
+                                            setPage(1);
+                                        }}
+                                        options={[
+                                            { value: "createdAt-desc", label: "Nouveautés" },
+                                            { value: "price-asc", label: "Prix croissant" },
+                                            { value: "price-desc", label: "Prix décroissant" },
+                                        ]}
+                                    />
+                                </label>
+                            </div>
+
+                            {isError && (
+                                <Alert
+                                    type="error"
+                                    showIcon
+                                    message="Le catalogue est momentanément indisponible."
+                                    description="Veuillez réessayer dans quelques instants."
+                                />
+                            )}
+
+                            {isLoading && (
+                                <div className={styles.productGrid}>
+                                    {Array.from({ length: 6 }).map((_, index) => (
+                                        <div className={styles.skeletonCard} key={index}>
+                                            <div className={styles.skeletonImage} />
+                                            <div className={styles.skeletonBody}>
+                                                <div className={styles.skeletonLine} />
+                                                <div className={styles.skeletonLineShort} />
+                                                <div className={styles.skeletonPrice} />
+                                            </div>
+                                        </div>
+                                    ))}
+                                </div>
+                            )}
+
+                            {!isLoading && !isError && products.length === 0 && (
+                                <div className={styles.emptyState}>
+                                    <Empty
+                                        image={Empty.PRESENTED_IMAGE_SIMPLE}
+                                        description={
+                                            hasActiveFilters
+                                                ? "Aucun produit ne correspond à ces critères."
+                                                : "Notre catalogue se prépare. Revenez bientôt découvrir nos produits."
+                                        }
+                                    />
+                                    <div className={styles.emptyActions}>
+                                        {hasActiveFilters && (
+                                            <button type="button" className={styles.emptyReset} onClick={resetFilters}>
+                                                Effacer les filtres
+                                            </button>
+                                        )}
+                                        <a href="tel:+21652548570" className={styles.emptyContact}>
+                                            <PhoneOutlined aria-hidden="true" />
+                                            Nous contacter
+                                        </a>
+                                    </div>
+                                </div>
+                            )}
+
+                            {!isLoading && !isError && products.length > 0 && (
+                                <>
+                                    <div className={styles.productGrid}>
+                                        {products.map((product: Product) => (
+                                            <ProductCard product={product} key={product.id} />
+                                        ))}
+                                    </div>
+                                    <div className={styles.pagination}>
+                                        <Pagination
+                                            current={page}
+                                            pageSize={12}
+                                            total={data?.meta.total || 0}
+                                            onChange={setPage}
+                                            showSizeChanger={false}
+                                        />
+                                    </div>
+                                </>
+                            )}
+                        </section>
+                    </div>
+                </div>
+            </main>
         </ConfigProvider>
     );
 }
 
 function ProductCard({ product }: { product: Product }) {
     return (
-        <article className="card h-100 border-0 shadow-sm">
-            <Link href={`/products/${product.slug}`} className="text-decoration-none">
-                <div className="position-relative bg-light" style={{ height: 190 }}>
+        <article className={styles.productCard}>
+            <Link
+                href={`/products/${product.slug}`}
+                className={styles.productLink}
+                aria-label={`Voir le produit ${product.name}`}
+            >
+                <div className={styles.productImage}>
                     {product.images?.[0] ? (
-                        <Image src={product.images[0]} alt={product.name} fill sizes="(max-width: 768px) 50vw, 25vw" className="object-fit-contain p-2" />
+                        <Image
+                            src={product.images[0]}
+                            alt={product.name}
+                            fill
+                            sizes="(max-width: 640px) 100vw, (max-width: 1000px) 50vw, 25vw"
+                            className={styles.productImageContent}
+                        />
                     ) : (
-                        <div className="h-100 d-flex align-items-center justify-content-center text-muted">Image à venir</div>
+                        <div className={styles.imagePlaceholder}>
+                            <MobileOutlined aria-hidden="true" />
+                            <span>Image à venir</span>
+                        </div>
                     )}
+                    <span className={styles.conditionBadge}>
+                        {product.condition === "new" ? "Neuf" : "Occasion"}
+                    </span>
+                    {product.stock <= 0 && <span className={styles.outOfStockBadge}>Épuisé</span>}
                 </div>
-                <div className="card-body">
-                    <span className="small text-muted">{product.category?.name}</span>
-                    <h2 className="h6 text-dark mt-1 mb-2">{product.name}</h2>
-                    {(product.brand || product.model) && <p className="small text-muted mb-2">{[product.brand, product.model].filter(Boolean).join(" · ")}</p>}
-                    <p className="fw-bold mb-2" style={{ color: "#b88600" }}>{formatPrice(product.price)}</p>
-                    <span className={`badge ${product.stock > 0 ? "bg-success" : "bg-secondary"}`}>
-                        {product.stock > 0 ? "Disponible" : "Indisponible"}
+
+                <div className={styles.productInfo}>
+                    <span className={styles.productCategory}>{product.category?.name || "Produit"}</span>
+                    <h3 className={styles.productName}>{product.name}</h3>
+                    {(product.brand || product.model) && (
+                        <p className={styles.productModel}>
+                            {[product.brand, product.model].filter(Boolean).join(" · ")}
+                        </p>
+                    )}
+                    <div className={styles.productFooter}>
+                        <strong className={styles.productPrice}>{formatPrice(product.price)}</strong>
+                        <span className={product.stock > 0 ? styles.stockAvailable : styles.stockUnavailable}>
+                            {product.stock > 0 ? "En stock" : "Indisponible"}
+                        </span>
+                    </div>
+                    <span className={styles.viewProduct}>
+                        Découvrir <ArrowRightOutlined aria-hidden="true" />
                     </span>
                 </div>
             </Link>

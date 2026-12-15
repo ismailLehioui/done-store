@@ -1,12 +1,14 @@
 "use client";
 
-import { Alert, Button, ConfigProvider, Empty, Skeleton } from "antd";
+import { Alert, ConfigProvider, Empty } from "antd";
 import frFR from "antd/locale/fr_FR";
+import { ArrowLeftOutlined, CheckCircleOutlined, PhoneOutlined } from "@ant-design/icons";
 import Image from "next/image";
 import Link from "next/link";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useGetProductQuery } from "@/redux/api/productsApi";
 import { Product } from "@/types/products";
+import styles from "./product-detail.module.css";
 
 const formatPrice = (price: number | string) =>
     new Intl.NumberFormat("fr-TN", { style: "currency", currency: "TND" }).format(Number(price));
@@ -15,72 +17,187 @@ export default function ProductDetailPage({ params }: { params: { slug: string }
     const { data: product, isLoading, isError } = useGetProductQuery(params.slug);
     const [selectedImage, setSelectedImage] = useState(0);
 
-    if (isLoading) return <ConfigProvider locale={frFR}><main className="container py-5"><Skeleton active /></main></ConfigProvider>;
-    if (isError) return <ConfigProvider locale={frFR}><main className="container py-5"><Alert type="error" showIcon message="Impossible de charger ce produit." /></main></ConfigProvider>;
-    if (!product) return <ConfigProvider locale={frFR}><main className="container py-5"><Empty description="Produit introuvable." /></main></ConfigProvider>;
+    useEffect(() => {
+        setSelectedImage(0);
+    }, [params.slug]);
 
-    const image = product.images?.[selectedImage];
     return (
         <ConfigProvider locale={frFR}>
-        <main className="container py-5">
-            <p className="text-muted"><Link href="/products" className="text-decoration-none">Produits</Link> / {product.category?.name}</p>
-            <div className="row g-5 mt-1">
-                <div className="col-12 col-md-6">
-                    <div className="position-relative rounded bg-light" style={{ height: 420 }}>
-                        {image ? (
-                            <Image src={image} alt={product.name} fill priority sizes="(max-width: 768px) 100vw, 50vw" className="object-fit-contain p-3" />
-                        ) : (
-                            <div className="h-100 d-flex align-items-center justify-content-center text-muted">Image à venir</div>
+            <main className={styles.page}>
+                <div className={`container ${styles.container}`}>
+                    <nav className={styles.breadcrumb} aria-label="Fil d’Ariane">
+                        <Link href="/products">
+                            <ArrowLeftOutlined aria-hidden="true" />
+                            Retour au catalogue
+                        </Link>
+                        {product?.category?.name && (
+                            <>
+                                <span aria-hidden="true">/</span>
+                                <span>{product.category.name}</span>
+                            </>
                         )}
-                    </div>
-                    {product.images?.length > 1 && (
-                        <div className="d-flex gap-2 mt-3 overflow-auto">
-                            {product.images.map((src, index) => (
-                                <button
-                                    type="button"
-                                    aria-label={`Afficher l'image ${index + 1}`}
-                                    onClick={() => setSelectedImage(index)}
-                                    className={`position-relative border rounded bg-light p-0 ${selectedImage === index ? "border-warning border-2" : ""}`}
-                                    style={{ width: 76, height: 76, flex: "0 0 76px" }}
-                                    key={src}
-                                >
-                                    <Image src={src} alt="" fill sizes="76px" className="object-fit-contain p-1" />
-                                </button>
-                            ))}
+                    </nav>
+
+                    {isLoading ? (
+                        <div className={styles.loadingLayout} aria-label="Chargement du produit">
+                            <div className={styles.loadingImage} />
+                            <div className={styles.loadingInfo}>
+                                <span />
+                                <span />
+                                <span />
+                                <span />
+                            </div>
                         </div>
+                    ) : isError ? (
+                        <Alert
+                            className={styles.stateMessage}
+                            type="error"
+                            showIcon
+                            message="Impossible de charger ce produit."
+                            description="Vérifiez votre connexion ou revenez au catalogue."
+                            action={<Link href="/products">Retour au catalogue</Link>}
+                        />
+                    ) : !product ? (
+                        <div className={styles.stateMessage}>
+                            <Empty description="Ce produit est introuvable ou n’est plus disponible." />
+                            <Link href="/products" className={styles.backLink}>Voir le catalogue</Link>
+                        </div>
+                    ) : (
+                        <ProductDetails
+                            product={product}
+                            selectedImage={selectedImage}
+                            onSelectImage={setSelectedImage}
+                        />
                     )}
                 </div>
-                <section className="col-12 col-md-6">
-                    <span className="text-uppercase small fw-semibold text-muted">{product.category?.name}</span>
-                    <h1 className="fw-bold mt-2">{product.name}</h1>
-                    <p className="h3 fw-bold my-3" style={{ color: "#b88600" }}>{formatPrice(product.price)}</p>
-                    <div className="d-flex gap-2 mb-3">
-                        <span className="badge bg-dark">{product.condition === "new" ? "Neuf" : "Occasion"}</span>
-                        <span className={`badge ${product.stock > 0 ? "bg-success" : "bg-secondary"}`}>
-                            {product.stock > 0 ? `${product.stock} en stock` : "Indisponible"}
-                        </span>
-                    </div>
-                    <p className="text-muted">{product.description}</p>
-                    <dl className="row mt-4">
-                        {product.brand && <><dt className="col-4">Marque</dt><dd className="col-8">{product.brand}</dd></>}
-                        {product.model && <><dt className="col-4">Modèle</dt><dd className="col-8">{product.model}</dd></>}
-                        <dt className="col-4">Catégorie</dt><dd className="col-8">{product.category?.name}</dd>
-                    </dl>
-                    {product.stock > 0 ? (
-                        <a href="tel:+21652548570" className="text-decoration-none">
-                            <Button type="primary" size="large" className="bg-primary mt-2">
-                                Appeler pour commander : 52 548 570
-                            </Button>
-                        </a>
-                    ) : (
-                        <Button type="primary" size="large" className="bg-primary mt-2" disabled>
-                            Produit indisponible
-                        </Button>
-                    )}
-                    <p className="small text-muted mt-2">Commande par téléphone. Aucun paiement en ligne n’est proposé pour les produits.</p>
-                </section>
-            </div>
-        </main>
+            </main>
         </ConfigProvider>
+    );
+}
+
+function ProductDetails({
+    product,
+    selectedImage,
+    onSelectImage,
+}: {
+    product: Product;
+    selectedImage: number;
+    onSelectImage: (index: number) => void;
+}) {
+    const selectedSrc = product.images?.[selectedImage];
+    const available = product.stock > 0;
+
+    return (
+        <div className={styles.productLayout}>
+            <section className={styles.gallery} aria-label={`Images de ${product.name}`}>
+                <div className={styles.mainImage}>
+                    {selectedSrc ? (
+                        <Image
+                            src={selectedSrc}
+                            alt={product.name}
+                            fill
+                            priority
+                            sizes="(max-width: 800px) 100vw, 52vw"
+                            className={styles.mainImageContent}
+                        />
+                    ) : (
+                        <div className={styles.imagePlaceholder}>
+                            <span className={styles.placeholderIcon}>DT</span>
+                            <span>Image bientôt disponible</span>
+                        </div>
+                    )}
+                    <span className={styles.imageCount}>
+                        {product.images?.length ? `${selectedImage + 1} / ${product.images.length}` : "DONE TECH"}
+                    </span>
+                </div>
+                {product.images?.length > 1 && (
+                    <div className={styles.thumbnails} aria-label="Choisir une image">
+                        {product.images.map((src, index) => (
+                            <button
+                                type="button"
+                                aria-label={`Afficher l’image ${index + 1}`}
+                                aria-pressed={selectedImage === index}
+                                onClick={() => onSelectImage(index)}
+                                className={`${styles.thumbnail} ${selectedImage === index ? styles.thumbnailSelected : ""}`}
+                                key={`${src}-${index}`}
+                            >
+                                <Image
+                                    src={src}
+                                    alt=""
+                                    fill
+                                    sizes="76px"
+                                    className={styles.thumbnailImage}
+                                />
+                            </button>
+                        ))}
+                    </div>
+                )}
+            </section>
+
+            <section className={styles.details}>
+                <div className={styles.productLabels}>
+                    {product.category?.name && <span className={styles.categoryBadge}>{product.category.name}</span>}
+                    <span className={styles.conditionBadge}>
+                        {product.condition === "new" ? "Neuf" : "Occasion"}
+                    </span>
+                </div>
+
+                <h1 className={styles.productName}>{product.name}</h1>
+                {(product.brand || product.model) && (
+                    <p className={styles.productModel}>
+                        {[product.brand, product.model].filter(Boolean).join(" · ")}
+                    </p>
+                )}
+
+                <div className={styles.pricePanel}>
+                    <span>Prix</span>
+                    <strong>{formatPrice(product.price)}</strong>
+                </div>
+
+                <div className={`${styles.stockStatus} ${available ? styles.inStock : styles.outOfStock}`}>
+                    <CheckCircleOutlined aria-hidden="true" />
+                    <span>
+                        {available ? `${product.stock} ${product.stock === 1 ? "unité disponible" : "unités disponibles"}` : "Actuellement indisponible"}
+                    </span>
+                </div>
+
+                <div className={styles.descriptionBlock}>
+                    <h2>Description</h2>
+                    <p>{product.description}</p>
+                </div>
+
+                <dl className={styles.specifications}>
+                    {product.brand && (
+                        <>
+                            <dt>Marque</dt>
+                            <dd>{product.brand}</dd>
+                        </>
+                    )}
+                    {product.model && (
+                        <>
+                            <dt>Modèle</dt>
+                            <dd>{product.model}</dd>
+                        </>
+                    )}
+                    <dt>État</dt>
+                    <dd>{product.condition === "new" ? "Neuf" : "Occasion"}</dd>
+                    {product.category?.name && (
+                        <>
+                            <dt>Catégorie</dt>
+                            <dd>{product.category.name}</dd>
+                        </>
+                    )}
+                </dl>
+
+                <div className={styles.orderPanel}>
+                    <a href="tel:+21652548570" className={styles.orderButton}>
+                        <PhoneOutlined aria-hidden="true" />
+                        {available ? "Appeler pour commander" : "Demander la disponibilité"}
+                        <span>52 548 570</span>
+                    </a>
+                    <p>Commande et renseignements directement par téléphone.</p>
+                </div>
+            </section>
+        </div>
     );
 }
