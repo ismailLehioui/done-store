@@ -5,7 +5,7 @@ import frFR from "antd/locale/fr_FR";
 import {
     ArrowRightOutlined,
     FilterOutlined,
-    LaptopOutlined,
+    HomeOutlined,
     MobileOutlined,
     PhoneOutlined,
     SearchOutlined,
@@ -71,29 +71,35 @@ export default function ProductsPage() {
             <main className={styles.page}>
                 <section className={styles.hero}>
                     <div className={`container ${styles.heroInner}`}>
-                        <div className={styles.heroCopy}>
-                            <span className={styles.eyebrow}>La boutique DONE TECH</span>
-                            <h1>
-                                Le bon équipement,
-                                <span> au bon endroit.</span>
-                            </h1>
-                            <p>
-                                Smartphones, tablettes, ordinateurs et accessoires sélectionnés pour vous.
-                            </p>
-                            <a className={styles.heroContact} href="tel:+21652548570">
-                                <PhoneOutlined aria-hidden="true" />
-                                <span>Besoin d’un conseil ?</span>
-                                <strong>52 548 570</strong>
-                            </a>
-                        </div>
-                        <div className={styles.heroVisual} aria-hidden="true">
-                            <div className={styles.heroIconCard}>
-                                <MobileOutlined />
+                        <nav className={styles.breadcrumbs} aria-label="Fil d’Ariane">
+                            <Link href="/">
+                                <HomeOutlined aria-hidden="true" />
+                                Accueil
+                            </Link>
+                            <span aria-hidden="true">/</span>
+                            <span aria-current="page">Produits</span>
+                        </nav>
+
+                        <div className={styles.heroContent}>
+                            <div className={styles.heroCopy}>
+                                <span className={styles.eyebrow}>La boutique DONE TECH</span>
+                                <h1>
+                                    Le bon équipement,
+                                    <span> au bon endroit.</span>
+                                </h1>
+                                <p>
+                                    Smartphones, tablettes, ordinateurs et accessoires sélectionnés pour vous.
+                                </p>
                             </div>
-                            <div className={styles.heroIconCardSmall}>
-                                <LaptopOutlined />
+                            <div className={styles.heroContactPanel}>
+                                <p>Besoin d’un conseil ?</p>
+                                <a className={styles.heroContact} href="tel:+21652548570">
+                                    <PhoneOutlined aria-hidden="true" />
+                                    <strong>52 548 570</strong>
+                                    <ArrowRightOutlined aria-hidden="true" />
+                                </a>
+                                <span>Notre équipe vous aide à choisir l’équipement adapté.</span>
                             </div>
-                            <span>TECH & ACCESSOIRES</span>
                         </div>
                     </div>
                 </section>

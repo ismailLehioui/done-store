@@ -4,139 +4,144 @@
 }
 
 .hero {
+    position: relative;
     overflow: hidden;
+    border-bottom: 1px solid #f0e7c7;
     background:
-        radial-gradient(circle at 82% 50%, rgba(255, 196, 0, 0.13), transparent 25%),
-        linear-gradient(120deg, #111 0%, #1c1c1c 68%, #252116 100%);
-    color: #fff;
+        radial-gradient(circle at 88% 8%, rgba(255, 213, 58, 0.24), transparent 26rem),
+        linear-gradient(120deg, #fffaf0 0%, #fff8df 100%);
+}
+
+.hero::after {
+    position: absolute;
+    right: -90px;
+    bottom: -180px;
+    width: 360px;
+    height: 360px;
+    border: 1px solid rgba(208, 166, 35, 0.16);
+    border-radius: 50%;
+    content: "";
+    pointer-events: none;
 }
 
 .heroInner {
     position: relative;
-    display: flex;
-    min-height: 340px;
-    align-items: center;
-    justify-content: space-between;
-    gap: 48px;
-    padding-top: 56px;
+    z-index: 1;
+    padding-top: 28px;
     padding-bottom: 56px;
 }
 
-.heroCopy {
-    max-width: 690px;
+.breadcrumbs {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: #77736a;
+    font-size: 13px;
 }
 
-.eyebrow,
-.sectionEyebrow {
+.breadcrumbs a {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    color: #6f5b1d;
+    transition: color 160ms ease;
+}
+
+.breadcrumbs a:hover {
+    color: #161616;
+}
+
+.heroContent {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(300px, 390px);
+    align-items: center;
+    gap: 64px;
+    padding-top: 54px;
+}
+
+.heroCopy {
+    max-width: 680px;
+}
+
+.eyebrow {
     display: inline-block;
-    color: #ffd43b;
+    color: #947000;
     font-size: 12px;
-    font-weight: 700;
-    letter-spacing: 0.16em;
+    font-weight: 800;
+    letter-spacing: 0.14em;
     text-transform: uppercase;
 }
 
 .heroCopy h1 {
-    max-width: 700px;
-    margin: 15px 0 14px;
-    color: #fff;
-    font-size: clamp(38px, 5vw, 58px);
+    margin: 13px 0 16px;
+    color: #191919;
+    font-size: clamp(38px, 5vw, 60px);
     font-weight: 800;
+    letter-spacing: -0.045em;
     line-height: 1.08;
 }
 
 .heroCopy h1 span {
-    color: #ffc400;
+    color: #a47d00;
 }
 
 .heroCopy > p {
-    max-width: 570px;
+    max-width: 580px;
     margin: 0;
-    color: #c7c7c7;
+    color: #666158;
     font-size: 17px;
-    line-height: 1.7;
+    line-height: 1.75;
+}
+
+.heroContactPanel {
+    border: 1px solid rgba(222, 203, 140, 0.7);
+    border-radius: 18px;
+    background: rgba(255, 255, 255, 0.88);
+    padding: 24px;
+    box-shadow: 0 16px 40px rgba(67, 55, 19, 0.08);
+}
+
+.heroContactPanel > p {
+    margin: 0 0 12px;
+    color: #28251c;
+    font-size: 15px;
+    font-weight: 700;
 }
 
 .heroContact {
-    display: inline-flex;
-    min-height: 46px;
-    align-items: center;
-    gap: 10px;
-    margin-top: 25px;
-    border: 1px solid rgba(255, 196, 0, 0.38);
-    border-radius: 9px;
-    background: rgba(255, 255, 255, 0.04);
-    padding: 0 15px;
-    color: #e5e5e5;
-    font-size: 13px;
-}
-
-.heroContact :global(.anticon),
-.heroContact strong {
-    color: #ffd43b;
-}
-
-.heroContact strong {
-    font-size: 14px;
-}
-
-.heroVisual {
-    position: relative;
     display: flex;
-    width: 230px;
-    height: 190px;
-    flex: 0 0 auto;
+    min-height: 52px;
     align-items: center;
-    justify-content: center;
+    gap: 12px;
+    border: 1px solid #e8e4d8;
+    border-radius: 10px;
+    background: #fff;
+    padding: 0 14px;
+    color: #a17b00;
+    transition: border-color 160ms ease, box-shadow 160ms ease;
 }
 
-.heroVisual::before {
-    position: absolute;
-    width: 170px;
-    height: 170px;
-    border: 1px solid rgba(255, 196, 0, 0.24);
-    border-radius: 50%;
-    background: rgba(255, 196, 0, 0.07);
-    content: "";
+.heroContact:hover {
+    border-color: #d2aa2a;
+    box-shadow: 0 0 0 3px rgba(242, 202, 71, 0.2);
 }
 
-.heroIconCard,
-.heroIconCardSmall {
-    position: absolute;
-    display: grid;
-    place-items: center;
-    border: 1px solid rgba(255, 255, 255, 0.16);
-    border-radius: 20px;
-    background: linear-gradient(145deg, #303030, #191919);
-    color: #ffc400;
-    box-shadow: 0 22px 50px rgba(0, 0, 0, 0.28);
+.heroContact strong {
+    flex: 1;
+    color: #202020;
+    font-size: 16px;
 }
 
-.heroIconCard {
-    width: 100px;
-    height: 130px;
-    font-size: 46px;
-    transform: rotate(-8deg);
+.heroContact :global(.anticon) {
+    color: #a17b00;
 }
 
-.heroIconCardSmall {
-    right: 0;
-    bottom: 10px;
-    width: 90px;
-    height: 75px;
-    color: #fff;
-    font-size: 34px;
-    transform: rotate(7deg);
-}
-
-.heroVisual > span {
-    position: absolute;
-    right: -24px;
-    bottom: -7px;
-    color: #aaa;
-    font-size: 9px;
-    font-weight: 700;
-    letter-spacing: 0.17em;
+.heroContactPanel > span {
+    display: block;
+    margin-top: 12px;
+    color: #77736a;
+    font-size: 12px;
+    line-height: 1.6;
 }
 
 .catalogue {
@@ -615,8 +620,9 @@
 }
 
 @media (max-width: 900px) {
-    .heroInner {
-        min-height: 300px;
+    .heroContent {
+        grid-template-columns: minmax(0, 1fr) minmax(260px, 330px);
+        gap: 32px;
     }
 
     .catalogueLayout {
@@ -626,21 +632,26 @@
 
 @media (max-width: 650px) {
     .heroInner {
-        min-height: 280px;
-        padding-top: 42px;
-        padding-bottom: 42px;
+        padding-top: 20px;
+        padding-bottom: 36px;
     }
 
-    .heroVisual {
-        display: none;
+    .heroContent {
+        grid-template-columns: 1fr;
+        gap: 26px;
+        padding-top: 38px;
     }
 
     .heroCopy h1 {
-        font-size: clamp(34px, 9vw, 44px);
+        font-size: clamp(36px, 10vw, 48px);
     }
 
     .heroCopy > p {
         font-size: 15px;
+    }
+
+    .heroContactPanel {
+        padding: 19px;
     }
 
     .catalogue {
