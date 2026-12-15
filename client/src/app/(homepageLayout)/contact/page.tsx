@@ -1,20 +1,16 @@
-import SubHeader from '@/components/UI/SubHeader';
 import ContactUs from '@/components/homepageUI/ContactUs';
 import { Metadata } from 'next';
 
 export const metadata: Metadata = {
   title: 'DONE TECH | Contact',
-  description: 'Contactez DONE TECH',
+  description: 'Contactez DONE TECH par téléphone, adresse ou WhatsApp pour vos questions et demandes de réparation.',
 }
 
 const ContactPage = () => {
   return (
-    <div>
-      <SubHeader title='Contact Us' />
-      <div className='container'>
-        <ContactUs />
-      </div>
-    </div>
+    <main>
+      <ContactUs />
+    </main>
   )
 }
 

@@ -1,0 +1,370 @@
+.page {
+    padding: clamp(3rem, 7vw, 6rem) 0;
+    background:
+        radial-gradient(ellipse at 86% 8%, rgb(255 196 0 / 10%), transparent 26rem),
+        #f6f5f1;
+}
+
+.container {
+    width: min(calc(100% - 3rem), 1160px);
+    margin: 0 auto;
+}
+
+.hero {
+    display: grid;
+    min-height: 340px;
+    grid-template-columns: minmax(0, 1.1fr) minmax(280px, 0.9fr);
+    align-items: center;
+    gap: 2rem;
+    padding: clamp(2rem, 5vw, 4rem);
+    overflow: hidden;
+    border-radius: 1.25rem;
+    color: #fff;
+    background: #111;
+}
+
+.heroCopy {
+    position: relative;
+    z-index: 1;
+    max-width: 590px;
+}
+
+.eyebrow,
+.detailsEyebrow {
+    color: #ffc400;
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+}
+
+.heroCopy h1 {
+    margin: 0.8rem 0 1rem;
+    font-size: clamp(2.6rem, 5.4vw, 4.5rem);
+    font-weight: 700;
+    line-height: 1.02;
+    letter-spacing: -0.035em;
+}
+
+.heroCopy h1 span {
+    color: #ffc400;
+}
+
+.heroCopy > p {
+    max-width: 500px;
+    margin: 0;
+    color: rgb(255 255 255 / 78%);
+    font-size: 1.05rem;
+    line-height: 1.7;
+}
+
+.phoneLink {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.8rem;
+    margin-top: 1.5rem;
+    padding: 0.8rem 1rem;
+    border: 1px solid rgb(255 196 0 / 48%);
+    border-radius: 0.7rem;
+    color: #fff;
+    background: rgb(255 255 255 / 5%);
+    transition: background-color 160ms ease, border-color 160ms ease;
+}
+
+.phoneLink:hover {
+    border-color: #ffc400;
+    color: #fff;
+    background: rgb(255 196 0 / 10%);
+}
+
+.phoneLink > span {
+    display: grid;
+    gap: 0.1rem;
+    color: rgb(255 255 255 / 70%);
+    font-size: 0.8rem;
+}
+
+.phoneLink strong {
+    color: #ffc400;
+    font-size: 1rem;
+}
+
+.heroVisual {
+    position: relative;
+    min-height: 270px;
+}
+
+.heroImage {
+    object-fit: contain;
+}
+
+.contactGrid {
+    display: grid;
+    grid-template-columns: minmax(270px, 0.78fr) minmax(0, 1.22fr);
+    align-items: start;
+    gap: 1.5rem;
+    margin-top: 1.5rem;
+}
+
+.details {
+    padding: clamp(1.5rem, 3vw, 2.25rem);
+    border-radius: 1rem;
+    color: #fff;
+    background: #171717;
+}
+
+.details h2 {
+    margin: 0.65rem 0 0.5rem;
+    font-size: clamp(1.7rem, 3vw, 2.2rem);
+    font-weight: 700;
+    line-height: 1.1;
+}
+
+.detailsIntro {
+    margin: 0 0 1.5rem;
+    color: rgb(255 255 255 / 68%);
+    line-height: 1.6;
+}
+
+.detailCard {
+    display: flex;
+    align-items: center;
+    gap: 0.85rem;
+    margin-top: 0.75rem;
+    padding: 1rem;
+    border: 1px solid rgb(255 255 255 / 14%);
+    border-radius: 0.75rem;
+    color: #fff;
+    background: rgb(255 255 255 / 4%);
+    transition: border-color 160ms ease, background-color 160ms ease;
+}
+
+.detailCard:hover {
+    border-color: rgb(255 196 0 / 65%);
+    color: #fff;
+    background: rgb(255 255 255 / 7%);
+}
+
+.detailIcon,
+.formIcon {
+    display: grid;
+    width: 2.8rem;
+    height: 2.8rem;
+    flex: 0 0 2.8rem;
+    place-items: center;
+    border-radius: 0.7rem;
+    color: #111;
+    background: #ffc400;
+    font-size: 1.15rem;
+}
+
+.detailCopy {
+    display: grid;
+    min-width: 0;
+    gap: 0.25rem;
+}
+
+.detailCopy > span {
+    color: rgb(255 255 255 / 62%);
+    font-size: 0.8rem;
+}
+
+.detailCopy strong {
+    overflow-wrap: anywhere;
+    font-size: 0.95rem;
+}
+
+.detailArrow {
+    flex: 0 0 auto;
+    margin-left: auto;
+    color: #ffc400;
+}
+
+.detailsNote {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.6rem;
+    margin: 1.25rem 0 0;
+    color: rgb(255 255 255 / 70%);
+    font-size: 0.9rem;
+    line-height: 1.55;
+}
+
+.detailsNote svg {
+    flex: 0 0 auto;
+    margin-top: 0.15rem;
+    color: #ffc400;
+}
+
+.formCard {
+    padding: clamp(1.5rem, 3vw, 2.25rem);
+    border: 1px solid #e8e5dc;
+    border-radius: 1rem;
+    background: #fff;
+    box-shadow: 0 1rem 2.5rem rgb(17 17 17 / 5%);
+}
+
+.formHeading {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding-bottom: 1.25rem;
+    border-bottom: 1px solid #eceae4;
+}
+
+.formIcon {
+    flex: 0 0 2.8rem;
+}
+
+.formHeading h2 {
+    margin: 0;
+    color: #171717;
+    font-size: 1.5rem;
+    font-weight: 700;
+}
+
+.formHeading p {
+    margin: 0.2rem 0 0;
+    color: #686868;
+    font-size: 0.92rem;
+    line-height: 1.5;
+}
+
+.form {
+    display: grid;
+    gap: 1rem;
+    padding-top: 1.4rem;
+}
+
+.fieldGrid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+}
+
+.field {
+    display: grid;
+    min-width: 0;
+    gap: 0.45rem;
+    color: #292929;
+    font-size: 0.9rem;
+    font-weight: 700;
+}
+
+.field input,
+.field textarea {
+    width: 100%;
+    min-height: 3rem;
+    padding: 0.8rem 0.9rem;
+    border: 1px solid #dcdad3;
+    border-radius: 0.55rem;
+    outline: none;
+    color: #171717;
+    background: #fff;
+    font: inherit;
+    font-weight: 400;
+    transition: border-color 150ms ease, box-shadow 150ms ease;
+}
+
+.field textarea {
+    min-height: 130px;
+    resize: vertical;
+}
+
+.field input::placeholder,
+.field textarea::placeholder {
+    color: #929292;
+}
+
+.field input:focus,
+.field textarea:focus {
+    border-color: #a88400;
+    box-shadow: 0 0 0 3px rgb(255 196 0 / 20%);
+}
+
+.submitButton {
+    display: inline-flex;
+    min-height: 3.2rem;
+    align-items: center;
+    justify-content: center;
+    gap: 0.65rem;
+    padding: 0.8rem 1.2rem;
+    border: 0;
+    border-radius: 0.55rem;
+    color: #111;
+    background: #ffc400;
+    cursor: pointer;
+    font: inherit;
+    font-weight: 700;
+    transition: background-color 150ms ease, transform 150ms ease;
+}
+
+.submitButton:hover {
+    background: #ffd43b;
+    transform: translateY(-1px);
+}
+
+.submitButton:focus-visible,
+.phoneLink:focus-visible,
+.detailCard:focus-visible {
+    outline: 3px solid #a88400;
+    outline-offset: 3px;
+}
+
+.formNote {
+    margin: -0.35rem 0 0;
+    color: #6b6b6b;
+    font-size: 0.82rem;
+    line-height: 1.5;
+    text-align: center;
+}
+
+@media (max-width: 850px) {
+    .hero {
+        grid-template-columns: minmax(0, 1fr) minmax(220px, 0.75fr);
+        padding: 2rem;
+    }
+
+    .heroVisual {
+        min-height: 220px;
+    }
+
+    .contactGrid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 600px) {
+    .container {
+        width: min(calc(100% - 2rem), 1160px);
+    }
+
+    .hero {
+        grid-template-columns: 1fr;
+        gap: 0.5rem;
+        padding: 1.5rem;
+    }
+
+    .heroVisual {
+        min-height: 200px;
+    }
+
+    .fieldGrid {
+        grid-template-columns: 1fr;
+    }
+
+    .phoneLink {
+        width: 100%;
+        justify-content: flex-start;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .phoneLink,
+    .detailCard,
+    .field input,
+    .field textarea,
+    .submitButton {
+        transition: none;
+    }
+}
