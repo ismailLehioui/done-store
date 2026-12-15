@@ -29,12 +29,47 @@ export default function HomepageHeader() {
   const [isLogin, setIsLogin] = useState(false);
   const [authChecked, setAuthChecked] = useState(false);
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const [isHeaderVisible, setIsHeaderVisible] = useState(true);
   const user = useAppSelector((state) => state.auth.user);
 
   useEffect(() => {
     setIsLogin(isLoggedIn());
     setAuthChecked(true);
   }, []);
+
+  useEffect(() => {
+    let lastScrollY = window.scrollY;
+    let animationFrame = 0;
+
+    const updateHeaderVisibility = () => {
+      const currentScrollY = window.scrollY;
+      const scrollDifference = currentScrollY - lastScrollY;
+
+      if (currentScrollY <= 80 || isMenuOpen) {
+        setIsHeaderVisible(true);
+      } else if (scrollDifference > 6) {
+        setIsHeaderVisible(false);
+      } else if (scrollDifference < -6) {
+        setIsHeaderVisible(true);
+      }
+
+      lastScrollY = currentScrollY;
+      animationFrame = 0;
+    };
+
+    const handleScroll = () => {
+      if (!animationFrame) {
+        animationFrame = window.requestAnimationFrame(updateHeaderVisibility);
+      }
+    };
+
+    window.addEventListener('scroll', handleScroll, { passive: true });
+
+    return () => {
+      window.removeEventListener('scroll', handleScroll);
+      if (animationFrame) window.cancelAnimationFrame(animationFrame);
+    };
+  }, [isMenuOpen]);
 
   const logout = () => {
     loggedOut(authKey);
@@ -59,7 +94,7 @@ export default function HomepageHeader() {
   ];
 
   return (
-    <header className={styles.header}>
+    <header className={`${styles.header} ${isHeaderVisible ? '' : styles.headerHidden}`}>
       <div className={`container ${styles.container}`}>
         <Link
           href="/"
