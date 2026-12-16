@@ -59,51 +59,11 @@ const BlogAside = ({ setSearchTerm }: { setSearchTerm: any }) => {
                 </div>
             }
             <div className="mb-4">
-                <h5 className="mb-3" style={{ fontWeight: '900' }}>CATEGORIES</h5>
-                <ul className="px-0">
-                    <li className="d-flex gap-2 align-items-center">
-                        <i className="ri-arrow-drop-right-line" style={{ fontSize: '2rem' }}></i>
-                        <span>Pc & Mac Repair</span>
-                    </li>
-                    <li className="d-flex gap-2 align-items-center">
-                        <i className="ri-arrow-drop-right-line" style={{ fontSize: '2rem' }}></i>
-                        <span>Pc & Mac Repair</span>
-                    </li>
-                    <li className="d-flex gap-2 align-items-center">
-                        <i className="ri-arrow-drop-right-line" style={{ fontSize: '2rem' }}></i>
-                        <span>Pc & Mac Repair</span>
-                    </li>
-                    <li className="d-flex gap-2 align-items-center">
-                        <i className="ri-arrow-drop-right-line" style={{ fontSize: '2rem' }}></i>
-                        <span>Pc & Mac Repair</span>
-                    </li>
-                    <li className="d-flex gap-2 align-items-center">
-                        <i className="ri-arrow-drop-right-line" style={{ fontSize: '2rem' }}></i>
-                        <span>Pc & Mac Repair</span>
-                    </li>
-                    <li className="d-flex gap-2 align-items-center">
-                        <i className="ri-arrow-drop-right-line" style={{ fontSize: '2rem' }}></i>
-                        <span>Pc & Mac Repair</span>
-                    </li>
-                </ul>
-            </div>
-
-            <div className="mb-4">
                 <h5 className="mb-3" style={{ fontWeight: '900' }}>RECEN POSTS</h5>
                 {content}
             </div>
 
-            <div className="mb-4">
-                <h5 className="mb-3" style={{ fontWeight: '900' }}>TAGS</h5>
-                <div className="d-flex flex-wrap gap-3">
-                    <button className="btn text-black px-3 py-1 btn-sm" style={{ background: '#cbcaca' }}>Repair</button>
-                    <button className="btn text-black px-3 py-1 btn-sm" style={{ background: '#cbcaca' }}>Dissembing</button>
-                    <button className="btn text-black px-3 py-1 btn-sm" style={{ background: '#cbcaca' }}>Installation</button>
-                    <button className="btn text-black px-3 py-1 btn-sm" style={{ background: '#cbcaca' }}>SmartPhone</button>
-                    <button className="btn text-black px-3 py-1 btn-sm" style={{ background: '#cbcaca' }}>Data Recovery</button>
-                    <button className="btn text-black px-3 py-1 btn-sm" style={{ background: '#cbcaca' }}>Display</button>
-                </div>
-            </div>
+
         </div>
     )
 }

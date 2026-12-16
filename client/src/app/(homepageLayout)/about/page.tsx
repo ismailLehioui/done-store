@@ -13,8 +13,9 @@ import {
 import Blog from '@/components/homepageUI/Blog';
 import pcImage from '@/assets/img/pc-with-person.webp';
 import repairPenImage from '@/assets/img/repair-pen.jpg';
-import checkPhoneImage from '@/assets/img/check-phone.webp';
+import checkPhoneImage from '@/assets/img/smartphone.jpg';
 import diagnosticImage from '@/assets/img/megnify-glass.webp';
+import newrepairByPenImage from '@/assets/img/done_tech_store_1.jpg';
 import repairByPenImage from '@/assets/img/repair-by-pen.webp';
 import smartphoneImage from '@/assets/img/repair-phone.jpg';
 import styles from './about.module.css';
@@ -111,7 +112,7 @@ const AboutUs = () => (
 
                 <div className={styles.heroVisual}>
                     <Image
-                        src={repairByPenImage}
+                        src={newrepairByPenImage}
                         alt="Intervention technique sur un appareil"
                         fill
                         priority

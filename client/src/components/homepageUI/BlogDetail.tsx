@@ -2,7 +2,6 @@
 
 import Image from "next/image"
 import BlogAside from "./BlogAside";
-import BlogComments from "./BlogComments";
 import FBreadCrumb from "../UI/FBreadCrumb";
 import SubHeader from "../UI/SubHeader";
 import { useGetBlogQuery } from "@/redux/api/blogApi";
@@ -75,7 +74,6 @@ const BlogDetail = ({ id }: { id: string }) => {
                                 </a>
                             </div>
                         </div>
-                        <BlogComments />
                     </div>
                     <div className="col-md-3">
                         <BlogAside setSearchTerm={undefined}/>
