@@ -37,7 +37,11 @@ const SideBar = ({ mobileOpen, onMobileClose }: SideBarProps) => {
     }, [items, pathname]);
 
     const isAdmin = data?.role === USER_ROLE.ADMIN || data?.role === USER_ROLE.SUPER_ADMIN;
-    const profileHref = data?.role ? `/${data.role}/view-profile` : "/";
+    const profileHref = isAdmin
+        ? "/admin/view-profile"
+        : data?.role === USER_ROLE.CUSTOMER
+            ? "/customer/view-profile"
+            : "/";
     const displayName = data?.name || "Mon compte";
 
     const renderSidebarContent = (isCollapsed: boolean) => (
