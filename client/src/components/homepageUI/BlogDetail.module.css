@@ -1,0 +1,169 @@
+.page {
+    min-height: 60vh;
+    background: #f8f7f4;
+    padding: 24px 0 64px;
+}
+
+.container {
+    max-width: 1180px;
+}
+
+.breadcrumb {
+    margin-bottom: 20px;
+}
+
+.layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 300px;
+    align-items: start;
+    gap: 24px;
+}
+
+.article {
+    min-width: 0;
+    overflow: hidden;
+    border: 1px solid #e8e5de;
+    border-radius: 14px;
+    background: #fff;
+}
+
+.cover {
+    position: relative;
+    aspect-ratio: 16 / 9;
+    max-height: 440px;
+    overflow: hidden;
+    background: #efeeea;
+}
+
+.coverImage {
+    object-fit: cover;
+}
+
+.content {
+    padding: clamp(20px, 4vw, 38px);
+}
+
+.eyebrow {
+    display: block;
+    margin-bottom: 10px;
+    color: #947000;
+    font-size: 11px;
+    font-weight: 750;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+}
+
+.title {
+    margin: 0;
+    color: #171717;
+    font-size: clamp(27px, 3.4vw, 40px);
+    font-weight: 800;
+    line-height: 1.2;
+    overflow-wrap: anywhere;
+}
+
+.metadata {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px 20px;
+    margin-top: 16px;
+    color: #73716a;
+    font-size: 13px;
+}
+
+.metadata span,
+.metadata time {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.metadata :global(.anticon) {
+    color: #9a790d;
+}
+
+.separator {
+    height: 1px;
+    margin: 22px 0;
+    background: #eeece6;
+}
+
+.description {
+    color: #484741;
+    font-size: 16px;
+    line-height: 1.85;
+    overflow-wrap: anywhere;
+    white-space: pre-line;
+}
+
+.backLink {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 26px;
+    color: #705500;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.backLink:hover {
+    color: #171717;
+}
+
+.sidebar {
+    min-width: 0;
+}
+
+.state {
+    display: flex;
+    min-height: 220px;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    gap: 12px;
+    border: 1px solid #e8e5de;
+    border-radius: 14px;
+    background: #fff;
+    padding: 24px;
+    color: #68665f;
+    text-align: center;
+}
+
+@media (max-width: 900px) {
+    .layout {
+        grid-template-columns: 1fr;
+    }
+
+    .sidebar {
+        order: 2;
+    }
+}
+
+@media (max-width: 600px) {
+    .page {
+        padding: 16px 0 42px;
+    }
+
+    .breadcrumb {
+        margin-bottom: 14px;
+    }
+
+    .cover {
+        aspect-ratio: 4 / 3;
+    }
+
+    .content {
+        padding: 20px;
+    }
+
+    .metadata {
+        gap: 8px 14px;
+        font-size: 12px;
+    }
+
+    .description {
+        font-size: 15px;
+        line-height: 1.75;
+    }
+}

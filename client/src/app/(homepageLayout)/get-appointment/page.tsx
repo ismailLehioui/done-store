@@ -8,7 +8,7 @@ import UploadImage from '@/components/Forms/uploadImage';
 import { DeviceTypeOptions, deviceIssueOptions } from '@/constants/global';
 import { useAddServiceMutation } from '@/redux/api/serviceApi';
 import { isLoggedIn } from '@/service/auth.service';
-import { ArrowRightOutlined, CheckCircleOutlined, EnvironmentOutlined, HomeOutlined, PhoneOutlined, ToolOutlined } from '@ant-design/icons';
+import { ArrowRightOutlined, CheckCircleOutlined, EnvironmentOutlined, HomeOutlined, PhoneOutlined } from '@ant-design/icons';
 import { Button, ConfigProvider, message } from 'antd';
 import frFR from 'antd/locale/fr_FR';
 import { useRouter } from 'next/navigation';
@@ -149,13 +149,7 @@ const GetAppointment = () => {
                         <div className={styles.bookingLayout}>
                             <section className={styles.formCard} aria-labelledby="appointment-form-title">
                                 <div className={styles.formHeader}>
-                                    <span className={styles.formIcon}>
-                                        <ToolOutlined aria-hidden="true" />
-                                    </span>
-                                    <div>
-                                        <h2 id="appointment-form-title">Votre demande de rendez-vous</h2>
-                                        <p>Les champs vous aident à décrire votre besoin.</p>
-                                    </div>
+                                    <h2 id="appointment-form-title">Détails de votre demande</h2>
                                 </div>
 
                                 <Form submitHandler={serviceRequestOnSubmit}>
@@ -200,10 +194,6 @@ const GetAppointment = () => {
                                     </div>
 
                                     <div className={styles.formFooter}>
-                                        <p>
-                                            <CheckCircleOutlined aria-hidden="true" />
-                                            Votre demande sera confirmée par notre équipe.
-                                        </p>
                                         <Button
                                             htmlType="submit"
                                             type="primary"
@@ -218,29 +208,19 @@ const GetAppointment = () => {
 
                             <aside className={styles.sideColumn} aria-label="Informations utiles">
                                 <section className={styles.stepsCard}>
-                                    <span className={styles.sectionEyebrow}>Comment ça marche</span>
-                                    <h2>Un accompagnement en 3 étapes</h2>
+                                    <h2>Comment ça marche ?</h2>
                                     <ol>
                                         <li>
                                             <span>01</span>
-                                            <div>
-                                                <strong>Décrivez votre appareil</strong>
-                                                <p>Indiquez le modèle et le problème rencontré.</p>
-                                            </div>
+                                            <strong>Décrivez l’appareil et la panne</strong>
                                         </li>
                                         <li>
                                             <span>02</span>
-                                            <div>
-                                                <strong>Choisissez une date souhaitée</strong>
-                                                <p>Ajoutez une photo si elle peut aider au diagnostic.</p>
-                                            </div>
+                                            <strong>Choisissez une date et ajoutez une photo (facultatif)</strong>
                                         </li>
                                         <li>
                                             <span>03</span>
-                                            <div>
-                                                <strong>Nous vous recontactons</strong>
-                                                <p>La date sera confirmée par notre équipe.</p>
-                                            </div>
+                                            <strong>Nous vous recontactons pour confirmer</strong>
                                         </li>
                                     </ol>
                                 </section>

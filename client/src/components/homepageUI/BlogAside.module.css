@@ -1,0 +1,151 @@
+.panel {
+    border: 1px solid #e8e5de;
+    border-radius: 14px;
+    background: #fff;
+    padding: 20px;
+}
+
+.header {
+    margin-bottom: 16px;
+}
+
+.eyebrow {
+    display: block;
+    margin-bottom: 5px;
+    color: #947000;
+    font-size: 10px;
+    font-weight: 750;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+}
+
+.header h2 {
+    margin: 0;
+    color: #191919;
+    font-size: 17px;
+    font-weight: 750;
+}
+
+.list {
+    display: grid;
+    gap: 12px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.articleLink {
+    display: grid;
+    grid-template-columns: 68px minmax(0, 1fr);
+    align-items: center;
+    gap: 11px;
+    color: inherit;
+}
+
+.articleLink:hover strong {
+    color: #806100;
+}
+
+.thumbnail,
+.thumbnailPlaceholder {
+    width: 68px;
+    height: 68px;
+    border-radius: 8px;
+    background: #f0efec;
+}
+
+.thumbnail {
+    object-fit: cover;
+}
+
+.thumbnailPlaceholder {
+    display: grid;
+    place-items: center;
+    color: #9a790d;
+    font-size: 13px;
+    font-weight: 800;
+}
+
+.articleInfo {
+    display: grid;
+    min-width: 0;
+    gap: 6px;
+}
+
+.articleInfo strong {
+    display: -webkit-box;
+    overflow: hidden;
+    color: #292822;
+    font-size: 12px;
+    font-weight: 700;
+    line-height: 1.45;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    transition: color 150ms ease;
+}
+
+.articleInfo time {
+    color: #77746c;
+    font-size: 10px;
+}
+
+.message {
+    margin: 0;
+    color: #77746c;
+    font-size: 13px;
+}
+
+.skeleton {
+    display: grid;
+    grid-template-columns: 68px minmax(0, 1fr);
+    align-items: center;
+    gap: 11px;
+}
+
+.skeleton > span {
+    width: 68px;
+    height: 68px;
+    border-radius: 8px;
+}
+
+.skeleton > div {
+    display: grid;
+    gap: 8px;
+}
+
+.skeleton > div span {
+    height: 10px;
+    border-radius: 8px;
+}
+
+.skeleton > span,
+.skeleton > div span {
+    background: linear-gradient(90deg, #eee 25%, #f6f6f6 50%, #eee 75%);
+    background-size: 200% 100%;
+    animation: shimmer 1.4s infinite linear;
+}
+
+.skeleton > div span:last-child {
+    width: 65%;
+}
+
+@keyframes shimmer {
+    to {
+        background-position: -200% 0;
+    }
+}
+
+@media (max-width: 600px) {
+    .panel {
+        padding: 16px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .articleInfo strong,
+    .skeleton > span,
+    .skeleton > div span {
+        animation: none;
+        transition: none;
+    }
+}

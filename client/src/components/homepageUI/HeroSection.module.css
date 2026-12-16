@@ -1,163 +1,239 @@
 .hero {
-    position: relative;
-    isolation: isolate;
-    display: flex;
-    align-items: center;
-    min-height: clamp(31rem, 56vw, 42rem);
     overflow: hidden;
-    color: #fff;
-    background: #111;
-}
-
-.background {
-    z-index: -2;
-    object-fit: cover;
-    object-position: center 48%;
-}
-
-.overlay {
-    position: absolute;
-    z-index: -1;
-    inset: 0;
     background:
-        linear-gradient(90deg, rgb(12 13 15 / 94%) 0%, rgb(12 13 15 / 82%) 47%, rgb(12 13 15 / 24%) 100%),
-        linear-gradient(0deg, rgb(12 13 15 / 35%), transparent 55%);
+        radial-gradient(circle at 5% 0, rgb(255 213 58 / 20%), transparent 25rem),
+        linear-gradient(120deg, #fffaf0 0%, #fff8df 100%);
 }
 
 .container {
-    width: min(calc(100% - 3rem), 1160px);
+    display: grid;
+    width: min(calc(100% - 3rem), 1200px);
+    grid-template-columns: minmax(0, 1fr) minmax(340px, 0.88fr);
+    align-items: center;
+    gap: clamp(1.5rem, 4vw, 3.5rem);
     margin: 0 auto;
-    padding: 5rem 0;
+    padding: 34px 0;
 }
 
 .content {
-    max-width: 760px;
+    max-width: 650px;
 }
 
 .eyebrow {
-    margin: 0 0 1rem;
-    color: #ffc400;
-    font-size: 0.82rem;
-    font-weight: 700;
-    letter-spacing: 0.16em;
+    margin: 0 0 0.75rem;
+    color: #947000;
+    font-size: 0.78rem;
+    font-weight: 800;
+    letter-spacing: 0.14em;
     text-transform: uppercase;
 }
 
 .title {
-    max-width: 760px;
     margin: 0;
-    font-size: clamp(2.8rem, 6.5vw, 5.2rem);
-    font-weight: 700;
-    line-height: 1.02;
-    letter-spacing: -0.035em;
-}
-
-.title span {
-    display: block;
-    color: #ffc400;
+    color: #191919;
+    font-size: clamp(2.5rem, 4.5vw, 3.8rem);
+    font-weight: 800;
+    line-height: 1.08;
+    letter-spacing: -0.045em;
 }
 
 .description {
-    max-width: 620px;
-    margin: 1.5rem 0 0;
-    color: rgb(255 255 255 / 84%);
-    font-size: clamp(1rem, 1.6vw, 1.2rem);
-    line-height: 1.7;
+    max-width: 590px;
+    margin: 1rem 0 0;
+    color: #625f57;
+    font-size: clamp(0.98rem, 1.3vw, 1.08rem);
+    line-height: 1.6;
 }
 
 .actions {
     display: flex;
     flex-wrap: wrap;
-    gap: 0.85rem;
-    margin-top: 2rem;
+    gap: 0.75rem;
+    margin-top: 1.25rem;
 }
 
 .primaryAction,
 .secondaryAction {
     display: inline-flex;
-    min-height: 3.25rem;
+    min-height: 3.1rem;
     align-items: center;
     justify-content: center;
-    gap: 0.7rem;
-    padding: 0.8rem 1.2rem;
+    gap: 0.65rem;
+    padding: 0.75rem 1.1rem;
     border: 1px solid transparent;
-    border-radius: 0.55rem;
-    font-weight: 700;
+    border-radius: 0.6rem;
+    font-weight: 750;
     transition: transform 160ms ease, background-color 160ms ease, border-color 160ms ease;
 }
 
 .primaryAction {
-    color: #111;
+    color: #171717;
     background: #ffc400;
+    box-shadow: 0 8px 18px rgb(161 123 0 / 16%);
 }
 
 .primaryAction:hover {
-    color: #111;
-    background: #ffd43b;
+    color: #171717;
+    background: #ffd84d;
     transform: translateY(-2px);
 }
 
 .secondaryAction {
-    color: #fff;
-    border-color: rgb(255 255 255 / 45%);
-    background: rgb(17 17 17 / 25%);
+    border-color: #ded8c8;
+    color: #302d25;
+    background: rgb(255 255 255 / 70%);
 }
 
 .secondaryAction:hover {
-    color: #fff;
-    border-color: #ffc400;
-    background: rgb(17 17 17 / 65%);
+    border-color: #c99b00;
+    color: #705500;
+    background: #fff;
 }
 
-.phoneLink {
+.quickLinks {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1rem 1.4rem;
+    margin-top: 1rem;
+}
+
+.phoneLink,
+.repairLink {
     display: inline-flex;
     align-items: center;
-    gap: 0.55rem;
-    margin-top: 1.6rem;
-    color: rgb(255 255 255 / 82%);
-    font-size: 0.95rem;
+    gap: 0.5rem;
+    color: #5c574a;
+    font-size: 0.9rem;
 }
 
 .phoneLink strong {
-    color: #ffc400;
+    color: #725700;
 }
 
-.phoneLink:hover {
-    color: #fff;
+.phoneLink:hover,
+.repairLink:hover {
+    color: #171717;
 }
 
-@media (max-width: 700px) {
-    .hero {
-        min-height: 36rem;
-    }
+.visual {
+    position: relative;
+    min-height: 320px;
+    overflow: hidden;
+    border: 8px solid rgb(255 255 255 / 75%);
+    border-radius: 1.5rem;
+    background: #eee6d4;
+    box-shadow: 0 24px 55px rgb(67 55 19 / 16%);
+}
 
-    .background {
-        object-position: 58% center;
-    }
+.background {
+    object-fit: cover;
+    object-position: center 45%;
+}
 
-    .overlay {
-        background:
-            linear-gradient(90deg, rgb(12 13 15 / 88%), rgb(12 13 15 / 66%)),
-            linear-gradient(0deg, rgb(12 13 15 / 40%), transparent);
-    }
+.locationBadge {
+    position: absolute;
+    right: 16px;
+    bottom: 16px;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    border: 1px solid rgb(255 255 255 / 72%);
+    border-radius: 999px;
+    background: rgb(255 255 255 / 94%);
+    padding: 10px 14px;
+    color: #353127;
+    font-size: 0.8rem;
+    font-weight: 700;
+    box-shadow: 0 6px 18px rgb(0 0 0 / 12%);
+}
 
+.locationBadge:hover {
+    color: #171717;
+    background: #fff;
+}
+
+.locationBadge :global(.anticon) {
+    color: #a17b00;
+}
+
+.primaryAction:focus-visible,
+.secondaryAction:focus-visible,
+.phoneLink:focus-visible,
+.repairLink:focus-visible,
+.locationBadge:focus-visible {
+    outline: 3px solid #806100;
+    outline-offset: 3px;
+}
+
+@media (max-width: 900px) {
     .container {
-        width: min(calc(100% - 2rem), 1160px);
-        padding: 4rem 0;
+        grid-template-columns: minmax(0, 1.1fr) minmax(260px, 0.9fr);
+        gap: 1.5rem;
+    }
+
+    .visual {
+        min-height: 280px;
+    }
+}
+
+@media (max-width: 760px) {
+    .container {
+        width: min(calc(100% - 2rem), 620px);
+        grid-template-columns: 1fr;
+        gap: 1.1rem;
+        padding: 26px 0 24px;
     }
 
     .title {
-        font-size: clamp(2.6rem, 11vw, 4rem);
+        font-size: clamp(2.15rem, 8vw, 3.1rem);
+    }
+
+    .visual {
+        display: none;
+    }
+}
+
+@media (max-width: 480px) {
+    .eyebrow {
+        margin-bottom: 0.6rem;
+        font-size: 0.7rem;
+    }
+
+    .title {
+        font-size: clamp(2rem, 9vw, 2.5rem);
+    }
+
+    .description {
+        margin-top: 0.75rem;
+        font-size: 0.95rem;
     }
 
     .actions {
         align-items: stretch;
         flex-direction: column;
+        gap: 0.55rem;
+        margin-top: 1rem;
     }
 
     .primaryAction,
     .secondaryAction {
         width: 100%;
+        min-height: 2.85rem;
+    }
+
+    .quickLinks {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 0.65rem;
+        margin-top: 0.8rem;
+    }
+
+    .locationBadge {
+        right: 10px;
+        bottom: 10px;
+        padding: 8px 11px;
+        font-size: 0.72rem;
     }
 }
 

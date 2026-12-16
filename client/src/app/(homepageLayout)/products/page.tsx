@@ -5,14 +5,14 @@ import frFR from "antd/locale/fr_FR";
 import {
     ArrowRightOutlined,
     FilterOutlined,
-    HomeOutlined,
     MobileOutlined,
     PhoneOutlined,
     SearchOutlined,
 } from "@ant-design/icons";
 import Image from "next/image";
 import Link from "next/link";
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { useRouter, useSearchParams } from "next/navigation";
 import { useDebounced } from "@/redux/hooks";
 import { useGetProductCategoriesQuery, useGetProductsQuery } from "@/redux/api/productsApi";
 import { Product } from "@/types/products";
@@ -22,7 +22,12 @@ const formatPrice = (price: number | string) =>
     new Intl.NumberFormat("fr-TN", { style: "currency", currency: "TND" }).format(Number(price));
 
 export default function ProductsPage() {
+    const router = useRouter();
+    const searchParams = useSearchParams();
+    const queryCategory = searchParams.get("category");
+    const querySearch = searchParams.get("searchTerm");
     const [search, setSearch] = useState("");
+    const [filtersOpen, setFiltersOpen] = useState(false);
     const [category, setCategory] = useState<string>();
     const [condition, setCondition] = useState<"new" | "used">();
     const [availability, setAvailability] = useState<"true" | "false">();
@@ -33,6 +38,17 @@ export default function ProductsPage() {
     const [page, setPage] = useState(1);
     const searchTerm = useDebounced({ searchQuery: search, delay: 400 });
     const { data: categories = [], isLoading: categoriesLoading } = useGetProductCategoriesQuery();
+
+    useEffect(() => {
+        setCategory(queryCategory || undefined);
+        setPage(1);
+    }, [queryCategory]);
+
+    useEffect(() => {
+        setSearch(querySearch || "");
+        setPage(1);
+    }, [querySearch]);
+
     const query = {
         page,
         limit: 12,
@@ -64,54 +80,27 @@ export default function ProductsPage() {
         setMinPrice(undefined);
         setMaxPrice(undefined);
         setPage(1);
+        router.replace("/products", { scroll: false });
+    };
+
+    const updateCategory = (value?: string) => {
+        setCategory(value);
+        setPage(1);
+        const params = new URLSearchParams(window.location.search);
+        if (value) {
+            params.set("category", value);
+        } else {
+            params.delete("category");
+        }
+        const queryString = params.toString();
+        router.replace(queryString ? `/products?${queryString}` : "/products", { scroll: false });
     };
 
     return (
         <ConfigProvider locale={frFR}>
             <main className={styles.page}>
-                <section className={styles.hero}>
-                    <div className={`container ${styles.heroInner}`}>
-                        <nav className={styles.breadcrumbs} aria-label="Fil d’Ariane">
-                            <Link href="/">
-                                <HomeOutlined aria-hidden="true" />
-                                Accueil
-                            </Link>
-                            <span aria-hidden="true">/</span>
-                            <span aria-current="page">Produits</span>
-                        </nav>
-
-                        <div className={styles.heroContent}>
-                            <div className={styles.heroCopy}>
-                                <span className={styles.eyebrow}>La boutique DONE TECH</span>
-                                <h1>
-                                    Le bon équipement,
-                                    <span> au bon endroit.</span>
-                                </h1>
-                                <p>
-                                    Smartphones, tablettes, ordinateurs et accessoires sélectionnés pour vous.
-                                </p>
-                            </div>
-                            <div className={styles.heroContactPanel}>
-                                <p>Besoin d’un conseil ?</p>
-                                <a className={styles.heroContact} href="tel:+21652548570">
-                                    <PhoneOutlined aria-hidden="true" />
-                                    <strong>52 548 570</strong>
-                                    <ArrowRightOutlined aria-hidden="true" />
-                                </a>
-                                <span>Notre équipe vous aide à choisir l’équipement adapté.</span>
-                            </div>
-                        </div>
-                    </div>
-                </section>
-
                 <div className={`container ${styles.catalogue}`}>
-                    <div className={styles.catalogueHeading}>
-                        <div>
-                            <span className={styles.sectionEyebrow}>Notre sélection</span>
-                            <h2>Explorez le catalogue</h2>
-                        </div>
-                        <p>Choisissez votre prochain appareil en quelques clics.</p>
-                    </div>
+                    <h1 className={styles.catalogueTitle}>Produits</h1>
 
                     <div className={styles.catalogueLayout}>
                         <aside className={styles.filterPanel} aria-label="Filtres des produits">
@@ -125,85 +114,99 @@ export default function ProductsPage() {
                                         Effacer
                                     </button>
                                 )}
+                                <button
+                                    type="button"
+                                    className={styles.mobileFilterToggle}
+                                    aria-expanded={filtersOpen}
+                                    aria-controls="product-filters"
+                                    onClick={() => setFiltersOpen((open) => !open)}
+                                >
+                                    {filtersOpen ? "Masquer" : "Filtrer"}
+                                </button>
                             </div>
 
-                            <label className={styles.fieldLabel} htmlFor="product-search">Recherche</label>
-                            <Input
-                                id="product-search"
-                                placeholder="Nom, marque ou modèle"
-                                prefix={<SearchOutlined className={styles.searchIcon} />}
-                                value={search}
-                                onChange={(event) => updateFilter(() => setSearch(event.target.value))}
-                                allowClear
-                                className={styles.searchInput}
-                            />
-
-                            <label className={styles.fieldLabel} htmlFor="product-category">Catégorie</label>
-                            <Select
-                                id="product-category"
-                                aria-label="Catégorie"
-                                value={category}
-                                onChange={(value) => updateFilter(() => setCategory(value))}
-                                options={categories.map((item) => ({ value: item.slug, label: item.name }))}
-                                loading={categoriesLoading}
-                                allowClear
-                                placeholder="Toutes les catégories"
-                                className={styles.select}
-                            />
-
-                            <label className={styles.fieldLabel} htmlFor="product-condition">État</label>
-                            <Select
-                                id="product-condition"
-                                aria-label="État du produit"
-                                value={condition}
-                                onChange={(value) => updateFilter(() => setCondition(value))}
-                                options={[
-                                    { value: "new", label: "Neuf" },
-                                    { value: "used", label: "Occasion" },
-                                ]}
-                                allowClear
-                                placeholder="Tous les états"
-                                className={styles.select}
-                            />
-
-                            <label className={styles.fieldLabel} htmlFor="product-availability">Disponibilité</label>
-                            <Select
-                                id="product-availability"
-                                aria-label="Disponibilité"
-                                value={availability}
-                                onChange={(value) => updateFilter(() => setAvailability(value))}
-                                options={[
-                                    { value: "true", label: "En stock" },
-                                    { value: "false", label: "Indisponible" },
-                                ]}
-                                allowClear
-                                placeholder="Toutes"
-                                className={styles.select}
-                            />
-
-                            <span className={styles.fieldLabel}>Budget (TND)</span>
-                            <div className={styles.priceRange}>
-                                <InputNumber
-                                    aria-label="Prix minimum"
-                                    min={0}
-                                    precision={3}
-                                    controls={false}
-                                    placeholder="Min."
-                                    value={minPrice}
-                                    onChange={(value) => updateFilter(() => setMinPrice(value ?? undefined))}
-                                    className={styles.priceInput}
+                            <div
+                                id="product-filters"
+                                className={`${styles.filterFields} ${filtersOpen ? styles.filterFieldsOpen : ""}`}
+                            >
+                                <label className={styles.fieldLabel} htmlFor="product-search">Recherche</label>
+                                <Input
+                                    id="product-search"
+                                    placeholder="Nom, marque ou modèle"
+                                    prefix={<SearchOutlined className={styles.searchIcon} />}
+                                    value={search}
+                                    onChange={(event) => updateFilter(() => setSearch(event.target.value))}
+                                    allowClear
+                                    className={styles.searchInput}
                                 />
-                                <span aria-hidden="true">—</span>
-                                <InputNumber
-                                    aria-label="Prix maximum"
-                                    min={0}
-                                    precision={3}
-                                    controls={false}
-                                    placeholder="Max."
-                                    value={maxPrice}
-                                    onChange={(value) => updateFilter(() => setMaxPrice(value ?? undefined))}
-                                    className={styles.priceInput}
+
+                                <label className={styles.fieldLabel} htmlFor="product-category">Catégorie</label>
+                                <Select
+                                    id="product-category"
+                                    aria-label="Catégorie"
+                                    value={category}
+                                    onChange={(value) => updateCategory(value)}
+                                    options={categories.map((item) => ({ value: item.slug, label: item.name }))}
+                                    loading={categoriesLoading}
+                                    allowClear
+                                    placeholder="Toutes les catégories"
+                                    className={styles.select}
                                 />
+
+                                <label className={styles.fieldLabel} htmlFor="product-condition">État</label>
+                                <Select
+                                    id="product-condition"
+                                    aria-label="État du produit"
+                                    value={condition}
+                                    onChange={(value) => updateFilter(() => setCondition(value))}
+                                    options={[
+                                        { value: "new", label: "Neuf" },
+                                        { value: "used", label: "Occasion" },
+                                    ]}
+                                    allowClear
+                                    placeholder="Tous les états"
+                                    className={styles.select}
+                                />
+
+                                <label className={styles.fieldLabel} htmlFor="product-availability">Disponibilité</label>
+                                <Select
+                                    id="product-availability"
+                                    aria-label="Disponibilité"
+                                    value={availability}
+                                    onChange={(value) => updateFilter(() => setAvailability(value))}
+                                    options={[
+                                        { value: "true", label: "En stock" },
+                                        { value: "false", label: "Indisponible" },
+                                    ]}
+                                    allowClear
+                                    placeholder="Toutes"
+                                    className={styles.select}
+                                />
+
+                                <span className={styles.fieldLabel}>Budget (TND)</span>
+                                <div className={styles.priceRange}>
+                                    <InputNumber
+                                        aria-label="Prix minimum"
+                                        min={0}
+                                        precision={3}
+                                        controls={false}
+                                        placeholder="Min."
+                                        value={minPrice}
+                                        onChange={(value) => updateFilter(() => setMinPrice(value ?? undefined))}
+                                        className={styles.priceInput}
+                                    />
+                                    <span aria-hidden="true">—</span>
+                                    <InputNumber
+                                        aria-label="Prix maximum"
+                                        min={0}
+                                        precision={3}
+                                        controls={false}
+                                        placeholder="Max."
+                                        value={maxPrice}
+                                        onChange={(value) => updateFilter(() => setMaxPrice(value ?? undefined))}
+                                        className={styles.priceInput}
+                                    />
+                                </div>
                             </div>
                         </aside>
 

@@ -1,6 +1,6 @@
 .section {
-    padding: 5.5rem 0;
-    background: #fff;
+    padding: 64px 0;
+    background: #f8f7f4;
 }
 
 .container {
@@ -10,8 +10,8 @@
 
 .heading {
     max-width: 680px;
-    margin: 0 auto 2.5rem;
-    text-align: center;
+    margin: 0 0 2rem;
+    text-align: left;
 }
 
 .eyebrow {
@@ -46,15 +46,13 @@
 .card {
     overflow: hidden;
     border: 1px solid #ececec;
-    border-radius: 1rem;
+    border-radius: 14px;
     background: #fff;
-    box-shadow: 0 0.75rem 2rem rgb(17 17 17 / 6%);
-    transition: transform 180ms ease, box-shadow 180ms ease;
+    transition: border-color 180ms ease;
 }
 
 .card:hover {
-    transform: translateY(-4px);
-    box-shadow: 0 1rem 2.5rem rgb(17 17 17 / 12%);
+    border-color: #d7bd56;
 }
 
 .imageLink {
@@ -106,7 +104,7 @@
 
 @media (max-width: 800px) {
     .section {
-        padding: 4rem 0;
+        padding: 44px 0;
     }
 
     .grid {

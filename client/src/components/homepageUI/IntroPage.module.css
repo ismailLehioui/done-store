@@ -1,6 +1,6 @@
 .section {
-    padding: 6rem 0;
-    background: #f7f6f2;
+    padding: 64px 0;
+    background: #f8f7f4;
 }
 
 .container {
@@ -16,40 +16,13 @@
     position: relative;
     min-height: 430px;
     overflow: hidden;
-    border-radius: 1.25rem;
+    border-radius: 14px;
     background: #e8e4d8;
 }
 
 .image {
     object-fit: cover;
     object-position: center;
-}
-
-.imageCaption {
-    position: absolute;
-    right: 1rem;
-    bottom: 1rem;
-    left: 1rem;
-    display: flex;
-    align-items: center;
-    gap: 0.6rem;
-    width: fit-content;
-    max-width: calc(100% - 2rem);
-    padding: 0.8rem 1rem;
-    border: 1px solid rgb(255 255 255 / 28%);
-    border-radius: 0.6rem;
-    color: #fff;
-    background: rgb(17 17 17 / 82%);
-    font-size: 0.9rem;
-    font-weight: 700;
-}
-
-.captionDot {
-    width: 0.55rem;
-    height: 0.55rem;
-    flex: 0 0 0.55rem;
-    border-radius: 50%;
-    background: #ffc400;
 }
 
 .content {
@@ -118,7 +91,7 @@
 
 @media (max-width: 800px) {
     .section {
-        padding: 4.5rem 0;
+        padding: 44px 0;
     }
 
     .container {

@@ -21,10 +21,6 @@ const IntroPage = () => (
                     sizes="(max-width: 800px) 100vw, 50vw"
                     className={styles.image}
                 />
-                <div className={styles.imageCaption}>
-                    <span className={styles.captionDot} />
-                    <span>DONE TECH · Vente & réparation</span>
-                </div>
             </div>
 
             <div className={styles.content}>

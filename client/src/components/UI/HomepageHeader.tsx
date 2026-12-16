@@ -4,6 +4,12 @@ import Image from 'next/image';
 import logoDark from '@/assets/logo-dark.png';
 import Link from 'next/link';
 import { Dropdown, MenuProps } from 'antd';
+import {
+  AppstoreOutlined,
+  ArrowRightOutlined,
+  DownOutlined,
+  SearchOutlined,
+} from '@ant-design/icons';
 import { usePathname, useRouter } from 'next/navigation';
 import { isLoggedIn, loggedOut } from '@/service/auth.service';
 import { authKey } from '@/constants/storageKey';
@@ -12,14 +18,29 @@ import { useAppSelector } from '@/redux/hooks';
 import { userLoggedOut } from '@/redux/slice/userSlice';
 import useAuthCheck from '@/redux/hooks/useAuthCheck';
 import { useEffect, useState } from 'react';
+import type { FormEvent } from 'react';
+import { useGetProductCategoriesQuery } from '@/redux/api/productsApi';
+import { ProductCategory } from '@/types/products';
 import styles from './HomepageHeader.module.css';
 
-const navigationItems = [
+type NavigationItem = { label: string; href: string };
+
+const navigationItems: NavigationItem[] = [
   { label: 'Accueil', href: '/' },
-  { label: 'Produits', href: '/products' },
-  { label: 'Blog', href: '/blog' },
+  { label: 'Smartphones', href: '/products?category=smartphones' },
+];
+
+const secondaryNavigationItems: NavigationItem[] = [
+  { label: 'Actualités', href: '/blog' },
+  { label: 'Réparation', href: '/get-appointment' },
   { label: 'Contact', href: '/contact' },
-  { label: 'À propos', href: '/about' },
+];
+
+const fallbackCategories: ProductCategory[] = [
+  { id: 'tablettes', name: 'Tablettes', slug: 'tablettes', isActive: true },
+  { id: 'pc-portables', name: 'PC portables', slug: 'pc-portables', isActive: true },
+  { id: 'mac', name: 'Mac', slug: 'mac', isActive: true },
+  { id: 'accessoires', name: 'Accessoires', slug: 'accessoires', isActive: true },
 ];
 
 export default function HomepageHeader() {
@@ -30,12 +51,18 @@ export default function HomepageHeader() {
   const [authChecked, setAuthChecked] = useState(false);
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [isHeaderVisible, setIsHeaderVisible] = useState(true);
+  const [headerSearch, setHeaderSearch] = useState('');
   const user = useAppSelector((state) => state.auth.user);
+  const { data: categories = [] } = useGetProductCategoriesQuery();
 
   useEffect(() => {
     setIsLogin(isLoggedIn());
     setAuthChecked(true);
   }, []);
+
+  useEffect(() => {
+    setHeaderSearch(new URLSearchParams(window.location.search).get('searchTerm') || '');
+  }, [pathname]);
 
   useEffect(() => {
     let lastScrollY = window.scrollY;
@@ -77,6 +104,13 @@ export default function HomepageHeader() {
     router.push('/login');
   };
 
+  const submitSearch = (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    const searchTerm = headerSearch.trim();
+    router.push(searchTerm ? `/products?searchTerm=${encodeURIComponent(searchTerm)}` : '/products');
+    setIsMenuOpen(false);
+  };
+
   const dashboardPath =
     user?.role === 'admin' || user?.role === 'super_admin'
       ? '/admin/dashboard'
@@ -92,6 +126,75 @@ export default function HomepageHeader() {
       ),
     },
   ];
+
+  const orderedCategories = [...(categories.length ? categories : fallbackCategories)].sort(
+    (first, second) => {
+      const order = ['smartphones', 'tablettes', 'pc-portables', 'mac', 'accessoires'];
+      const firstOrder = order.indexOf(first.slug);
+      const secondOrder = order.indexOf(second.slug);
+      return (firstOrder < 0 ? order.length : firstOrder) -
+        (secondOrder < 0 ? order.length : secondOrder);
+    },
+  );
+
+  const categoryMenuItems: MenuProps['items'] = [
+    {
+      key: 'all-products',
+      label: (
+        <Link
+          href="/products"
+          className={styles.allProductsLink}
+          onClick={() => setIsMenuOpen(false)}
+        >
+          <span className={styles.allProductsIcon}>
+            <AppstoreOutlined aria-hidden="true" />
+          </span>
+          <span className={styles.allProductsText}>
+            <strong>Tous les produits</strong>
+            <small>Découvrir la boutique</small>
+          </span>
+          <ArrowRightOutlined className={styles.categoryMenuArrow} aria-hidden="true" />
+        </Link>
+      ),
+    },
+    {
+      type: 'group',
+      label: <span className={styles.categoryMenuHeading}>Parcourir par catégorie</span>,
+      children: orderedCategories.map((category) => ({
+        key: category.slug,
+        label: (
+          <Link
+            href={`/products?category=${encodeURIComponent(category.slug)}`}
+            className={styles.categoryMenuLink}
+            onClick={() => setIsMenuOpen(false)}
+          >
+            <span>{category.name}</span>
+            <ArrowRightOutlined className={styles.categoryMenuArrow} aria-hidden="true" />
+          </Link>
+        ),
+      })),
+    },
+  ];
+
+  const renderNavigationItems = (items: NavigationItem[]) =>
+    items.map(({ label, href }) => {
+      const itemPath = href.split('?')[0];
+      const isActive =
+        pathname === itemPath || (itemPath !== '/' && pathname.startsWith(`${itemPath}/`));
+
+      return (
+        <li key={href}>
+          <Link
+            href={href}
+            className={`${styles.navLink} ${isActive ? styles.navLinkActive : ''}`}
+            aria-current={isActive ? 'page' : undefined}
+            onClick={() => setIsMenuOpen(false)}
+          >
+            {label}
+          </Link>
+        </li>
+      );
+    });
 
   return (
     <header className={`${styles.header} ${isHeaderVisible ? '' : styles.headerHidden}`}>
@@ -129,25 +232,47 @@ export default function HomepageHeader() {
           id="primary-navigation"
           className={`${styles.navigation} ${isMenuOpen ? styles.navigationOpen : ''}`}
         >
+          <form className={styles.searchForm} role="search" onSubmit={submitSearch}>
+            <label className={styles.visuallyHidden} htmlFor="header-product-search">
+              Rechercher un produit
+            </label>
+            <input
+              id="header-product-search"
+              type="search"
+              name="searchTerm"
+              placeholder="Rechercher un produit"
+              value={headerSearch}
+              onChange={(event) => setHeaderSearch(event.target.value)}
+              className={styles.searchInput}
+            />
+            <button type="submit" className={styles.searchButton} aria-label="Lancer la recherche">
+              <SearchOutlined aria-hidden="true" />
+            </button>
+          </form>
+
           <nav aria-label="Navigation principale">
             <ul className={styles.links}>
-              {navigationItems.map(({ label, href }) => {
-                const isActive =
-                  pathname === href || (href !== '/' && pathname.startsWith(`${href}/`));
-
-                return (
-                  <li key={href}>
-                    <Link
-                      href={href}
-                      className={`${styles.navLink} ${isActive ? styles.navLinkActive : ''}`}
-                      aria-current={isActive ? 'page' : undefined}
-                      onClick={() => setIsMenuOpen(false)}
-                    >
-                      {label}
-                    </Link>
-                  </li>
-                );
-              })}
+              {renderNavigationItems(navigationItems)}
+              <li>
+                <Dropdown
+                  menu={{ items: categoryMenuItems }}
+                  trigger={['hover', 'click']}
+                  mouseEnterDelay={0.08}
+                  mouseLeaveDelay={0.2}
+                  placement="bottomRight"
+                  rootClassName={styles.categoryDropdown}
+                >
+                  <button
+                    type="button"
+                    className={`${styles.navLink} ${pathname === '/products' ? styles.navLinkActive : ''} ${styles.categoryToggle}`}
+                    aria-label="Parcourir les catégories de produits"
+                  >
+                    Boutique
+                    <DownOutlined aria-hidden="true" />
+                  </button>
+                </Dropdown>
+              </li>
+              {renderNavigationItems(secondaryNavigationItems)}
             </ul>
           </nav>
 

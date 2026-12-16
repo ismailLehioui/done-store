@@ -38,27 +38,33 @@
 <br />
 
 <!-- Table of Contents -->
+
 # Table of Contents
 
 - [About the Project](#about-the-project)
-  * [Screenshots](#screenshots)
-  * [Tech Stack](#tech-stack)
-  * [Features](#features)
-  * [Color Reference](#color-reference)
-  * [Environment Variables](#environment-variables)
+  - [Screenshots](#screenshots)
+  - [Tech Stack](#tech-stack)
+  - [Features](#features)
+  - [Color Reference](#color-reference)
+  - [Environment Variables](#environment-variables)
 - [Getting Started](#getting-started)
-  * [Prerequisites](#prerequisites)
-  * [Installation](#installation)
-  * [Run Locally](#run-locally)
-  * [Deployment](#deployment)
+  - [Prerequisites](#prerequisites)
+  - [Installation](#installation)
+  - [Run Locally](#run-locally)
+  - [Deployment](#deployment)
 - [Contributing](#contributing)
 - [Contact](#contact)
-  
+
 <!-- Features -->
+
 ### Features
+
 <!-- About the Project -->
+
 ## What Features Will You Find Here?
-  ### Admin
+
+### Admin
+
     - Dynamic home page, serving as the landing page for all users.
     - Admin and user dashboards.
     - User login page with professional handling of all kinds of validations.
@@ -69,12 +75,14 @@
     - **Customer Management:** - Manage customer accounts, including account creation.
     - **Communication:** - Communicate with customers and technicians to provide updates, address concerns, and resolve issues.
     - **Reporting and Analytics:**
-   - Generate reports on repair service performance, revenue, and other key metrics.
 
-  ### Super Admin
+- Generate reports on repair service performance, revenue, and other key metrics.
+
+### Super Admin
+
     - ** User Role Management:** - Super Admins can create, modify, or delete admin accounts and have access to all functionality.
 
-  ### Customer Features
+### Customer Features
 
     - **Registration and Login ** - Customers can create accounts and log in to access the website's features.
     - **Service Request:** - Users can request repairs for their mobile devices, providing details such as device type, issue description, and preferred appointment time.
@@ -85,8 +93,8 @@
     - **Messaging and Notifications:** - Receive notifications about repair updates and communicate with the service team.
     - ** Profile Management:** - Update personal information, including contact details and payment methods.
 
-
 <!-- Screenshots -->
+
 ### Screenshots
 
 <div align="center"> 
@@ -96,8 +104,8 @@
   <img src="https://res.cloudinary.com/dg8dkpulv/image/upload/v1701016107/screencapture-fix-my-phone-ujjalzaman-vercel-app-blog-2023-11-25-22_02_02_h61aph.png" />
 </div>
 
-
 <!-- TechStack -->
+
 ### Tech Stack
 
 <details>
@@ -134,18 +142,22 @@
 </details>
 
 <!-- Color Reference -->
+
 ### Color Reference
 
-| Color             | Hex                                                                |
-| ----------------- | ------------------------------------------------------------------ |
-| Primary Color | ![#457b9d](https://via.placeholder.com/10/222831?text=+) #457b9d |
+| Color           | Hex                                                              |
+| --------------- | ---------------------------------------------------------------- |
+| Primary Color   | ![#457b9d](https://via.placeholder.com/10/222831?text=+) #457b9d |
 | Secondary Color | ![#588157](https://via.placeholder.com/10/393E46?text=+) #588157 |
-| Accent Color | ![#1d3557](https://via.placeholder.com/10/00ADB5?text=+) #1d3557 |
-| Text Color | ![#1d3557](https://via.placeholder.com/10/EEEEEE?text=+) #1d3557 |
+| Accent Color    | ![#1d3557](https://via.placeholder.com/10/00ADB5?text=+) #1d3557 |
+| Text Color      | ![#1d3557](https://via.placeholder.com/10/EEEEEE?text=+) #1d3557 |
 
 <!-- Getting Started -->
+
 ## Getting Started
+
 ### The front-end and Express code are in the same directory, with the Express API located at ./api and frontend is ./client directory
+
 1. Clone or download the project source code to your local machine.
 2. Install dependencies. This can be done using a package manager such as npm (Node Package Manager) or yarn.
 3. Run the development server. This can be done using a command line tool such as the terminal, where you can run the command npm start or yarn start.
@@ -158,10 +170,12 @@ git clone https://github.com/Ujjalzaman/Repair-mobile-nextjs-full-stack.git
 ```
 
 ### 2. Install Frontend Dependencies:
+
 ```bash
 cd client
 npm install
 ```
+
 Setup environment for the frontend:
 Under the src/app folder, create an env.local file.
 
@@ -174,6 +188,7 @@ STRIPE_SECRET_KEY=sk_test_656565  # Replace with your Stripe secret key
 ```
 
 ### 3. Install Backend Project:
+
     To set up an Express API in the "./api" directory of a project, you can follow these steps:
     1. Install the required dependencies by running npm install or yarn install in the terminal and including the express module as a dependency.
     2. Set up the server and configure middleware in a file such as index.js within the "./api" directory. Import the express module and create an instance of an express application, set up routes for handling HTTP requests, and configure middleware for handling requests and responses.
@@ -208,16 +223,15 @@ STRIPE_SECRET_KEY=sk_test_656565  # Replace with your Stripe secret key
     ```
 
 <!-- Prerequisites -->
+
 ### Prerequisites
-
-
 
 ```bash
  In this project use nodejs 20
 ```
 
-
 <!-- Contributing -->
+
 ## Contributing
 
 <a href="#">
@@ -232,16 +246,15 @@ See `contributing.md` for ways to get started.
 
 1. Fork the repository by clicking the "Fork" button on the top right corner of the project's GitHub page. This will create a copy of the project in your own GitHub account.
 
-2. Clone the forked repository to your local machine by running the command ``` git clone https://github.com/your-username/online-doctor-appointment.git ``` in your terminal.
+2. Clone the forked repository to your local machine by running the command `git clone https://github.com/your-username/online-doctor-appointment.git` in your terminal.
 
 3.Install the project's dependencies by running npm install or yarn install in the project's root directory.
-Create a new branch for your changes by running the command ``` git checkout -b branch-name ```, where branch-name is a descriptive name for your branch.
+Create a new branch for your changes by running the command `git checkout -b branch-name`, where branch-name is a descriptive name for your branch.
 Make your desired changes to the code.
 
-4.Test your changes locally by running npm start or yarn start and accessing the project in your web browser at ``` http://localhost:3000 ``` or another specified URL.
-5. Add and commit your changes to your local repository by running the command git add . followed by ``` git commit -m "Your commit message here" ```
+4.Test your changes locally by running npm start or yarn start and accessing the project in your web browser at `http://localhost:3000` or another specified URL. 5. Add and commit your changes to your local repository by running the command git add . followed by `git commit -m "Your commit message here"`
 
-6. Push your changes to your forked repository by running the command ``` git push origin branch-name ```
+6. Push your changes to your forked repository by running the command `git push origin branch-name`
 
 7. Create a pull request (PR) by navigating to your forked repository on GitHub and clicking the "New pull request" button. Make sure that the base branch is set to the original project's branch that you want to contribute to, and the head branch is set to your forked repository's branch that contains your changes.
 
@@ -252,8 +265,8 @@ Wait for the project's maintainers to review your pull request and provide feedb
 
 Thank you for considering this project. If you have any questions, please do not hesitate to contact me.
 
-
 <!-- Contact -->
+
 ## Contact
 
 Ujjal zaman - [@linkedin](www.linkedin.com/in/ujjal-zaman) - ujjalzaman@gmail.com

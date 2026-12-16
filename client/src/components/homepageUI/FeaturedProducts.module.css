@@ -1,0 +1,263 @@
+.section {
+    padding: 44px 0 52px;
+    background: #f8f7f4;
+}
+
+.container {
+    max-width: 1180px;
+}
+
+.heading {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 20px;
+    margin-bottom: 20px;
+}
+
+.eyebrow {
+    display: block;
+    margin-bottom: 6px;
+    color: #947000;
+    font-size: 11px;
+    font-weight: 750;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+}
+
+.heading h2 {
+    margin: 0;
+    color: #171717;
+    font-size: clamp(23px, 2.5vw, 30px);
+    font-weight: 800;
+}
+
+.allProducts {
+    display: inline-flex;
+    flex: 0 0 auto;
+    align-items: center;
+    gap: 8px;
+    color: #705500;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.allProducts:hover {
+    color: #171717;
+}
+
+.productGrid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.productCard {
+    min-width: 0;
+    overflow: hidden;
+    border: 1px solid #e8e5de;
+    border-radius: 12px;
+    background: #fff;
+    transition: border-color 160ms ease, transform 160ms ease;
+}
+
+.productCard:hover {
+    border-color: #d7bd56;
+    transform: translateY(-2px);
+}
+
+.productLink {
+    display: flex;
+    height: 100%;
+    flex-direction: column;
+    color: inherit;
+}
+
+.productImage {
+    position: relative;
+    aspect-ratio: 4 / 3;
+    overflow: hidden;
+    background: #f0efec;
+}
+
+.image {
+    object-fit: contain;
+    padding: 12px;
+}
+
+.condition {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    border-radius: 999px;
+    background: #fff;
+    padding: 4px 8px;
+    color: #38362f;
+    font-size: 10px;
+    font-weight: 700;
+}
+
+.imagePlaceholder {
+    display: grid;
+    width: 100%;
+    height: 100%;
+    place-items: center;
+    color: #a17b00;
+    font-size: 30px;
+}
+
+.productInfo {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    padding: 13px;
+}
+
+.category {
+    overflow: hidden;
+    color: #88700e;
+    font-size: 10px;
+    font-weight: 700;
+    text-overflow: ellipsis;
+    text-transform: uppercase;
+    white-space: nowrap;
+}
+
+.productName {
+    display: -webkit-box;
+    overflow: hidden;
+    min-height: 40px;
+    margin: 6px 0 9px;
+    color: #191919;
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 1.4;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+}
+
+.productFooter {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 5px 8px;
+    margin-top: auto;
+}
+
+.productFooter strong {
+    color: #171717;
+    font-size: 15px;
+    font-weight: 800;
+}
+
+.productFooter span {
+    color: #287348;
+    font-size: 10px;
+    font-weight: 650;
+}
+
+.discover {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-top: 11px;
+    border-top: 1px solid #efeee9;
+    padding-top: 9px;
+    color: #705500;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.emptyState {
+    margin: 0;
+    border: 1px solid #e8e5de;
+    border-radius: 10px;
+    background: #fff;
+    padding: 20px;
+    color: #686868;
+    text-align: center;
+}
+
+.skeletonCard {
+    overflow: hidden;
+    border: 1px solid #e8e5de;
+    border-radius: 12px;
+    background: #fff;
+}
+
+.skeletonImage {
+    aspect-ratio: 4 / 3;
+    background: linear-gradient(90deg, #eee 25%, #f6f6f6 50%, #eee 75%);
+    background-size: 200% 100%;
+    animation: shimmer 1.4s infinite linear;
+}
+
+.skeletonBody {
+    display: grid;
+    gap: 10px;
+    padding: 13px;
+}
+
+.skeletonBody span {
+    height: 12px;
+    border-radius: 8px;
+    background: linear-gradient(90deg, #eee 25%, #f6f6f6 50%, #eee 75%);
+    background-size: 200% 100%;
+    animation: shimmer 1.4s infinite linear;
+}
+
+.skeletonBody span:first-child {
+    width: 45%;
+}
+
+.skeletonBody span:last-child {
+    width: 65%;
+}
+
+@keyframes shimmer {
+    to {
+        background-position: -200% 0;
+    }
+}
+
+@media (max-width: 760px) {
+    .section {
+        padding: 30px 0 38px;
+    }
+
+    .productGrid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+    }
+
+    .productImage {
+        aspect-ratio: 1 / 1;
+    }
+
+    .productInfo {
+        padding: 11px;
+    }
+
+    .productFooter strong {
+        font-size: 13px;
+    }
+}
+
+@media (max-width: 420px) {
+    .heading {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 10px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .productCard,
+    .skeletonImage,
+    .skeletonBody span {
+        animation: none;
+        transition: none;
+    }
+}

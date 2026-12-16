@@ -11,9 +11,9 @@ import { useRouter } from "next/navigation";
 import Form from "../Forms/Form";
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import { Alert, Space } from 'antd';
 import { GoogleLogin, GoogleOAuthProvider } from '@react-oauth/google';
 import { useGoogleLoginMutation } from '@/redux/api/authApi';
+import styles from "./Login.module.css";
 
 type FormValues = {
     id: string;
@@ -51,10 +51,6 @@ const LoginPage = () => {
         }
     }, [isError, error, isSuccess, data, router])
 
-    const onClose = (e: React.MouseEvent<HTMLButtonElement, MouseEvent>) => {
-        console.log(e, 'I was closed.');
-    };
-
     const handleGoogleSuccess = async (credentialResponse: any) => {
         if (!credentialResponse.credential) return;
         try {
@@ -79,28 +75,26 @@ const LoginPage = () => {
         <Row
             justify="center"
             align="middle"
+            gutter={[24, 24]}
+            className={styles.loginLayout}
             style={{
                 minHeight: "100vh",
             }}
         >
-            <Col sm={12} md={16} lg={10}>
-                <Image src={loginImage} width={500} alt="login image" />
+            <Col xs={0} sm={12} md={16} lg={10} className={styles.illustrationColumn}>
+                <Image
+                    src={loginImage}
+                    width={500}
+                    height={500}
+                    alt="Illustration de connexion"
+                    className={styles.illustration}
+                    priority
+                />
             </Col>
-            <Col sm={12} md={8} lg={8}>
-                <h1
-                    style={{
-                        margin: "15px 0px",
-                    }}
-                >
+            <Col xs={24} sm={12} md={8} lg={8} className={styles.formColumn}>
+                <h1 className={styles.heading}>
                     First login your account
                 </h1>
-                <Alert
-                    message="To All Testers !Please don`t misuse any unauthorized actions!"
-                    description="Email : admin@gmail.com & Password : 123456"
-                    type="warning"
-                    closable
-                    onClose={onClose}
-                />
                 <div>
                     <Form submitHandler={onSubmit}>
                         <div>
@@ -119,11 +113,11 @@ const LoginPage = () => {
                         </Button>
                     </Form>
                     {googleClientId && (
-                        <div className="mt-3">
+                        <div className={styles.googleLogin}>
                             <GoogleLogin
                                 onSuccess={handleGoogleSuccess}
                                 onError={() => setErrorMessage('Google login was cancelled or failed')}
-                                width="300"
+                                width="260"
                             />
                         </div>
                     )}

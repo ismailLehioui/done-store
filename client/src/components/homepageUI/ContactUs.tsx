@@ -5,7 +5,6 @@ import Image from 'next/image';
 import {
     ArrowRightOutlined,
     EnvironmentOutlined,
-    MessageOutlined,
     PhoneOutlined,
 } from '@ant-design/icons';
 import contactImage from '@/assets/homepage/contact.png';
@@ -43,14 +42,6 @@ const ContactUs = () => {
                             Une question sur un appareil, une réparation ou un produit ?
                             L’équipe DONE TECH est à votre écoute.
                         </p>
-                        <a className={styles.phoneLink} href="tel:+21652548570">
-                            <PhoneOutlined aria-hidden="true" />
-                            <span>
-                                Appelez-nous
-                                <strong>+216 52 548 570</strong>
-                            </span>
-                            <ArrowRightOutlined aria-hidden="true" />
-                        </a>
                     </div>
                     <div className={styles.heroVisual}>
                         <Image
@@ -66,12 +57,7 @@ const ContactUs = () => {
 
                 <div className={styles.contactGrid}>
                     <aside className={styles.details} aria-label="Coordonnées DONE TECH">
-                        <span className={styles.detailsEyebrow}>Restons en contact</span>
-                        <h2>Nous sommes là pour vous aider.</h2>
-                        <p className={styles.detailsIntro}>
-                            Choisissez le moyen qui vous convient pour nous joindre.
-                        </p>
-
+                        <h2>Nos coordonnées</h2>
                         <a className={styles.detailCard} href="tel:+21652548570">
                             <span className={styles.detailIcon}>
                                 <PhoneOutlined aria-hidden="true" />
@@ -98,23 +84,11 @@ const ContactUs = () => {
                             </span>
                             <ArrowRightOutlined className={styles.detailArrow} aria-hidden="true" />
                         </a>
-
-                        <p className={styles.detailsNote}>
-                            <MessageOutlined aria-hidden="true" />
-                            Pour une réparation, indiquez le modèle de votre appareil et le
-                            problème rencontré.
-                        </p>
                     </aside>
 
                     <div className={styles.formCard}>
                         <div className={styles.formHeading}>
-                            <span className={styles.formIcon}>
-                                <MessageOutlined aria-hidden="true" />
-                            </span>
-                            <div>
-                                <h2>Écrivez-nous</h2>
-                                <p>Votre message s’ouvrira dans WhatsApp pour être envoyé.</p>
-                            </div>
+                            <h2>Écrivez-nous</h2>
                         </div>
 
                         <form className={styles.form} onSubmit={handleSubmit}>
@@ -164,8 +138,8 @@ const ContactUs = () => {
                                 <ArrowRightOutlined aria-hidden="true" />
                             </button>
                             <p className={styles.formNote}>
-                                WhatsApp s’ouvrira avec votre message prérempli. Vous pourrez le
-                                vérifier avant de l’envoyer.
+                                WhatsApp s’ouvrira avec votre message prérempli. Vérifiez-le avant
+                                l’envoi.
                             </p>
                         </form>
                     </div>
