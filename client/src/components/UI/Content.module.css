@@ -1,0 +1,22 @@
+.content {
+  min-width: 0;
+  min-height: 100vh;
+  background: #f5f6f8;
+}
+
+.pageContent {
+  min-width: 0;
+  padding: 10px;
+}
+
+@media (max-width: 991px) {
+  .pageContent {
+    padding: 12px 16px 28px;
+  }
+}
+
+@media (max-width: 575px) {
+  .pageContent {
+    padding: 10px 12px 24px;
+  }
+}

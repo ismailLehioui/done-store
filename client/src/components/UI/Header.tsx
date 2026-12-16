@@ -1,14 +1,19 @@
-import { Dropdown, Layout, MenuProps, Row, Button, Space, Avatar } from 'antd';
+import { Dropdown, Layout, MenuProps, Button, Avatar } from 'antd';
 import { useRouter } from 'next/navigation';
 const { Header: AntHeader, } = Layout;
-import { UserOutlined } from "@ant-design/icons";
+import { MenuOutlined, UserOutlined } from "@ant-design/icons";
 import { loggedOut } from '@/service/auth.service';
 import { authKey } from '@/constants/storageKey';
 import { useAppSelector } from '@/redux/hooks';
 import { userLoggedOut } from '@/redux/slice/userSlice';
 import useAuthCheck from '@/redux/hooks/useAuthCheck';
+import styles from './header.module.css';
 
-const Header = () => {
+type HeaderProps = {
+    onOpenSidebar: () => void;
+};
+
+const Header = ({ onOpenSidebar }: HeaderProps) => {
     useAuthCheck();
     const user = useAppSelector((state) => state.auth.user);
     const router = useRouter();
@@ -29,22 +34,22 @@ const Header = () => {
         },
     ];
     return (
-        <AntHeader className="shadow" style={{ background: "#fff", textTransform: "uppercase" }}>
-            <Row
-                justify="end"
-                align="middle"
-                style={{ height: "100%" }}>
-                <div className='d-flex gap-2'>
-                    <p className='text-uppercase text-black'>{user?.role}</p>
-                    <Dropdown menu={{ items }}>
-                        <a>
-                            <Space wrap size={16}>
-                                <Avatar size="large" icon={<UserOutlined />} />
-                            </Space>
-                        </a>
-                    </Dropdown>
-                </div>
-            </Row>
+        <AntHeader className={styles.header}>
+            <Button
+                type="text"
+                className={styles.menuButton}
+                icon={<MenuOutlined />}
+                aria-label="Ouvrir le menu de navigation"
+                onClick={onOpenSidebar}
+            />
+            <div className={styles.account}>
+                <span className={styles.role}>{user?.role || "Compte"}</span>
+                <Dropdown menu={{ items }} trigger={["click"]}>
+                    <button type="button" className={styles.accountButton} aria-label="Menu du compte">
+                        <Avatar size="large" icon={<UserOutlined />} />
+                    </button>
+                </Dropdown>
+            </div>
         </AntHeader>
     )
 }

@@ -23,11 +23,13 @@ const data = {
     ],
 };
 const options: ChartOptions<'pie'> = {
+    responsive: true,
+    maintainAspectRatio: false,
     animation: false,
 };
 
 const PieChart = () => (
-    <div style={{ maxHeight: '30rem', maxWidth: '100%' }}>
+    <div style={{ width: '100%', height: '100%', minWidth: 0 }}>
         <Pie data={data} options={options} />
     </div>
 );

@@ -1,63 +1,27 @@
+import styles from "./TotalCard.module.css";
+
 const TotalCard = () => {
+  const cards = [
+    { label: "Revenus mensuels", value: "$40,000", icon: "ri-briefcase-line", variant: "gold" },
+    { label: "Revenus annuels", value: "$40,000", icon: "ri-money-dollar-circle-line", variant: "yellow" },
+    { label: "Réparations terminées", value: "260", icon: "ri-task-line", variant: "navy" },
+    { label: "En attente", value: "40", icon: "ri-loader-line", variant: "red" },
+  ];
+
   return (
-    <div className="row">
-          <div className="col-md-3 col-sm-12">
-            <div className="border-5 border-primary border-start card shadow border-0 p-2 text-dark" style={{background:'#ffc400'}}>
-              <div className="d-flex justify-content-between align-items-center">
-                <div>
-                  <h6 className="py-2">EARNINGS (MONTHLY)</h6>
-                  <h6>$40,000</h6>
-                </div>
-                <div>
-                  <i className="ri-briefcase-line" style={{ fontSize: '4rem', color: '#d6d6d6' }}></i>
-                </div>
-              </div>
-            </div>
+    <div className={styles.statsGrid}>
+      {cards.map((card) => (
+        <article className={`${styles.statCard} ${styles[card.variant]}`} key={card.label}>
+          <div className={styles.statCopy}>
+            <h2>{card.label}</h2>
+            <p>{card.value}</p>
           </div>
-
-
-          <div className="col-md-3 col-sm-12">
-            <div className="border-5 border-primary border-start card shadow border-0 p-2 text-dark" style={{background:'#ffd84d'}}>
-              <div className="d-flex justify-content-between align-items-center">
-                <div>
-                  <h6 className="py-2">EARNINGS (ANNUAL)</h6>
-                  <h5>$40,000</h5>
-                </div>
-                <div>
-                  <i className="ri-money-dollar-circle-line" style={{ fontSize: '4rem', color: '#d6d6d6' }}></i>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <div className="col-md-3 col-sm-12">
-            <div className="border-5 border-primary border-start text-white card shadow border-0 p-2" style={{background:'#1d3557'}}>
-              <div className="d-flex justify-content-between align-items-center">
-                <div>
-                  <h6 className="py-2">COMPLETED (MONTHLY)</h6>
-                  <h5>260</h5>
-                </div>
-                <div>
-                  <i className="ri-task-line" style={{ fontSize: '4rem', color: '#d6d6d6' }}></i>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <div className="col-md-3 col-sm-12">
-            <div className="border-5 border-primary border-start text-white card shadow border-0 p-2" style={{background:'#e63946'}}>
-              <div className="d-flex justify-content-between align-items-center">
-                <div>
-                  <h6 className="py-2">PENDING (MONTHLY)</h6>
-                  <h5>40</h5>
-                </div>
-                <div>
-                  <i className="ri-loader-line" style={{ fontSize: '4rem', color: '#d6d6d6' }}></i>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
+          <span className={styles.iconFrame} aria-hidden="true">
+            <i className={card.icon} />
+          </span>
+        </article>
+      ))}
+    </div>
   )
 }
 

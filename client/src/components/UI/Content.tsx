@@ -2,13 +2,19 @@
 
 import { Layout } from 'antd';
 import Header from './Header';
+import styles from './Content.module.css';
 const { Content } = Layout;
 
-const Contents = ({ children }: { children: React.ReactNode }) => {
+type ContentsProps = {
+    children: React.ReactNode;
+    onOpenSidebar: () => void;
+};
+
+const Contents = ({ children, onOpenSidebar }: ContentsProps) => {
     return (
-        <Content style={{ minHeight: '100vh' }}>
-            <Header />
-            <div style={{ padding: "10px" }}>
+        <Content className={styles.content}>
+            <Header onOpenSidebar={onOpenSidebar} />
+            <div className={styles.pageContent}>
                 {children}
             </div>
         </Content>

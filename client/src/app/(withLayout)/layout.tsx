@@ -11,6 +11,7 @@ const DashboardLayout = ({ children }: { children: React.ReactNode }) => {
   const isUserLoggedIn = isLoggedIn();
   const router = useRouter();
   const [isLoading, setIsLoading] = useState<boolean>(false);
+  const [mobileSidebarOpen, setMobileSidebarOpen] = useState(false);
 
   useEffect(() => {
     if (!isUserLoggedIn) {
@@ -34,8 +35,11 @@ const DashboardLayout = ({ children }: { children: React.ReactNode }) => {
 
   return (
     <Layout hasSider style={{ minHeight: '100vh' }}>
-      <SideBar />
-      <Contents>
+      <SideBar
+        mobileOpen={mobileSidebarOpen}
+        onMobileClose={() => setMobileSidebarOpen(false)}
+      />
+      <Contents onOpenSidebar={() => setMobileSidebarOpen(true)}>
         {children}
       </Contents>
     </Layout>

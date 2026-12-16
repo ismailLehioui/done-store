@@ -1,7 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { Layout, Menu } from "antd";
+import { Drawer, Layout, Menu } from "antd";
 import { sidebarItems } from "@/constants/sidebarItems";
 import Image from "next/image";
 import avatar from "@/assets/avatar.jpg";
@@ -15,7 +15,12 @@ import styles from "./Sidebar.module.css";
 
 const { Sider } = Layout;
 
-const SideBar = () => {
+type SideBarProps = {
+    mobileOpen: boolean;
+    onMobileClose: () => void;
+};
+
+const SideBar = ({ mobileOpen, onMobileClose }: SideBarProps) => {
     const [collapsed, setCollapsed] = useState(false);
     const userInfo = getUserInfo();
     const id = userInfo?.id;
@@ -35,18 +40,11 @@ const SideBar = () => {
     const profileHref = data?.role ? `/${data.role}/view-profile` : "/";
     const displayName = data?.name || "Mon compte";
 
-    return (
-        <Sider
-            collapsible
-            collapsed={collapsed}
-            onCollapse={setCollapsed}
-            width={280}
-            collapsedWidth={76}
-            className={styles.sider}
-        >
+    const renderSidebarContent = (isCollapsed: boolean) => (
+        <>
             <div className={styles.brand}>
                 <span className={styles.brandMark}>D</span>
-                {!collapsed && (
+                {!isCollapsed && (
                     <span className={styles.brandText}>
                         DONE TECH
                         <small>{isAdmin ? "ESPACE ADMINISTRATION" : "ESPACE CLIENT"}</small>
@@ -54,7 +52,7 @@ const SideBar = () => {
                 )}
             </div>
 
-            <div className={`${styles.profile} ${collapsed ? styles.profileCollapsed : ""}`}>
+            <div className={`${styles.profile} ${isCollapsed ? styles.profileCollapsed : ""}`}>
                 <div className={styles.avatarFrame}>
                     <Image
                         src={data?.profileImg || avatar}
@@ -64,7 +62,7 @@ const SideBar = () => {
                         className={styles.avatar}
                     />
                 </div>
-                {!collapsed && (
+                {!isCollapsed && (
                     <div className={styles.profileDetails}>
                         <h2 className={styles.name}>{displayName}</h2>
                         <p className={styles.email} title={data?.email || undefined}>
@@ -74,11 +72,11 @@ const SideBar = () => {
                             {isAdmin ? "Administrateur" : "Client"}
                         </span>
                         <div className={styles.profileActions}>
-                            <Link href={profileHref} className={styles.profileLink}>
+                            <Link href={profileHref} className={styles.profileLink} onClick={onMobileClose}>
                                 <UserOutlined />
                                 <span>Profil</span>
                             </Link>
-                            <Link href="/" className={styles.homeLink}>
+                            <Link href="/" className={styles.homeLink} onClick={onMobileClose}>
                                 Accueil
                             </Link>
                         </div>
@@ -87,16 +85,42 @@ const SideBar = () => {
             </div>
 
             <div className={styles.menuSection}>
-                {!collapsed && <p className={styles.sectionLabel}>MENU PRINCIPAL</p>}
+                {!isCollapsed && <p className={styles.sectionLabel}>MENU PRINCIPAL</p>}
                 <Menu
                     theme="dark"
                     mode="inline"
                     selectedKeys={selectedKey ? [selectedKey] : []}
                     items={items}
                     className={styles.menu}
+                    onClick={onMobileClose}
                 />
             </div>
-        </Sider>
+        </>
+    );
+
+    return (
+        <>
+            <Sider
+                collapsible
+                collapsed={collapsed}
+                onCollapse={setCollapsed}
+                width={280}
+                collapsedWidth={76}
+                className={styles.sider}
+            >
+                {renderSidebarContent(collapsed)}
+            </Sider>
+            <Drawer
+                title="Navigation"
+                placement="left"
+                width={280}
+                open={mobileOpen}
+                onClose={onMobileClose}
+                rootClassName={styles.mobileDrawer}
+            >
+                {renderSidebarContent(false)}
+            </Drawer>
+        </>
     );
 };
 

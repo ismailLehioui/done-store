@@ -1,3 +1,61 @@
-.headerhtn {
-    color: red;
+.header {
+  display: flex;
+  height: 72px;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 32px;
+  border-bottom: 1px solid #eceef1;
+  background: #fff;
+  line-height: normal;
+}
+
+.menuButton {
+  display: none;
+  width: 42px;
+  height: 42px;
+  color: #242424;
+  font-size: 19px;
+}
+
+.account {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-left: auto;
+}
+
+.role {
+  color: #666;
+  font-size: 13px;
+  font-weight: 700;
+  text-transform: capitalize;
+}
+
+.accountButton {
+  display: inline-flex;
+  align-items: center;
+  border: 0;
+  border-radius: 50%;
+  padding: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+@media (max-width: 991px) {
+  .menuButton {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+}
+
+@media (max-width: 575px) {
+  .header {
+    height: 64px;
+    padding: 0 16px;
+  }
+
+  .role {
+    font-size: 12px;
+  }
 }

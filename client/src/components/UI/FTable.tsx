@@ -1,4 +1,5 @@
 import { Table } from "antd";
+import styles from "./FTable.module.css";
 
 interface IProps {
     dataSource: any;
@@ -31,15 +32,18 @@ const FTable = ({
         showPagination: true
     } : false;
     return (
-        <Table
-            loading={loading}
-            dataSource={dataSource}
-            columns={columns}
-            rowKey="id"
-            onChange={onTableChange}
-            pagination={paginationConfig}
-        />
-
+        <div className={styles.tableViewport}>
+            <Table
+                className={styles.table}
+                loading={loading}
+                dataSource={dataSource}
+                columns={columns}
+                rowKey="id"
+                onChange={onTableChange}
+                pagination={paginationConfig}
+                scroll={{ x: "max-content" }}
+            />
+        </div>
     )
 }
 export default FTable;

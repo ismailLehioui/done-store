@@ -1,0 +1,58 @@
+.tableViewport {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid #e8ebef;
+  border-radius: 12px;
+  background: #fff;
+}
+
+.table {
+  min-width: 0;
+}
+
+.table :global(.ant-table) {
+  border-radius: 12px;
+}
+
+.table :global(.ant-table-thead > tr > th) {
+  background: #f7f8fa;
+  color: #3a3f46;
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.table :global(.ant-table-tbody > tr > td) {
+  color: #4b5057;
+  white-space: nowrap;
+}
+
+.table :global(.ant-table-tbody > tr:hover > td) {
+  background: #fff9e6 !important;
+}
+
+.table :global(.ant-table-content) {
+  overflow-x: auto !important;
+  overscroll-behavior-x: contain;
+}
+
+.table :global(.ant-table-pagination) {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin: 14px 12px !important;
+}
+
+@media (max-width: 575px) {
+  .tableViewport {
+    border-radius: 10px;
+  }
+
+  .table :global(.ant-table-thead > tr > th),
+  .table :global(.ant-table-tbody > tr > td) {
+    padding: 10px 12px;
+  }
+}
