@@ -1,7 +1,7 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import { EnvironmentOutlined, PhoneOutlined } from '@ant-design/icons';
-import logo from '@/assets/logo.png';
+import logoDark from '@/assets/logo-dark.png';
 import styles from './Footer.module.css';
 
 const discoveryLinks = [
@@ -22,7 +22,7 @@ const Footer = () => (
             <div className={styles.main}>
                 <div className={styles.brand}>
                     <Link href="/" className={styles.logoBox} aria-label="DONE TECH, accueil">
-                        <Image src={logo} width={160} height={64} alt="DONE TECH" />
+                        <Image src={logoDark} width={150} height={77} alt="DONE TECH" />
                     </Link>
                     <p>
                         Vente, échange, accessoires et réparation de smartphones, tablettes,
