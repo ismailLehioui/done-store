@@ -26,9 +26,10 @@ const beforeUpload = (file: RcFile) => {
 };
 type ImageUploadProps = {
     name: string;
+    buttonLabel?: string;
 }
 
-const UploadImage = ({ name }: ImageUploadProps) => {
+const UploadImage = ({ name, buttonLabel = "Upload" }: ImageUploadProps) => {
     const [loading, setLoading] = useState(false);
     const [imageUrl, setImageUrl] = useState<string>();
     const { setValue, formState: { isSubmitted } } = useFormContext();
@@ -57,7 +58,7 @@ const UploadImage = ({ name }: ImageUploadProps) => {
     const uploadButton = (
         <div>
             {loading ? <LoadingOutlined /> : <PlusOutlined />}
-            <div style={{ marginTop: 8 }}>Upload</div>
+            <div style={{ marginTop: 8 }}>{buttonLabel}</div>
         </div>
     );
 
