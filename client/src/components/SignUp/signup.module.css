@@ -1,0 +1,275 @@
+.page {
+    display: grid;
+    min-height: 100vh;
+    grid-template-columns: minmax(360px, 0.9fr) 1.1fr;
+    background: #f8f7f4;
+}
+
+/* ---------- brand side (same warm gradient as the homepage carousel) ---------- */
+.brandPanel {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    overflow: hidden;
+    background: linear-gradient(150deg, #ffffff 0%, #fff8e1 55%, #ffe9a8 100%);
+    padding: 40px 48px;
+}
+
+.brandPanel::after {
+    position: absolute;
+    right: -120px;
+    bottom: -120px;
+    width: 360px;
+    height: 360px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgb(255 196 0 / 35%), transparent 70%);
+    content: "";
+}
+
+.logoLink {
+    width: fit-content;
+}
+
+.brandText {
+    position: relative;
+    z-index: 1;
+    max-width: 420px;
+}
+
+.eyebrow {
+    color: #947000;
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+}
+
+.brandText h2 {
+    margin: 12px 0 26px;
+    color: #171717;
+    font-size: clamp(28px, 3vw, 38px);
+    font-weight: 800;
+    line-height: 1.15;
+}
+
+.benefits {
+    display: grid;
+    gap: 14px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.benefits li {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    color: #38362f;
+    font-size: 15px;
+}
+
+.benefits :global(.anticon) {
+    margin-top: 3px;
+    color: #d4a200;
+}
+
+.brandFoot {
+    position: relative;
+    z-index: 1;
+    margin: 0;
+    color: #6b685f;
+    font-size: 13px;
+}
+
+/* ---------- form side ---------- */
+.formPanel {
+    display: grid;
+    place-items: center;
+    padding: 40px 24px;
+}
+
+.card {
+    width: 100%;
+    max-width: 460px;
+    border: 1px solid #ece8de;
+    border-radius: 18px;
+    background: #fff;
+    padding: 32px;
+    box-shadow: 0 18px 40px -24px rgb(32 29 21 / 25%);
+}
+
+.backLink {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: #6b685f;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.backLink:hover {
+    color: #171717;
+}
+
+.mobileLogo {
+    display: none;
+}
+
+.title {
+    margin: 18px 0 6px;
+    color: #171717;
+    font-size: 28px;
+    font-weight: 800;
+}
+
+.subtitle {
+    margin: 0 0 22px;
+    color: #6b685f;
+    font-size: 15px;
+}
+
+.google {
+    display: flex;
+    justify-content: center;
+}
+
+.divider {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 20px 0;
+    color: #8a8780;
+    font-size: 12px;
+}
+
+.divider::before,
+.divider::after {
+    height: 1px;
+    flex: 1;
+    background: #ece8de;
+    content: "";
+}
+
+.fields {
+    display: grid;
+    gap: 14px;
+}
+
+.fieldRow {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+}
+
+.field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    color: #38362f;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.field :global(.ant-input-affix-wrapper),
+.field :global(.ant-input) {
+    border-color: #e4e0d7;
+    border-radius: 10px;
+    background: #fbfaf7;
+}
+
+.field :global(.ant-input-affix-wrapper:hover),
+.field :global(.ant-input:hover),
+.field :global(.ant-input-affix-wrapper-focused),
+.field :global(.ant-input:focus) {
+    border-color: #d4a200;
+    box-shadow: 0 0 0 3px rgb(255 196 0 / 18%);
+}
+
+.field :global(.ant-input-affix-wrapper .ant-input) {
+    background: transparent;
+}
+
+.error {
+    margin: 12px 0 0;
+    color: #d6332a;
+    font-size: 13px;
+}
+
+.submit {
+    width: 100%;
+    min-height: 48px;
+    margin-top: 20px;
+    border: 0;
+    border-radius: 10px;
+    background: #171717;
+    color: #fff;
+    font-size: 15px;
+    font-weight: 800;
+    cursor: pointer;
+    transition: background 160ms ease, color 160ms ease;
+}
+
+.submit:hover:not(:disabled) {
+    background: #ffc400;
+    color: #171717;
+}
+
+.submit:disabled {
+    opacity: 0.7;
+    cursor: wait;
+}
+
+.switch {
+    margin: 18px 0 0;
+    color: #6b685f;
+    font-size: 14px;
+    text-align: center;
+}
+
+.switch a {
+    color: #171717;
+    font-weight: 700;
+    text-decoration: underline;
+    text-decoration-color: #ffc400;
+    text-underline-offset: 3px;
+}
+
+@media (max-width: 900px) {
+    .page {
+        grid-template-columns: 1fr;
+    }
+
+    .brandPanel {
+        display: none;
+    }
+
+    .formPanel {
+        padding: 20px 14px;
+        background: linear-gradient(180deg, #fff8e1 0%, #f8f7f4 40%);
+    }
+
+    .mobileLogo {
+        display: block;
+        width: fit-content;
+        margin: 14px auto 0;
+    }
+
+    .title {
+        text-align: center;
+    }
+
+    .subtitle {
+        text-align: center;
+    }
+}
+
+@media (max-width: 480px) {
+    .card {
+        padding: 22px 18px;
+    }
+
+    .fieldRow {
+        grid-template-columns: 1fr;
+    }
+}
