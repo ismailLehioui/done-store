@@ -21,6 +21,8 @@ import { useEffect, useState } from 'react';
 import type { FormEvent } from 'react';
 import { useGetProductCategoriesQuery } from '@/redux/api/productsApi';
 import { ProductCategory } from '@/types/products';
+import useShopPersistence from '@/redux/hooks/useShopPersistence';
+import MobileShop, { ShopPanel } from './MobileShop';
 import styles from './HomepageHeader.module.css';
 
 type NavigationItem = { label: string; href: string };
@@ -45,6 +47,7 @@ const fallbackCategories: ProductCategory[] = [
 
 export default function HomepageHeader() {
   useAuthCheck();
+  useShopPersistence();
   const router = useRouter();
   const pathname = usePathname();
   const [isLogin, setIsLogin] = useState(false);
@@ -52,6 +55,7 @@ export default function HomepageHeader() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [isHeaderVisible, setIsHeaderVisible] = useState(true);
   const [headerSearch, setHeaderSearch] = useState('');
+  const [shopPanel, setShopPanel] = useState<ShopPanel>(null);
   const user = useAppSelector((state) => state.auth.user);
   const { data: categories = [] } = useGetProductCategoriesQuery();
 
@@ -72,7 +76,7 @@ export default function HomepageHeader() {
       const currentScrollY = window.scrollY;
       const scrollDifference = currentScrollY - lastScrollY;
 
-      if (currentScrollY <= 80 || isMenuOpen) {
+      if (currentScrollY <= 80 || isMenuOpen || shopPanel) {
         setIsHeaderVisible(true);
       } else if (scrollDifference > 6) {
         setIsHeaderVisible(false);
@@ -96,7 +100,7 @@ export default function HomepageHeader() {
       window.removeEventListener('scroll', handleScroll);
       if (animationFrame) window.cancelAnimationFrame(animationFrame);
     };
-  }, [isMenuOpen]);
+  }, [isMenuOpen, shopPanel]);
 
   const logout = () => {
     loggedOut(authKey);
@@ -196,7 +200,29 @@ export default function HomepageHeader() {
       );
     });
 
+  const mobileNavigationItems: NavigationItem[] = [
+    navigationItems[0],
+    { label: 'Boutique', href: '/products' },
+    ...navigationItems.slice(1),
+    ...secondaryNavigationItems,
+  ];
+
+  const mobileAccountSlot = authChecked && (
+    isLogin ? (
+      <>
+        <Link href={dashboardPath} className={styles.dashboardLink}>Tableau de bord</Link>
+        <button type="button" className={styles.loginLink} onClick={logout}>Déconnexion</button>
+      </>
+    ) : (
+      <>
+        <Link href="/login" className={styles.loginLink}>Connexion</Link>
+        <Link href="/signup" className={styles.signupLink}>Inscription</Link>
+      </>
+    )
+  );
+
   return (
+    <>
     <header className={`${styles.header} ${isHeaderVisible ? '' : styles.headerHidden}`}>
       <div className={`container ${styles.container}`}>
         <Link
@@ -327,5 +353,13 @@ export default function HomepageHeader() {
         </div>
       </div>
     </header>
+    <MobileShop
+      panel={shopPanel}
+      onPanelChange={setShopPanel}
+      categories={orderedCategories}
+      navigationItems={mobileNavigationItems}
+      accountSlot={mobileAccountSlot}
+    />
+    </>
   );
 }

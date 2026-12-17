@@ -3,6 +3,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { Product } from '@/types/products';
 import { formatPrice, getActivePromo } from '@/utils/productPricing';
+import { AddToCartButton, FavoriteButton } from './ShopButtons';
 import styles from './FeaturedProducts.module.css';
 
 const ProductCard = ({ product }: { product: Product }) => {
@@ -45,6 +46,8 @@ const ProductCard = ({ product }: { product: Product }) => {
                     </span>
                 </div>
             </Link>
+            <FavoriteButton product={product} className={styles.favoriteButton} activeClassName={styles.favoriteActive} />
+            <AddToCartButton product={product} className={styles.cartButton} label="Ajouter" />
         </article>
     );
 };

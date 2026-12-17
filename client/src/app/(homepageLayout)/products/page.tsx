@@ -26,6 +26,8 @@ export default function ProductsPage() {
     const queryCategory = searchParams.get("category");
     const querySearch = searchParams.get("searchTerm");
     const onSale = searchParams.get("onSale") === "true";
+    const queryMinPrice = searchParams.get("minPrice");
+    const queryMaxPrice = searchParams.get("maxPrice");
     const [search, setSearch] = useState("");
     const [filtersOpen, setFiltersOpen] = useState(false);
     const [category, setCategory] = useState<string>();
@@ -43,6 +45,13 @@ export default function ProductsPage() {
         setCategory(queryCategory || undefined);
         setPage(1);
     }, [queryCategory]);
+
+    // price range coming from the mobile filters drawer
+    useEffect(() => {
+        setMinPrice(queryMinPrice ? Number(queryMinPrice) : undefined);
+        setMaxPrice(queryMaxPrice ? Number(queryMaxPrice) : undefined);
+        setPage(1);
+    }, [queryMinPrice, queryMaxPrice]);
 
     useEffect(() => {
         setSearch(querySearch || "");

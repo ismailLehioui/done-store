@@ -114,3 +114,10 @@ ul {
   pointer-events: none;
   color: #aaa;
 }
+
+/* keep public pages clear of the fixed mobile shop bar */
+@media (max-width: 1199px) {
+  body:has([data-shop-bar]) {
+    padding-bottom: calc(64px + env(safe-area-inset-bottom));
+  }
+}

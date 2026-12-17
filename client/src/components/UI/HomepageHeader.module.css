@@ -617,6 +617,16 @@
     font-size: 14px;
   }
 
+  /* phones/tablets: the menu lives in the bottom bar drawer */
+  .menuToggle,
+  .navigation {
+    display: none !important;
+  }
+
+  .searchForm {
+    flex: 1 1 auto;
+  }
+
   .menuToggle {
     flex: 0 0 auto;
     width: 40px;

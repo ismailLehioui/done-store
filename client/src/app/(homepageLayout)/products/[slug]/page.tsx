@@ -10,6 +10,7 @@ import { useGetProductQuery } from "@/redux/api/productsApi";
 import { Product } from "@/types/products";
 import styles from "./product-detail.module.css";
 import SimilarProducts from "@/components/homepageUI/SimilarProducts";
+import { AddToCartButton, FavoriteButton } from "@/components/homepageUI/ShopButtons";
 
 import { formatPrice, getActivePromo } from "@/utils/productPricing";
 
@@ -196,6 +197,11 @@ function ProductDetails({
                         </>
                     )}
                 </dl>
+
+                <div className={styles.shopActions}>
+                    <AddToCartButton product={product} className={styles.addToCart} />
+                    <FavoriteButton product={product} className={styles.favorite} activeClassName={styles.favoriteActive} />
+                </div>
 
                 <div className={styles.orderPanel}>
                     <a href="tel:+21652548570" className={styles.orderButton}>
