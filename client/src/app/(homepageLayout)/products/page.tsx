@@ -1,13 +1,12 @@
 "use client";
 
-import { Alert, ConfigProvider, Empty, Input, InputNumber, Pagination, Select } from "antd";
+import { Alert, ConfigProvider, Empty, InputNumber, Pagination, Select, Slider } from "antd";
 import frFR from "antd/locale/fr_FR";
 import {
     ArrowRightOutlined,
     FilterOutlined,
     MobileOutlined,
     PhoneOutlined,
-    SearchOutlined,
 } from "@ant-design/icons";
 import Image from "next/image";
 import Link from "next/link";
@@ -93,6 +92,24 @@ export default function ProductsPage() {
         router.replace("/products", { scroll: false });
     };
 
+    // Highest published price bounds the price slider.
+    const { data: priciest } = useGetProductsQuery({ page: 1, limit: 1, sortBy: "price", sortOrder: "desc" });
+    const priceCeiling = Math.ceil(Number(priciest?.data?.[0]?.price ?? 10000));
+    const [priceDraft, setPriceDraft] = useState<[number, number]>([0, priceCeiling]);
+
+    useEffect(() => {
+        setPriceDraft([minPrice ?? 0, maxPrice ?? priceCeiling]);
+    }, [minPrice, maxPrice, priceCeiling]);
+
+    const applyPrice = () => {
+        const [low, high] = priceDraft;
+        const params = new URLSearchParams(window.location.search);
+        if (low > 0) params.set("minPrice", String(low)); else params.delete("minPrice");
+        if (high < priceCeiling) params.set("maxPrice", String(high)); else params.delete("maxPrice");
+        const queryString = params.toString();
+        router.replace(queryString ? `/products?${queryString}` : "/products", { scroll: false });
+    };
+
     const updateCategory = (value?: string) => {
         setCategory(value);
         setPage(1);
@@ -139,84 +156,112 @@ export default function ProductsPage() {
                                 id="product-filters"
                                 className={`${styles.filterFields} ${filtersOpen ? styles.filterFieldsOpen : ""}`}
                             >
-                                <label className={styles.fieldLabel} htmlFor="product-search">Recherche</label>
-                                <Input
-                                    id="product-search"
-                                    placeholder="Nom, marque ou modèle"
-                                    prefix={<SearchOutlined className={styles.searchIcon} />}
-                                    value={search}
-                                    onChange={(event) => updateFilter(() => setSearch(event.target.value))}
-                                    allowClear
-                                    className={styles.searchInput}
-                                />
-
-                                <label className={styles.fieldLabel} htmlFor="product-category">Catégorie</label>
-                                <Select
-                                    id="product-category"
-                                    aria-label="Catégorie"
-                                    value={category}
-                                    onChange={(value) => updateCategory(value)}
-                                    options={categories.map((item) => ({ value: item.slug, label: item.name }))}
-                                    loading={categoriesLoading}
-                                    allowClear
-                                    placeholder="Toutes les catégories"
-                                    className={styles.select}
-                                />
-
-                                <label className={styles.fieldLabel} htmlFor="product-condition">État</label>
-                                <Select
-                                    id="product-condition"
-                                    aria-label="État du produit"
-                                    value={condition}
-                                    onChange={(value) => updateFilter(() => setCondition(value))}
-                                    options={[
-                                        { value: "new", label: "Neuf" },
-                                        { value: "used", label: "Occasion" },
-                                    ]}
-                                    allowClear
-                                    placeholder="Tous les états"
-                                    className={styles.select}
-                                />
-
-                                <label className={styles.fieldLabel} htmlFor="product-availability">Disponibilité</label>
-                                <Select
-                                    id="product-availability"
-                                    aria-label="Disponibilité"
-                                    value={availability}
-                                    onChange={(value) => updateFilter(() => setAvailability(value))}
-                                    options={[
-                                        { value: "true", label: "En stock" },
-                                        { value: "false", label: "Indisponible" },
-                                    ]}
-                                    allowClear
-                                    placeholder="Toutes"
-                                    className={styles.select}
-                                />
-
-                                <span className={styles.fieldLabel}>Budget (TND)</span>
-                                <div className={styles.priceRange}>
-                                    <InputNumber
-                                        aria-label="Prix minimum"
+                                <section className={styles.filterBlock}>
+                                    <h3>Filtrer par prix</h3>
+                                    <Slider
+                                        range
                                         min={0}
-                                        precision={3}
-                                        controls={false}
-                                        placeholder="Min."
-                                        value={minPrice}
-                                        onChange={(value) => updateFilter(() => setMinPrice(value ?? undefined))}
-                                        className={styles.priceInput}
+                                        max={priceCeiling}
+                                        step={10}
+                                        value={priceDraft}
+                                        onChange={(value) => setPriceDraft(value as [number, number])}
+                                        aria-label="Fourchette de prix"
                                     />
-                                    <span aria-hidden="true">—</span>
-                                    <InputNumber
-                                        aria-label="Prix maximum"
-                                        min={0}
-                                        precision={3}
-                                        controls={false}
-                                        placeholder="Max."
-                                        value={maxPrice}
-                                        onChange={(value) => updateFilter(() => setMaxPrice(value ?? undefined))}
-                                        className={styles.priceInput}
-                                    />
-                                </div>
+                                    <div className={styles.priceRange}>
+                                        <InputNumber
+                                            aria-label="Prix minimum"
+                                            min={0}
+                                            max={priceDraft[1]}
+                                            controls={false}
+                                            value={priceDraft[0]}
+                                            onChange={(value) => setPriceDraft([Number(value ?? 0), priceDraft[1]])}
+                                            addonAfter="DT"
+                                            className={styles.priceInput}
+                                        />
+                                        <InputNumber
+                                            aria-label="Prix maximum"
+                                            min={priceDraft[0]}
+                                            max={priceCeiling}
+                                            controls={false}
+                                            value={priceDraft[1]}
+                                            onChange={(value) => setPriceDraft([priceDraft[0], Number(value ?? priceCeiling)])}
+                                            addonAfter="DT"
+                                            className={styles.priceInput}
+                                        />
+                                    </div>
+                                    <button type="button" className={styles.applyButton} onClick={applyPrice}>
+                                        Filtrer
+                                    </button>
+                                </section>
+
+                                <section className={styles.filterBlock}>
+                                    <h3>Catégories de produits</h3>
+                                    <ul className={styles.optionList}>
+                                        <li>
+                                            <button
+                                                type="button"
+                                                className={!category ? styles.optionActive : undefined}
+                                                onClick={() => updateCategory(undefined)}
+                                            >
+                                                <span>Toutes les catégories</span>
+                                            </button>
+                                        </li>
+                                        {categories.map((item) => (
+                                            <li key={item.id}>
+                                                <button
+                                                    type="button"
+                                                    className={category === item.slug ? styles.optionActive : undefined}
+                                                    aria-pressed={category === item.slug}
+                                                    onClick={() => updateCategory(item.slug)}
+                                                >
+                                                    <span>{item.name}</span>
+                                                    {item._count && <span className={styles.optionCount}>{item._count.products}</span>}
+                                                </button>
+                                            </li>
+                                        ))}
+                                        {categoriesLoading && <li className={styles.optionHint}>Chargement…</li>}
+                                    </ul>
+                                </section>
+
+                                <section className={styles.filterBlock}>
+                                    <h3>État</h3>
+                                    <div className={styles.chips}>
+                                        {[
+                                            { value: undefined, label: "Tous" },
+                                            { value: "new", label: "Neuf" },
+                                            { value: "used", label: "Occasion" },
+                                        ].map((option) => (
+                                            <button
+                                                type="button"
+                                                key={option.label}
+                                                className={condition === option.value ? styles.chipActive : undefined}
+                                                onClick={() => updateFilter(() => setCondition(option.value as typeof condition))}
+                                            >
+                                                {option.label}
+                                            </button>
+                                        ))}
+                                    </div>
+                                </section>
+
+                                <section className={styles.filterBlock}>
+                                    <h3>Disponibilité</h3>
+                                    <div className={styles.chips}>
+                                        {[
+                                            { value: undefined, label: "Tous" },
+                                            { value: "true", label: "En stock" },
+                                            { value: "false", label: "Indisponible" },
+                                        ].map((option) => (
+                                            <button
+                                                type="button"
+                                                key={option.label}
+                                                className={availability === option.value ? styles.chipActive : undefined}
+                                                onClick={() => updateFilter(() => setAvailability(option.value as typeof availability))}
+                                            >
+                                                {option.label}
+                                            </button>
+                                        ))}
+                                    </div>
+                                </section>
                             </div>
                         </aside>
 

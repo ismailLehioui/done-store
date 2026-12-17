@@ -1,3 +1,4 @@
+import { ShopRoutes } from "../modules/shop/shop.route";
 import express from 'express';
 import { UserRoutes } from '../modules/users/users.route';
 import { AuthRoutes } from '../modules/auth/auth.route';
@@ -21,6 +22,7 @@ const modulesRoutes = [
     { path: '/payment', route: PaymentRoutes },
     { path: '/products', route: ProductsRoutes },
     { path: '/announcements', route: AnnouncementRoutes },
+    { path: '/shop', route: ShopRoutes },
 ]
 
 modulesRoutes.map((route) => router.use(route.path, route.route))

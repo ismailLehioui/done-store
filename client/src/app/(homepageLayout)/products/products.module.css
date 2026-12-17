@@ -32,6 +32,128 @@
     box-shadow: 0 8px 26px rgba(17, 17, 17, 0.04);
 }
 
+/* desktop: the filter panel stays in view while the products scroll */
+@media (min-width: 901px) {
+    .filterPanel {
+        position: sticky;
+        top: 96px;
+        align-self: start;
+        max-height: calc(100vh - 116px);
+        overflow-y: auto;
+        scrollbar-width: thin;
+    }
+}
+
+.filterBlock {
+    padding-bottom: 18px;
+    margin-bottom: 18px;
+    border-bottom: 1px solid #efede6;
+}
+
+.filterBlock:last-child {
+    padding-bottom: 0;
+    margin-bottom: 0;
+    border-bottom: 0;
+}
+
+.filterBlock h3 {
+    margin: 0 0 12px;
+    color: #1d1d1d;
+    font-size: 15px;
+    font-weight: 700;
+}
+
+.applyButton {
+    width: 100%;
+    margin-top: 12px;
+    border: 0;
+    border-radius: 8px;
+    background: #171717;
+    padding: 10px 16px;
+    color: #fff;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 160ms ease, color 160ms ease;
+}
+
+.applyButton:hover {
+    background: #ffc400;
+    color: #171717;
+}
+
+.optionList {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.optionList button {
+    display: flex;
+    width: 100%;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    border: 0;
+    border-radius: 7px;
+    background: none;
+    padding: 7px 8px;
+    color: #4a4740;
+    font-size: 14px;
+    text-align: left;
+    cursor: pointer;
+    transition: background 140ms ease;
+}
+
+.optionList button:hover {
+    background: #f6f5f1;
+}
+
+.optionList .optionActive {
+    background: #fff6d6;
+    color: #171717;
+    font-weight: 700;
+}
+
+.optionCount {
+    min-width: 32px;
+    border: 1px solid #e4e0d7;
+    border-radius: 999px;
+    padding: 1px 8px;
+    color: #6b685f;
+    font-size: 12px;
+    font-weight: 500;
+    text-align: center;
+}
+
+.optionHint {
+    padding: 7px 8px;
+    color: #8a8780;
+    font-size: 13px;
+}
+
+.chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.chips button {
+    border: 1px solid #e4e0d7;
+    border-radius: 999px;
+    background: #fff;
+    padding: 5px 12px;
+    color: #4a4740;
+    font-size: 13px;
+    cursor: pointer;
+}
+
+.chips .chipActive {
+    border-color: #171717;
+    background: #171717;
+    color: #fff;
+}
+
 .filterHeading {
     display: flex;
     align-items: center;

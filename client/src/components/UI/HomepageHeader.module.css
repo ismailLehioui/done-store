@@ -10,6 +10,52 @@
   will-change: transform;
 }
 
+/* desktop favourites / cart icons, aligned with the account links */
+.shopIcons {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding-right: 12px;
+  margin-right: 4px;
+  border-right: 1px solid #ece8de;
+}
+
+.shopIcon {
+  position: relative;
+  display: grid;
+  width: 40px;
+  height: 40px;
+  place-items: center;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: #1d1d1d;
+  font-size: 20px;
+  cursor: pointer;
+  transition: background 160ms ease;
+}
+
+.shopIcon:hover {
+  background: #f4f3ef;
+}
+
+.shopBadge {
+  position: absolute;
+  top: 2px;
+  right: 0;
+  display: grid;
+  min-width: 18px;
+  height: 18px;
+  place-items: center;
+  border-radius: 999px;
+  background: #ffc400;
+  padding: 0 4px;
+  color: #171717;
+  font-size: 11px;
+  font-weight: 800;
+  line-height: 1;
+}
+
 .headerHidden {
   transform: translateY(-100%);
 }

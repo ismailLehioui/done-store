@@ -27,7 +27,9 @@ export const SHOP_STORAGE_KEY = "donetech-shop";
 
 const initialState: ShopState = { hydrated: false, cart: [], favorites: [] };
 
-export const toShopItem = (product: Product): ShopItem => ({
+export const toShopItem = (
+    product: Pick<Product, "id" | "slug" | "name" | "price" | "oldPrice" | "promoEndsAt" | "images" | "stock">,
+): ShopItem => ({
     id: product.id,
     slug: product.slug,
     name: product.name,

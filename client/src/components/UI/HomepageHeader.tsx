@@ -8,7 +8,9 @@ import {
   AppstoreOutlined,
   ArrowRightOutlined,
   DownOutlined,
+  HeartOutlined,
   SearchOutlined,
+  ShoppingCartOutlined,
 } from '@ant-design/icons';
 import { usePathname, useRouter } from 'next/navigation';
 import { isLoggedIn, loggedOut } from '@/service/auth.service';
@@ -56,6 +58,8 @@ export default function HomepageHeader() {
   const [isHeaderVisible, setIsHeaderVisible] = useState(true);
   const [headerSearch, setHeaderSearch] = useState('');
   const [shopPanel, setShopPanel] = useState<ShopPanel>(null);
+  const cartCount = useAppSelector((state) => state.shop.cart.reduce((sum, line) => sum + line.quantity, 0));
+  const favoriteCount = useAppSelector((state) => state.shop.favorites.length);
   const user = useAppSelector((state) => state.auth.user);
   const { data: categories = [] } = useGetProductCategoriesQuery();
 
@@ -303,6 +307,16 @@ export default function HomepageHeader() {
           </nav>
 
           <div className={styles.actions}>
+            <div className={styles.shopIcons}>
+              <button type="button" className={styles.shopIcon} aria-label={`Favoris (${favoriteCount})`} onClick={() => setShopPanel('favorites')}>
+                <HeartOutlined aria-hidden="true" />
+                {favoriteCount > 0 && <span className={styles.shopBadge}>{favoriteCount}</span>}
+              </button>
+              <button type="button" className={styles.shopIcon} aria-label={`Panier (${cartCount})`} onClick={() => setShopPanel('cart')}>
+                <ShoppingCartOutlined aria-hidden="true" />
+                {cartCount > 0 && <span className={styles.shopBadge}>{cartCount}</span>}
+              </button>
+            </div>
             {authChecked && (
               isLogin ? (
                 <>

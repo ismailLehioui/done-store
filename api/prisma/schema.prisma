@@ -20,6 +20,8 @@ model User {
   reviews    Reviews[]
   blogs      Blogs[]
   service    Service[]
+  cartItems  CartItem[]
+  favorites  Favorite[]
 
   @@map("users")
 }
@@ -126,6 +128,9 @@ model Product {
   createdAt   DateTime         @default(now())
   updatedAt   DateTime         @updatedAt
 
+  cartItems   CartItem[]
+  favoritedBy Favorite[]
+
   @@index([categoryId, isPublished])
   @@index([isPublished, createdAt])
   @@index([price])
@@ -175,4 +180,32 @@ enum ServiceStatus {
   payment_pending
   dispatched
   assignToTechnican
+}
+
+/// Saved cart of a signed-in user (synced from the browser cart).
+model CartItem {
+  id        String   @id @default(uuid())
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  productId String
+  product   Product  @relation(fields: [productId], references: [id], onDelete: Cascade)
+  quantity  Int      @default(1)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@unique([userId, productId])
+  @@map("cart_items")
+}
+
+/// Favourite products of a signed-in user.
+model Favorite {
+  id        String   @id @default(uuid())
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  productId String
+  product   Product  @relation(fields: [productId], references: [id], onDelete: Cascade)
+  createdAt DateTime @default(now())
+
+  @@unique([userId, productId])
+  @@map("favorites")
 }
