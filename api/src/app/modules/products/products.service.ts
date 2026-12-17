@@ -53,27 +53,45 @@ const uploadImages = async (files: Express.Multer.File[] = []): Promise<string[]
     }
 };
 
-const getCategories = async (activeOnly = true): Promise<ProductCategory[]> => {
+const getCategories = async (activeOnly = true) => {
     return prisma.productCategory.findMany({
         where: activeOnly ? { isActive: true } : undefined,
         orderBy: { name: "asc" },
+        // Public count only includes products visitors can actually see.
+        include: { _count: { select: { products: activeOnly ? { where: { isPublished: true } } : true } } },
     });
 };
 
-const createCategory = async (data: CategoryInput): Promise<ProductCategory> => {
+const uploadCategoryImage = async (file?: Express.Multer.File): Promise<string | undefined> => {
+    if (!file) return undefined;
+    try {
+        return (await CloudinaryHelper.uploadFile(file)).secure_url;
+    } catch {
+        throw new ApiError(httpStatus.EXPECTATION_FAILED, "Failed to upload category image");
+    }
+};
+
+const createCategory = async (data: CategoryInput, file?: Express.Multer.File): Promise<ProductCategory> => {
+    const image = (await uploadCategoryImage(file)) || data.image || null;
     return rejectDuplicateKey(() => prisma.productCategory.create({
         data: {
             name: data.name,
             slug: toSlug(data.slug || data.name),
             description: data.description || null,
+            image,
             isActive: data.isActive ?? true,
         },
     }));
 };
 
-const updateCategory = async (id: string, data: Partial<CategoryInput>): Promise<ProductCategory> => {
+const updateCategory = async (
+    id: string,
+    data: Partial<CategoryInput>,
+    file?: Express.Multer.File,
+): Promise<ProductCategory> => {
     const existing = await prisma.productCategory.findUnique({ where: { id } });
     if (!existing) throw new ApiError(httpStatus.NOT_FOUND, "Category not found");
+    const uploadedImage = await uploadCategoryImage(file);
     return rejectDuplicateKey(() => prisma.productCategory.update({
         where: { id },
         data: {
@@ -81,6 +99,9 @@ const updateCategory = async (id: string, data: Partial<CategoryInput>): Promise
             ...(data.slug !== undefined && { slug: toSlug(data.slug || data.name || existing.name) }),
             ...(data.description !== undefined && { description: data.description || null }),
             ...(data.isActive !== undefined && { isActive: data.isActive }),
+            ...(uploadedImage
+                ? { image: uploadedImage }
+                : data.image !== undefined && { image: data.image || null }),
         },
     }));
 };
@@ -119,6 +140,12 @@ const productWhere = (query: ProductQuery, publicOnly = true): Prisma.ProductWhe
     }
     if (query.available === "true") conditions.push({ stock: { gt: 0 } });
     if (query.available === "false") conditions.push({ stock: 0 });
+    if (query.onSale === "true") {
+        conditions.push(
+            { oldPrice: { not: null } },
+            { OR: [{ promoEndsAt: null }, { promoEndsAt: { gt: new Date() } }] },
+        );
+    }
 
     return { AND: conditions };
 };
@@ -177,6 +204,7 @@ const createProduct = async (req: Request): Promise<Product> => {
         throw new ApiError(httpStatus.BAD_REQUEST, "Select an active product category");
     }
 
+    assertValidPromo(parsed.price, parsed.oldPrice);
     const images = await uploadImages(files);
     const { categoryId, images: suppliedImages, ...data } = parsed;
     return rejectDuplicateKey(() => prisma.product.create({
@@ -184,6 +212,8 @@ const createProduct = async (req: Request): Promise<Product> => {
             ...data,
             slug: toSlug(data.slug || data.name),
             price: new Prisma.Decimal(data.price),
+            oldPrice: data.oldPrice ? new Prisma.Decimal(data.oldPrice) : null,
+            promoEndsAt: data.oldPrice ? data.promoEndsAt ?? null : null,
             category: { connect: { id: categoryId } },
             images: [...(suppliedImages || []), ...images],
         },
@@ -202,6 +232,12 @@ const updateProduct = async (req: Request): Promise<Product> => {
         }
     }
 
+    const finalPrice = input.price ?? Number(existing.price);
+    const finalOldPrice = input.oldPrice === undefined
+        ? (existing.oldPrice === null ? null : Number(existing.oldPrice))
+        : input.oldPrice;
+    assertValidPromo(finalPrice, finalOldPrice);
+
     const files = (req.files as Express.Multer.File[] | undefined) || [];
     const images = input.images === undefined ? existing.images : input.images;
     if (images.length + files.length > 8) {
@@ -216,10 +252,20 @@ const updateProduct = async (req: Request): Promise<Product> => {
             ...data,
             ...(data.slug !== undefined && { slug: toSlug(data.slug || data.name || existing.name) }),
             ...(data.price !== undefined && { price: new Prisma.Decimal(data.price) }),
+            ...(data.oldPrice !== undefined && {
+                oldPrice: data.oldPrice ? new Prisma.Decimal(data.oldPrice) : null,
+            }),
+            ...(!finalOldPrice && { promoEndsAt: null }),
             ...(categoryId !== undefined && { category: { connect: { id: categoryId } } }),
             images: [...images, ...uploadedImages],
         },
     }));
+};
+
+const assertValidPromo = (price: number, oldPrice?: number | null) => {
+    if (oldPrice && oldPrice <= price) {
+        throw new ApiError(httpStatus.BAD_REQUEST, "The old price must be greater than the current price");
+    }
 };
 
 const parseProductData = (value: unknown): ProductInput => {

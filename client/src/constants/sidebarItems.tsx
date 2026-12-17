@@ -6,6 +6,7 @@ import {
     CalendarOutlined,
     DashboardOutlined,
     FileTextOutlined,
+    NotificationOutlined,
     ReadOutlined,
     ShoppingOutlined,
     StarOutlined,
@@ -54,6 +55,11 @@ export const sidebarItems = (role?: string) => {
             icon: <AppstoreOutlined />,
             label: <Link href="/admin/products">Produits</Link>,
             key: "/admin/products"
+        },
+        {
+            icon: <NotificationOutlined />,
+            label: <Link href="/admin/announcements">Annonces</Link>,
+            key: "/admin/announcements"
         },
         {
             icon: <StarOutlined />,

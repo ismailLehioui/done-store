@@ -56,3 +56,11 @@ test("admin middleware rejects customers and allows administrators", async () =>
     assert.equal(customerError.statusCode, 401);
     assert.equal(adminError, undefined);
 });
+
+test("onSale filter keeps products with an old price and an active promotion", () => {
+    const where = ProductsService.buildProductWhere(productQuerySchema.parse({ onSale: "true" }));
+    assert.deepEqual(where.AND[2], { oldPrice: { not: null } });
+    assert.deepEqual(where.AND[3].OR[0], { promoEndsAt: null });
+    assert.ok(where.AND[3].OR[1].promoEndsAt.gt instanceof Date);
+    assert.equal(productQuerySchema.safeParse({ onSale: "false" }).success, false);
+});

@@ -9,9 +9,9 @@ import { useEffect, useState } from "react";
 import { useGetProductQuery } from "@/redux/api/productsApi";
 import { Product } from "@/types/products";
 import styles from "./product-detail.module.css";
+import SimilarProducts from "@/components/homepageUI/SimilarProducts";
 
-const formatPrice = (price: number | string) =>
-    new Intl.NumberFormat("fr-TN", { style: "currency", currency: "TND" }).format(Number(price));
+import { formatPrice, getActivePromo } from "@/utils/productPricing";
 
 export default function ProductDetailPage({ params }: { params: { slug: string } }) {
     const { data: product, isLoading, isError } = useGetProductQuery(params.slug);
@@ -70,6 +70,7 @@ export default function ProductDetailPage({ params }: { params: { slug: string }
                         />
                     )}
                 </div>
+                {product && <SimilarProducts product={product} />}
             </main>
         </ConfigProvider>
     );
@@ -86,6 +87,7 @@ function ProductDetails({
 }) {
     const selectedSrc = product.images?.[selectedImage];
     const available = product.stock > 0;
+    const promo = getActivePromo(product);
 
     return (
         <div className={styles.productLayout}>
@@ -150,8 +152,14 @@ function ProductDetails({
                 )}
 
                 <div className={styles.pricePanel}>
-                    <span>Prix</span>
-                    <strong>{formatPrice(product.price)}</strong>
+                    <span>{promo ? `Promo -${promo.percent}%` : "Prix"}</span>
+                    <strong className={promo ? styles.promoPrice : undefined}>{formatPrice(product.price)}</strong>
+                    {promo && <del className={styles.oldPrice}>{formatPrice(promo.oldPrice)}</del>}
+                    {promo?.endsAt && (
+                        <small className={styles.promoEnds}>
+                            Jusqu’au {promo.endsAt.toLocaleDateString("fr-FR", { day: "numeric", month: "long" })}
+                        </small>
+                    )}
                 </div>
 
                 <div className={`${styles.stockStatus} ${available ? styles.inStock : styles.outOfStock}`}>

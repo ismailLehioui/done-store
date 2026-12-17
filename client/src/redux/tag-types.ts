@@ -10,6 +10,7 @@ export enum tagTypes {
     order = 'order',
     product = 'product',
     productCategory = 'product-category',
+    announcement = 'announcement',
 }
 
 export const tagTypeList = [
@@ -23,5 +24,6 @@ export const tagTypeList = [
     tagTypes.order,
     tagTypes.product,
     tagTypes.productCategory,
+    tagTypes.announcement,
     tagTypes.service,
 ]

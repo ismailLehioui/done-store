@@ -215,6 +215,24 @@ export default function HomepageHeader() {
           />
         </Link>
 
+        <form className={styles.searchForm} role="search" onSubmit={submitSearch}>
+          <label className={styles.visuallyHidden} htmlFor="header-product-search">
+            Rechercher un produit
+          </label>
+          <input
+            id="header-product-search"
+            type="search"
+            name="searchTerm"
+            placeholder="Rechercher un produit"
+            value={headerSearch}
+            onChange={(event) => setHeaderSearch(event.target.value)}
+            className={styles.searchInput}
+          />
+          <button type="submit" className={styles.searchButton} aria-label="Lancer la recherche">
+            <SearchOutlined aria-hidden="true" />
+          </button>
+        </form>
+
         <button
           type="button"
           className={styles.menuToggle}
@@ -232,24 +250,6 @@ export default function HomepageHeader() {
           id="primary-navigation"
           className={`${styles.navigation} ${isMenuOpen ? styles.navigationOpen : ''}`}
         >
-          <form className={styles.searchForm} role="search" onSubmit={submitSearch}>
-            <label className={styles.visuallyHidden} htmlFor="header-product-search">
-              Rechercher un produit
-            </label>
-            <input
-              id="header-product-search"
-              type="search"
-              name="searchTerm"
-              placeholder="Rechercher un produit"
-              value={headerSearch}
-              onChange={(event) => setHeaderSearch(event.target.value)}
-              className={styles.searchInput}
-            />
-            <button type="submit" className={styles.searchButton} aria-label="Lancer la recherche">
-              <SearchOutlined aria-hidden="true" />
-            </button>
-          </form>
-
           <nav aria-label="Navigation principale">
             <ul className={styles.links}>
               {renderNavigationItems(navigationItems)}

@@ -4,6 +4,7 @@ import CookieParser from 'cookie-parser';
 import routes from './app/routes';
 import httpStatus from 'http-status';
 import ApiError from './app/errors/apiError';
+import config from './config';
 
 const app: Application = express();
 
@@ -20,18 +21,26 @@ app.use((err: any, req: Request, res: Response, next: NextFunction) => {
     if (err instanceof ApiError) {
         res.status(err.statusCode).json({ sucess: false, message: err.message })
     } else {
-        res.status(httpStatus.NOT_FOUND).json({
+        console.error(`[${req.method} ${req.originalUrl}]`, err);
+        res.status(httpStatus.INTERNAL_SERVER_ERROR).json({
             success: false,
             message: 'Something Went Wrong',
             errorMessages: [
                 {
                     path: req.originalUrl,
-                    message: 'Api not found'
+                    message: config.env === 'development' && err instanceof Error ? err.message : 'Internal server error'
                 }
             ]
         });
     }
-    next();
+})
+
+app.use((req: Request, res: Response) => {
+    res.status(httpStatus.NOT_FOUND).json({
+        success: false,
+        message: 'Api not found',
+        errorMessages: [{ path: req.originalUrl, message: 'Api not found' }]
+    });
 })
 
 export default app;

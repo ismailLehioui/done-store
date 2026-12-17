@@ -34,6 +34,16 @@ const parseCategoryUpdate = (value: unknown): Partial<CategoryInput> => {
     return parsed.data;
 };
 
+// Category forms are sent as multipart ("data" JSON + optional "image" file) or as plain JSON.
+const categoryBody = (req: Request): unknown => {
+    if (typeof req.body?.data !== "string") return req.body;
+    try {
+        return JSON.parse(req.body.data);
+    } catch {
+        throw new ApiError(httpStatus.BAD_REQUEST, "Category data must be valid JSON");
+    }
+};
+
 const getCategories = catchAsync(async (_req: Request, res: Response) => {
     const data = await ProductsService.getCategories();
     sendResponse(res, {
@@ -53,7 +63,7 @@ const getAdminCategories = catchAsync(async (_req: Request, res: Response) => {
 });
 
 const createCategory = catchAsync(async (req: Request, res: Response) => {
-    const data = await ProductsService.createCategory(parseCategory(req.body));
+    const data = await ProductsService.createCategory(parseCategory(categoryBody(req)), req.file);
     sendResponse(res, {
         statusCode: httpStatus.CREATED,
         success: true,
@@ -63,7 +73,7 @@ const createCategory = catchAsync(async (req: Request, res: Response) => {
 });
 
 const updateCategory = catchAsync(async (req: Request, res: Response) => {
-    const data = await ProductsService.updateCategory(req.params.id, parseCategoryUpdate(req.body));
+    const data = await ProductsService.updateCategory(req.params.id, parseCategoryUpdate(categoryBody(req)), req.file);
     sendResponse(res, {
         statusCode: httpStatus.OK,
         success: true,

@@ -51,12 +51,22 @@ const productsApi = baseApi.injectEndpoints({
             query: (id) => ({ url: `${PRODUCTS_URL}/${id}`, method: "DELETE" }),
             invalidatesTags: [tagTypes.product],
         }),
-        addProductCategory: build.mutation<ProductCategory, Partial<ProductCategory>>({
-            query: (data) => ({ url: `${PRODUCTS_URL}/categories`, method: "POST", data }),
+        addProductCategory: build.mutation<ProductCategory, FormData>({
+            query: (data) => ({
+                url: `${PRODUCTS_URL}/categories`,
+                method: "POST",
+                data,
+                headers: { "Content-Type": "multipart/form-data" },
+            }),
             invalidatesTags: [tagTypes.productCategory, tagTypes.product],
         }),
-        updateProductCategory: build.mutation<ProductCategory, { id: string; data: Partial<ProductCategory> }>({
-            query: ({ id, data }) => ({ url: `${PRODUCTS_URL}/categories/${id}`, method: "PATCH", data }),
+        updateProductCategory: build.mutation<ProductCategory, { id: string; data: FormData }>({
+            query: ({ id, data }) => ({
+                url: `${PRODUCTS_URL}/categories/${id}`,
+                method: "PATCH",
+                data,
+                headers: { "Content-Type": "multipart/form-data" },
+            }),
             invalidatesTags: [tagTypes.productCategory, tagTypes.product],
         }),
         deleteProductCategory: build.mutation<void, string>({

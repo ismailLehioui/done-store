@@ -98,6 +98,7 @@ model ProductCategory {
   name        String    @unique
   slug        String    @unique
   description String?
+  image       String?
   isActive    Boolean   @default(true)
   products    Product[]
   createdAt   DateTime  @default(now())
@@ -114,6 +115,8 @@ model Product {
   brand       String?
   model       String?
   price       Decimal          @db.Decimal(10, 3)
+  oldPrice    Decimal?         @db.Decimal(10, 3)
+  promoEndsAt DateTime?
   condition   ProductCondition @default(new)
   stock       Int              @default(0)
   images      String[]         @default([])
@@ -127,7 +130,25 @@ model Product {
   @@index([isPublished, createdAt])
   @@index([price])
   @@index([condition, stock])
+  @@index([oldPrice])
   @@map("products")
+}
+
+model Announcement {
+  id         String   @id @default(uuid())
+  title      String
+  subtitle   String?
+  badge      String?
+  image      String
+  ctaLabel   String?
+  ctaLink    String?
+  sortOrder  Int      @default(0)
+  isActive   Boolean  @default(true)
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
+  @@index([isActive, sortOrder])
+  @@map("announcements")
 }
 
 enum UserRole {

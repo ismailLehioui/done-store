@@ -18,14 +18,14 @@ import { useGetProductCategoriesQuery, useGetProductsQuery } from "@/redux/api/p
 import { Product } from "@/types/products";
 import styles from "./products.module.css";
 
-const formatPrice = (price: number | string) =>
-    new Intl.NumberFormat("fr-TN", { style: "currency", currency: "TND" }).format(Number(price));
+import { formatPrice, getActivePromo } from "@/utils/productPricing";
 
 export default function ProductsPage() {
     const router = useRouter();
     const searchParams = useSearchParams();
     const queryCategory = searchParams.get("category");
     const querySearch = searchParams.get("searchTerm");
+    const onSale = searchParams.get("onSale") === "true";
     const [search, setSearch] = useState("");
     const [filtersOpen, setFiltersOpen] = useState(false);
     const [category, setCategory] = useState<string>();
@@ -58,13 +58,14 @@ export default function ProductsPage() {
         ...(category && { category }),
         ...(condition && { condition }),
         ...(availability && { available: availability }),
+        ...(onSale && { onSale: "true" as const }),
         ...(minPrice !== undefined && { minPrice }),
         ...(maxPrice !== undefined && { maxPrice }),
     };
     const { data, isLoading, isError } = useGetProductsQuery(query);
     const products = data?.data || [];
     const hasActiveFilters = Boolean(
-        searchTerm || category || condition || availability || minPrice !== undefined || maxPrice !== undefined,
+        searchTerm || category || condition || availability || onSale || minPrice !== undefined || maxPrice !== undefined,
     );
 
     const updateFilter = (callback: () => void) => {
@@ -313,6 +314,7 @@ export default function ProductsPage() {
 }
 
 function ProductCard({ product }: { product: Product }) {
+    const promo = getActivePromo(product);
     return (
         <article className={styles.productCard}>
             <Link
@@ -339,6 +341,7 @@ function ProductCard({ product }: { product: Product }) {
                         {product.condition === "new" ? "Neuf" : "Occasion"}
                     </span>
                     {product.stock <= 0 && <span className={styles.outOfStockBadge}>Épuisé</span>}
+                    {promo && <span className={styles.discountBadge}>-{promo.percent}%</span>}
                 </div>
 
                 <div className={styles.productInfo}>
@@ -350,7 +353,12 @@ function ProductCard({ product }: { product: Product }) {
                         </p>
                     )}
                     <div className={styles.productFooter}>
-                        <strong className={styles.productPrice}>{formatPrice(product.price)}</strong>
+                        <span className={styles.priceGroup}>
+                            <strong className={`${styles.productPrice} ${promo ? styles.promoPrice : ""}`}>
+                                {formatPrice(product.price)}
+                            </strong>
+                            {promo && <del className={styles.oldPrice}>{formatPrice(promo.oldPrice)}</del>}
+                        </span>
                         <span className={product.stock > 0 ? styles.stockAvailable : styles.stockUnavailable}>
                             {product.stock > 0 ? "En stock" : "Indisponible"}
                         </span>

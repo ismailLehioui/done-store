@@ -9,8 +9,8 @@ const adminOnly = auth(AuthUser.ADMIN, AuthUser.SUPER_ADMIN);
 
 router.get("/categories/admin", adminOnly, ProductsController.getAdminCategories);
 router.get("/categories", ProductsController.getCategories);
-router.post("/categories", adminOnly, ProductsController.createCategory);
-router.patch("/categories/:id", adminOnly, ProductsController.updateCategory);
+router.post("/categories", adminOnly, CloudinaryHelper.upload.single("image"), ProductsController.createCategory);
+router.patch("/categories/:id", adminOnly, CloudinaryHelper.upload.single("image"), ProductsController.updateCategory);
 router.delete("/categories/:id", adminOnly, ProductsController.deleteCategory);
 
 router.get("/admin", adminOnly, ProductsController.getAdminProducts);

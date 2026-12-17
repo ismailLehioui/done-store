@@ -9,6 +9,8 @@ export const productInputSchema = z.object({
     brand: optionalText,
     model: optionalText,
     price: z.coerce.number().positive().max(9999999.999),
+    oldPrice: z.coerce.number().positive().max(9999999.999).optional().nullable(),
+    promoEndsAt: z.coerce.date().optional().nullable(),
     condition: z.enum(["new", "used"]),
     stock: z.coerce.number().int().min(0).max(1000000),
     categoryId: z.string().uuid(),
@@ -20,6 +22,7 @@ export const categoryInputSchema = z.object({
     name: z.string().trim().min(2).max(100),
     slug: z.string().trim().max(120).optional(),
     description: z.string().trim().max(500).optional().nullable(),
+    image: z.string().url().optional().nullable(),
     isActive: z.boolean().optional(),
 });
 
@@ -30,6 +33,7 @@ export const productQuerySchema = z.object({
     minPrice: z.coerce.number().min(0).optional(),
     maxPrice: z.coerce.number().min(0).optional(),
     available: z.enum(["true", "false"]).optional(),
+    onSale: z.enum(["true"]).optional(),
     isPublished: z.enum(["true", "false"]).optional(),
     page: z.coerce.number().int().positive().default(1),
     limit: z.coerce.number().int().positive().max(100).default(12),

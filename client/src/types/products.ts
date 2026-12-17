@@ -5,7 +5,9 @@ export interface ProductCategory {
     name: string;
     slug: string;
     description?: string | null;
+    image?: string | null;
     isActive: boolean;
+    _count?: { products: number };
 }
 
 export interface Product {
@@ -16,6 +18,8 @@ export interface Product {
     brand?: string | null;
     model?: string | null;
     price: number | string;
+    oldPrice?: number | string | null;
+    promoEndsAt?: string | null;
     condition: ProductCondition;
     stock: number;
     images: string[];
@@ -33,6 +37,7 @@ export interface ProductQuery {
     minPrice?: number;
     maxPrice?: number;
     available?: "true" | "false";
+    onSale?: "true";
     isPublished?: "true" | "false";
     page?: number;
     limit?: number;

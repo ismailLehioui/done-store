@@ -1,23 +1,36 @@
 import Blog from "@/components/homepageUI/Blog";
+import BrandStrip from "@/components/homepageUI/BrandStrip";
 import FeaturedProducts from "@/components/homepageUI/FeaturedProducts";
+import FlashSale from "@/components/homepageUI/FlashSale";
 import HeroSection from "@/components/homepageUI/HeroSection";
-import IntroPage from "@/components/homepageUI/IntroPage";
 import NeedContact from "@/components/homepageUI/NeedContact";
-import OurService from "@/components/homepageUI/OurService";
 import ShopByCategory from "@/components/homepageUI/ShopByCategory";
 import Testimonial from "@/components/homepageUI/Testimonial";
+import TrustStrip from "@/components/homepageUI/TrustStrip";
 
 const HomePage = () => {
   return (
     <main>
       <HeroSection />
-      <FeaturedProducts />
       <ShopByCategory />
+      <FeaturedProducts
+        id="weekly-offers"
+        eyebrow="Top offres"
+        title="Offres de la semaine"
+        href="/products?onSale=true"
+        linkLabel="Toutes les promos"
+        query={{ onSale: "true", sortBy: "createdAt", sortOrder: "desc" }}
+        limit={8}
+        alt
+        hideWhenEmpty
+      />
+      <FlashSale />
+      <FeaturedProducts eyebrow="Nouveautés" title="Derniers arrivages" limit={4} />
+      <BrandStrip />
+      <TrustStrip />
       <Testimonial />
-      <IntroPage />
-      <OurService />
-      <NeedContact />
       <Blog />
+      <NeedContact />
     </main>
   )
 }

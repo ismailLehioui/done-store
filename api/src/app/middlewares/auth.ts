@@ -10,7 +10,7 @@ const auth = (...authRules: string[]) => async (req:Request, res:Response, next:
     try {
         const token = req.headers.authorization;
         if(!token){
-            throw new ApiError(httpStatus.NOT_FOUND, 'Token is not found !');
+            throw new ApiError(httpStatus.UNAUTHORIZED, 'Token is not found !');
         }
         const verifiedToken = JwtHelpers.verifiedAccessToken(token, config.jwt_secret as Secret);
 

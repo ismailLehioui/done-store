@@ -4,6 +4,7 @@ import {
     Button,
     Checkbox,
     ConfigProvider,
+    DatePicker,
     Form,
     Image,
     Input,
@@ -22,6 +23,7 @@ import {
     Upload,
 } from "antd";
 import frFR from "antd/locale/fr_FR";
+import dayjs, { Dayjs } from "dayjs";
 import type { UploadFile } from "antd/es/upload/interface";
 import { DeleteOutlined, EditOutlined, PlusOutlined } from "@ant-design/icons";
 import { useState } from "react";
@@ -49,6 +51,8 @@ type ProductFormValues = {
     model?: string;
     categoryId: string;
     price: number;
+    oldPrice?: number | null;
+    promoEndsAt?: Dayjs | null;
     condition: "new" | "used";
     stock: number;
     isPublished: boolean;
@@ -70,6 +74,7 @@ export default function AdminProductsPage() {
     const [editingCategory, setEditingCategory] = useState<ProductCategory | null>(null);
     const [currentImages, setCurrentImages] = useState<string[]>([]);
     const [newImages, setNewImages] = useState<UploadFile[]>([]);
+    const [categoryImage, setCategoryImage] = useState<UploadFile[]>([]);
     const [productPage, setProductPage] = useState(1);
     const [productPageSize, setProductPageSize] = useState(10);
     const [userId, setUserId] = useState<string>();
@@ -142,6 +147,8 @@ export default function AdminProductsPage() {
             model: product.model || "",
             categoryId: product.categoryId,
             price: Number(product.price),
+            oldPrice: product.oldPrice ? Number(product.oldPrice) : null,
+            promoEndsAt: product.promoEndsAt ? dayjs(product.promoEndsAt) : null,
             condition: product.condition,
             stock: product.stock,
             isPublished: product.isPublished,
@@ -154,6 +161,8 @@ export default function AdminProductsPage() {
         formData.append("data", JSON.stringify({
             ...values,
             price: Number(values.price),
+            oldPrice: values.oldPrice ? Number(values.oldPrice) : null,
+            promoEndsAt: values.oldPrice && values.promoEndsAt ? values.promoEndsAt.toISOString() : null,
             stock: Number(values.stock),
             images: currentImages,
         }));
@@ -187,6 +196,7 @@ export default function AdminProductsPage() {
 
     const startCreateCategory = () => {
         setEditingCategory(null);
+        setCategoryImage([]);
         categoryForm.resetFields();
         categoryForm.setFieldsValue({ isActive: true });
         setCategoryModalOpen(true);
@@ -194,6 +204,7 @@ export default function AdminProductsPage() {
 
     const startEditCategory = (category: ProductCategory) => {
         setEditingCategory(category);
+        setCategoryImage([]);
         categoryForm.setFieldsValue({
             name: category.name,
             slug: category.slug,
@@ -204,12 +215,16 @@ export default function AdminProductsPage() {
     };
 
     const submitCategory = async (values: CategoryFormValues) => {
+        const formData = new FormData();
+        formData.append("data", JSON.stringify(values));
+        const imageFile = categoryImage[0]?.originFileObj;
+        if (imageFile) formData.append("image", imageFile);
         try {
             if (editingCategory) {
-                await updateCategory({ id: editingCategory.id, data: values }).unwrap();
+                await updateCategory({ id: editingCategory.id, data: formData }).unwrap();
                 message.success("Catégorie mise à jour.");
             } else {
-                await addCategory(values).unwrap();
+                await addCategory(formData).unwrap();
                 message.success("Catégorie créée.");
             }
             setCategoryModalOpen(false);
@@ -235,7 +250,12 @@ export default function AdminProductsPage() {
             title: "Prix (TND)",
             dataIndex: "price",
             key: "price",
-            render: (price: string | number) => Number(price).toFixed(3),
+            render: (price: string | number, product: Product) => (
+                <>
+                    {Number(price).toFixed(3)}
+                    {product.oldPrice && <Tag color="red" className="ms-2">Promo</Tag>}
+                </>
+            ),
         },
         { title: "Stock", dataIndex: "stock", key: "stock" },
         {
@@ -259,7 +279,22 @@ export default function AdminProductsPage() {
     ];
 
     const categoryColumns = [
+        {
+            title: "Image",
+            dataIndex: "image",
+            key: "image",
+            width: 80,
+            render: (image?: string | null) => image
+                ? <Image src={image} alt="" width={52} height={52} style={{ objectFit: "cover", borderRadius: 8 }} />
+                : <span className="text-muted">—</span>,
+        },
         { title: "Nom", dataIndex: "name", key: "name" },
+        {
+            title: "Produits",
+            key: "count",
+            width: 90,
+            render: (_: unknown, category: ProductCategory) => category._count?.products ?? 0,
+        },
         { title: "Slug", dataIndex: "slug", key: "slug" },
         {
             title: "Statut",
@@ -416,6 +451,35 @@ export default function AdminProductsPage() {
                             <InputNumber min={0} precision={0} className="w-100" />
                         </Form.Item>
                     </div>
+                    <div className="row">
+                        <Form.Item
+                            className="col-md-6"
+                            name="oldPrice"
+                            label="Ancien prix barré (promo)"
+                            extra="Laisser vide s'il n'y a pas de promotion."
+                            dependencies={["price"]}
+                            rules={[({ getFieldValue }) => ({
+                                validator: (_, value) => !value || Number(value) > Number(getFieldValue("price"))
+                                    ? Promise.resolve()
+                                    : Promise.reject(new Error("L'ancien prix doit être supérieur au prix actuel.")),
+                            })]}
+                        >
+                            <InputNumber min={0.001} precision={3} className="w-100" />
+                        </Form.Item>
+                        <Form.Item
+                            className="col-md-6"
+                            name="promoEndsAt"
+                            label="Fin de la promo (vente flash)"
+                            extra="Optionnel : affiche un compte à rebours."
+                        >
+                            <DatePicker
+                                showTime
+                                format="DD/MM/YYYY HH:mm"
+                                className="w-100"
+                                disabledDate={(date) => date.isBefore(dayjs(), "day")}
+                            />
+                        </Form.Item>
+                    </div>
                     <Form.Item name="condition" label="État" rules={[{ required: true }]}>
                         <Select options={[{ value: "new", label: "Neuf" }, { value: "used", label: "Occasion" }]} />
                     </Form.Item>
@@ -478,6 +542,21 @@ export default function AdminProductsPage() {
                     </Form.Item>
                     <Form.Item name="description" label="Description">
                         <Input.TextArea rows={3} maxLength={500} />
+                    </Form.Item>
+                    <Form.Item label="Image de la catégorie" extra="Format carré conseillé (600 × 600 px).">
+                        {editingCategory?.image && !categoryImage.length && (
+                            <Image src={editingCategory.image} alt="" width={90} height={90} style={{ objectFit: "cover", borderRadius: 10 }} className="mb-2" />
+                        )}
+                        <Upload
+                            accept="image/*"
+                            listType="picture"
+                            maxCount={1}
+                            fileList={categoryImage}
+                            beforeUpload={() => false}
+                            onChange={({ fileList }) => setCategoryImage(fileList.slice(-1))}
+                        >
+                            <Button icon={<PlusOutlined />}>{editingCategory?.image ? "Remplacer l’image" : "Choisir une image"}</Button>
+                        </Upload>
                     </Form.Item>
                     <Form.Item name="isActive" valuePropName="checked">
                         <Switch checkedChildren="Active" unCheckedChildren="Inactive" />
