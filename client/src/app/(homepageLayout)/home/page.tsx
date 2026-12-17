@@ -23,9 +23,11 @@ const HomePage = () => {
         limit={8}
         alt
         hideWhenEmpty
+        bannerPlacement="weekly-offers"
+        bannerSide="right"
       />
       <FlashSale />
-      <FeaturedProducts eyebrow="Nouveautés" title="Derniers arrivages" limit={4} />
+      <FeaturedProducts eyebrow="Nouveautés" title="Derniers arrivages" limit={4} bannerPlacement="new-arrivals" bannerSide="left" />
       <BrandStrip />
       <TrustStrip />
       <Testimonial />

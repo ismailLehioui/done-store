@@ -11,6 +11,7 @@ import {
     message,
     Modal,
     Popconfirm,
+    Select,
     Space,
     Switch,
     Table,
@@ -28,7 +29,10 @@ import {
     useGetAdminAnnouncementsQuery,
     useUpdateAnnouncementMutation,
 } from "@/redux/api/announcementsApi";
-import { Announcement } from "@/types/announcements";
+import { Announcement, AnnouncementPlacement, announcementPlacementLabels } from "@/types/announcements";
+
+const placementOptions = (Object.keys(announcementPlacementLabels) as AnnouncementPlacement[])
+    .map((value) => ({ value, label: announcementPlacementLabels[value] }));
 import CtaLinkPicker from "./CtaLinkPicker";
 
 type AnnouncementFormValues = {
@@ -37,6 +41,7 @@ type AnnouncementFormValues = {
     badge?: string;
     ctaLabel?: string;
     ctaLink?: string;
+    placement: AnnouncementPlacement;
     sortOrder: number;
     isActive: boolean;
 };
@@ -65,7 +70,7 @@ export default function AdminAnnouncementsPage() {
         setEditing(null);
         setImageFiles([]);
         form.resetFields();
-        form.setFieldsValue({ sortOrder: announcements.length, isActive: true });
+        form.setFieldsValue({ sortOrder: announcements.length, isActive: true, placement: "slider" });
         setModalOpen(true);
     };
 
@@ -78,6 +83,7 @@ export default function AdminAnnouncementsPage() {
             badge: announcement.badge || "",
             ctaLabel: announcement.ctaLabel || "",
             ctaLink: announcement.ctaLink || "",
+            placement: announcement.placement,
             sortOrder: announcement.sortOrder,
             isActive: announcement.isActive,
         });
@@ -142,6 +148,17 @@ export default function AdminAnnouncementsPage() {
                 </div>
             ),
         },
+        {
+            title: "Emplacement",
+            dataIndex: "placement",
+            key: "placement",
+            width: 210,
+            filters: placementOptions.map(({ value, label }) => ({ value, text: label })),
+            onFilter: (value: unknown, item: Announcement) => item.placement === value,
+            render: (placement: AnnouncementPlacement) => (
+                <Tag color={placement === "slider" ? "gold" : "blue"}>{announcementPlacementLabels[placement]}</Tag>
+            ),
+        },
         { title: "Ordre", dataIndex: "sortOrder", key: "sortOrder", width: 80 },
         {
             title: "Visible",
@@ -174,7 +191,7 @@ export default function AdminAnnouncementsPage() {
                     <Button type="primary" icon={<PlusOutlined />} onClick={openCreate}>Nouvelle annonce</Button>
                 </div>
                 <p className="text-muted mb-3">
-                    Les annonces visibles défilent en haut de la page d’accueil, dans l’ordre croissant. Image conseillée : produit détouré (PNG transparent).
+                    Carrousel d’accueil : image produit détourée (PNG transparent) conseillée. Bannières de section : image verticale (environ 600 × 900 px).
                 </p>
                 {Boolean(error) && (
                     <Alert
@@ -202,6 +219,14 @@ export default function AdminAnnouncementsPage() {
                     destroyOnClose
                 >
                     <Form form={form} layout="vertical" onFinish={submit}>
+                        <Form.Item
+                            name="placement"
+                            label="Emplacement"
+                            extra="Carrousel en haut de l’accueil, ou bannière verticale à côté d’une section produits (seule la 1re bannière active de chaque section s’affiche)."
+                            rules={[{ required: true }]}
+                        >
+                            <Select options={placementOptions} />
+                        </Form.Item>
                         <Form.Item name="title" label="Titre" rules={[{ required: true, min: 2, message: "Saisissez un titre." }]}>
                             <Input maxLength={120} showCount />
                         </Form.Item>

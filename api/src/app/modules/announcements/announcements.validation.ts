@@ -1,5 +1,8 @@
 import { z } from "zod";
 
+export const ANNOUNCEMENT_PLACEMENTS = ["slider", "weekly-offers", "flash-sale", "new-arrivals"] as const;
+export const announcementPlacementSchema = z.enum(ANNOUNCEMENT_PLACEMENTS);
+
 const optionalText = (max: number) => z.string().trim().max(max).optional().nullable();
 
 export const announcementInputSchema = z.object({
@@ -12,6 +15,7 @@ export const announcementInputSchema = z.object({
         .refine((value) => value.startsWith("/") || /^https?:\/\//.test(value), "Link must start with / or http(s)://")
         .optional().nullable().or(z.literal("")),
     image: z.string().url().optional(),
+    placement: announcementPlacementSchema.optional(),
     sortOrder: z.coerce.number().int().min(0).max(1000).optional(),
     isActive: z.boolean().optional(),
 });

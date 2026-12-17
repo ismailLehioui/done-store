@@ -3,9 +3,11 @@
 import { useEffect, useMemo, useState } from 'react';
 import { ArrowRightOutlined, ThunderboltOutlined } from '@ant-design/icons';
 import Link from 'next/link';
+import { useGetAnnouncementsQuery } from '@/redux/api/announcementsApi';
 import { useGetProductsQuery } from '@/redux/api/productsApi';
 import { getActivePromo } from '@/utils/productPricing';
 import ProductCard from './ProductCard';
+import SectionBanner from './SectionBanner';
 import styles from './HomeSections.module.css';
 import cardStyles from './FeaturedProducts.module.css';
 
@@ -24,6 +26,9 @@ const getRemaining = (endsAt: number, now: number) => {
 /** Shows promotions that have an end date, with a countdown to the one ending first. */
 const FlashSale = () => {
     const { data } = useGetProductsQuery({ page: 1, limit: 24, onSale: 'true', sortBy: 'createdAt', sortOrder: 'desc' });
+    const { data: banners } = useGetAnnouncementsQuery('flash-sale');
+    const hasBanner = Boolean(banners?.length);
+    const bannerHasButton = hasBanner && Boolean(banners?.[0]?.ctaLink);
     const [now, setNow] = useState<number | null>(null);
 
     useEffect(() => {
@@ -35,7 +40,7 @@ const FlashSale = () => {
     const flashProducts = useMemo(() => (data?.data ?? [])
         .filter((product) => getActivePromo(product)?.endsAt)
         .sort((first, second) => new Date(first.promoEndsAt!).getTime() - new Date(second.promoEndsAt!).getTime())
-        .slice(0, 4), [data]);
+        .slice(0, hasBanner ? 3 : 4), [data, hasBanner]);
 
     if (now === null || flashProducts.length === 0) return null;
 
@@ -50,7 +55,9 @@ const FlashSale = () => {
 
     return (
         <section className={styles.flashSection} id="flash-sale" aria-labelledby="flash-sale-title">
-            <div className={styles.container}>
+            <div className={`${styles.container} ${hasBanner ? `${cardStyles.withBanner} ${cardStyles.bannerRight}` : ''}`}>
+                {hasBanner && <div className={cardStyles.sideBanner}><SectionBanner placement="flash-sale" /></div>}
+                <div className={cardStyles.content}>
                 <header className={styles.flashHeader}>
                     <div>
                         <span className={styles.flashEyebrow}>
@@ -66,12 +73,15 @@ const FlashSale = () => {
                             </span>
                         ))}
                     </div>
-                    <Link href="/products?onSale=true" className={styles.flashLink}>
-                        Toutes les offres <ArrowRightOutlined aria-hidden="true" />
-                    </Link>
+                    {!bannerHasButton && (
+                        <Link href="/products?onSale=true" className={styles.flashLink}>
+                            Toutes les offres <ArrowRightOutlined aria-hidden="true" />
+                        </Link>
+                    )}
                 </header>
                 <div className={cardStyles.productGrid}>
                     {flashProducts.map((product) => <ProductCard product={product} key={product.id} />)}
+                </div>
                 </div>
             </div>
         </section>

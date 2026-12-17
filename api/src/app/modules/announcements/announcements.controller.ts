@@ -2,10 +2,14 @@ import { Request, Response } from "express";
 import httpStatus from "http-status";
 import catchAsync from "../../../shared/catchAsync";
 import sendResponse from "../../../shared/sendResponse";
+import ApiError from "../../errors/apiError";
 import { AnnouncementService } from "./announcements.service";
+import { announcementPlacementSchema } from "./announcements.validation";
 
-const getActive = catchAsync(async (_req: Request, res: Response) => {
-    const data = await AnnouncementService.getActive();
+const getActive = catchAsync(async (req: Request, res: Response) => {
+    const parsed = announcementPlacementSchema.default("slider").safeParse(req.query.placement);
+    if (!parsed.success) throw new ApiError(httpStatus.BAD_REQUEST, "Unknown announcement placement");
+    const data = await AnnouncementService.getActive(parsed.data);
     sendResponse(res, { statusCode: httpStatus.OK, success: true, data });
 });
 

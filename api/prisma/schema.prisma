@@ -142,12 +142,14 @@ model Announcement {
   image      String
   ctaLabel   String?
   ctaLink    String?
+  // "slider" (homepage carousel) or a section banner: "weekly-offers", "flash-sale", "new-arrivals"
+  placement  String   @default("slider")
   sortOrder  Int      @default(0)
   isActive   Boolean  @default(true)
   createdAt  DateTime @default(now())
   updatedAt  DateTime @updatedAt
 
-  @@index([isActive, sortOrder])
+  @@index([placement, isActive, sortOrder])
   @@map("announcements")
 }
 

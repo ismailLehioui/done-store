@@ -1,4 +1,4 @@
-import { Announcement } from "@/types/announcements";
+import { Announcement, AnnouncementPlacement } from "@/types/announcements";
 import { tagTypes } from "../tag-types";
 import { baseApi } from "./baseApi";
 
@@ -7,8 +7,9 @@ const multipart = { "Content-Type": "multipart/form-data" };
 
 const announcementsApi = baseApi.injectEndpoints({
     endpoints: (build) => ({
-        getAnnouncements: build.query<Announcement[], void>({
-            query: () => ({ url: ANNOUNCEMENTS_URL, method: "GET" }),
+        /** Active announcements for one placement (the homepage carousel when omitted). */
+        getAnnouncements: build.query<Announcement[], AnnouncementPlacement | void>({
+            query: (placement) => ({ url: ANNOUNCEMENTS_URL, method: "GET", params: placement ? { placement } : undefined }),
             providesTags: [tagTypes.announcement],
         }),
         getAdminAnnouncements: build.query<Announcement[], void>({

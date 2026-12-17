@@ -3,9 +3,12 @@
 import { Alert } from 'antd';
 import { ArrowRightOutlined } from '@ant-design/icons';
 import Link from 'next/link';
+import { useGetAnnouncementsQuery } from '@/redux/api/announcementsApi';
 import { useGetProductsQuery } from '@/redux/api/productsApi';
+import { AnnouncementPlacement } from '@/types/announcements';
 import { ProductQuery } from '@/types/products';
 import ProductCard from './ProductCard';
+import SectionBanner from './SectionBanner';
 import styles from './FeaturedProducts.module.css';
 
 interface FeaturedProductsProps {
@@ -19,6 +22,9 @@ interface FeaturedProductsProps {
     alt?: boolean;
     /** Hide the whole section when the query returns no product (e.g. no running promotion). */
     hideWhenEmpty?: boolean;
+    /** Optional promo banner beside the products, managed from the admin announcements page. */
+    bannerPlacement?: AnnouncementPlacement;
+    bannerSide?: 'left' | 'right';
 }
 
 const FeaturedProducts = ({
@@ -31,9 +37,17 @@ const FeaturedProducts = ({
     limit = 4,
     alt = false,
     hideWhenEmpty = false,
+    bannerPlacement,
+    bannerSide = 'left',
 }: FeaturedProductsProps) => {
     const { data, isLoading, isError } = useGetProductsQuery({ page: 1, limit, ...query });
-    const products = data?.data ?? [];
+    const { data: banners } = useGetAnnouncementsQuery(bannerPlacement, { skip: !bannerPlacement });
+    const hasBanner = Boolean(bannerPlacement && banners?.length);
+    // The banner's own button already leads further: avoid a duplicate section link.
+    const bannerHasButton = hasBanner && Boolean(banners?.[0]?.ctaLink);
+    // With a banner the grid has 3 columns: keep full rows (8 → 6, 4 → 3).
+    const visibleCount = hasBanner ? Math.max(3, Math.floor((limit * 3) / 4)) : limit;
+    const products = (data?.data ?? []).slice(0, visibleCount);
 
     if (hideWhenEmpty && !isLoading && !isError && products.length === 0) return null;
 
@@ -43,16 +57,26 @@ const FeaturedProducts = ({
             id={id}
             aria-labelledby={`${id}-title`}
         >
-            <div className={`container ${styles.container}`}>
+            <div
+                className={`container ${styles.container} ${hasBanner ? styles.withBanner : ''} ${
+                    hasBanner && bannerSide === 'right' ? styles.bannerRight : ''
+                }`}
+            >
+                {hasBanner && bannerPlacement && (
+                    <div className={styles.sideBanner}><SectionBanner placement={bannerPlacement} /></div>
+                )}
+                <div className={styles.content}>
                 <header className={styles.heading}>
                     <div>
                         <span className={styles.eyebrow}>{eyebrow}</span>
                         <h2 id={`${id}-title`}>{title}</h2>
                     </div>
-                    <Link href={href} className={styles.allProducts}>
-                        {linkLabel}
-                        <ArrowRightOutlined aria-hidden="true" />
-                    </Link>
+                    {!bannerHasButton && (
+                        <Link href={href} className={styles.allProducts}>
+                            {linkLabel}
+                            <ArrowRightOutlined aria-hidden="true" />
+                        </Link>
+                    )}
                 </header>
 
                 {isError && (
@@ -83,6 +107,7 @@ const FeaturedProducts = ({
                         {products.map((product) => <ProductCard product={product} key={product.id} />)}
                     </div>
                 )}
+                </div>
             </div>
         </section>
     );

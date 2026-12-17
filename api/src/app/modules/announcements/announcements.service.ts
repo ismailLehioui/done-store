@@ -33,8 +33,8 @@ const uploadImage = async (file?: Express.Multer.File): Promise<string | undefin
 
 const emptyToNull = (value?: string | null) => (value ? value : null);
 
-const getActive = (): Promise<Announcement[]> => prisma.announcement.findMany({
-    where: { isActive: true },
+const getActive = (placement: string): Promise<Announcement[]> => prisma.announcement.findMany({
+    where: { isActive: true, placement },
     orderBy: [{ sortOrder: "asc" }, { createdAt: "desc" }],
     take: 6,
 });
@@ -56,6 +56,7 @@ const create = async (req: Request): Promise<Announcement> => {
             ctaLabel: emptyToNull(data.ctaLabel),
             ctaLink: emptyToNull(data.ctaLink),
             image,
+            placement: data.placement ?? "slider",
             sortOrder: data.sortOrder ?? 0,
             isActive: data.isActive ?? true,
         },
@@ -76,6 +77,7 @@ const update = async (req: Request): Promise<Announcement> => {
             ...(data.badge !== undefined && { badge: emptyToNull(data.badge) }),
             ...(data.ctaLabel !== undefined && { ctaLabel: emptyToNull(data.ctaLabel) }),
             ...(data.ctaLink !== undefined && { ctaLink: emptyToNull(data.ctaLink) }),
+            ...(data.placement !== undefined && { placement: data.placement }),
             ...(data.sortOrder !== undefined && { sortOrder: data.sortOrder }),
             ...(data.isActive !== undefined && { isActive: data.isActive }),
             ...((image || data.image) && { image: image || data.image }),
