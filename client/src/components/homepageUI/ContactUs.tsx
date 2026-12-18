@@ -1,16 +1,49 @@
 'use client';
 
 import type { FormEvent } from 'react';
-import Image from 'next/image';
 import {
     ArrowRightOutlined,
     EnvironmentOutlined,
     PhoneOutlined,
+    WhatsAppOutlined,
 } from '@ant-design/icons';
-import contactImage from '@/assets/homepage/contact.png';
+import {
+    STORE_DIRECTIONS_URL,
+    STORE_EMBED_URL,
+    STORE_LOCATION,
+    STORE_MAPS_URL,
+} from '@/constants/store';
 import styles from './ContactUs.module.css';
-import StoreMap from './StoreMap';
-import { STORE_MAPS_URL } from '@/constants/store';
+
+const PHONE_DISPLAY = '+216 52 548 570';
+const PHONE_LINK = 'tel:+21652548570';
+const WHATSAPP_NUMBER = '21652548570';
+
+const channels = [
+    {
+        icon: <PhoneOutlined aria-hidden="true" />,
+        label: 'Téléphone',
+        value: PHONE_DISPLAY,
+        action: 'Appeler',
+        href: PHONE_LINK,
+    },
+    {
+        icon: <WhatsAppOutlined aria-hidden="true" />,
+        label: 'WhatsApp',
+        value: PHONE_DISPLAY,
+        action: 'Écrire sur WhatsApp',
+        href: `https://wa.me/${WHATSAPP_NUMBER}`,
+        external: true,
+    },
+    {
+        icon: <EnvironmentOutlined aria-hidden="true" />,
+        label: 'Boutique',
+        value: STORE_LOCATION.address,
+        action: 'Voir sur la carte',
+        href: STORE_MAPS_URL,
+        external: true,
+    },
+];
 
 const ContactUs = () => {
     const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
@@ -20,133 +53,111 @@ const ContactUs = () => {
         const message = [
             'Bonjour DONE TECH,',
             `Je m'appelle ${formData.get('name')}.`,
-            `Mon e-mail : ${formData.get('email')}.`,
+            formData.get('phone') ? `Mon téléphone : ${formData.get('phone')}.` : '',
             `Objet : ${formData.get('subject')}.`,
             '',
             String(formData.get('message')),
-        ].join('\n');
+        ].filter((line, index) => line !== '' || index === 4).join('\n');
 
         window.location.assign(
-            `https://wa.me/21652548570?text=${encodeURIComponent(message)}`,
+            `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`,
         );
     };
 
     return (
         <section className={styles.page} aria-labelledby="contact-title">
             <div className={styles.container}>
-                <header className={styles.hero}>
-                    <div className={styles.heroCopy}>
-                        <span className={styles.eyebrow}>Contact & accompagnement</span>
-                        <h1 id="contact-title">
-                            Parlons de <span>votre besoin.</span>
-                        </h1>
-                        <p>
-                            Une question sur un appareil, une réparation ou un produit ?
-                            L’équipe DONE TECH est à votre écoute.
-                        </p>
-                    </div>
-                    <div className={styles.heroVisual}>
-                        <Image
-                            src={contactImage}
-                            alt="Illustration du service client DONE TECH"
-                            fill
-                            priority
-                            sizes="(max-width: 800px) 100vw, 42vw"
-                            className={styles.heroImage}
-                        />
-                    </div>
+                <header className={styles.header}>
+                    <p className={styles.eyebrow}>Contact</p>
+                    <h1 id="contact-title">Contactez-nous</h1>
+                    <p className={styles.lead}>
+                        Une question sur un appareil, une réparation ou un produit ?
+                        Appelez-nous, écrivez-nous ou passez en boutique.
+                    </p>
                 </header>
 
-                <div className={styles.contactGrid}>
-                    <aside className={styles.details} aria-label="Coordonnées DONE TECH">
-                        <h2>Nos coordonnées</h2>
-                        <a className={styles.detailCard} href="tel:+21652548570">
-                            <span className={styles.detailIcon}>
-                                <PhoneOutlined aria-hidden="true" />
-                            </span>
-                            <span className={styles.detailCopy}>
-                                <span>Téléphone</span>
-                                <strong>+216 52 548 570</strong>
-                            </span>
-                            <ArrowRightOutlined className={styles.detailArrow} aria-hidden="true" />
-                        </a>
+                <ul className={styles.channels}>
+                    {channels.map((channel) => (
+                        <li key={channel.label}>
+                            <a
+                                className={styles.channel}
+                                href={channel.href}
+                                {...(channel.external ? { target: '_blank', rel: 'noreferrer' } : {})}
+                            >
+                                <span className={styles.channelIcon}>{channel.icon}</span>
+                                <span className={styles.channelLabel}>{channel.label}</span>
+                                <span className={styles.channelValue}>{channel.value}</span>
+                                <span className={styles.channelAction}>
+                                    {channel.action} <ArrowRightOutlined aria-hidden="true" />
+                                </span>
+                            </a>
+                        </li>
+                    ))}
+                </ul>
 
-                        <a
-                            className={styles.detailCard}
-                            href={STORE_MAPS_URL}
-                            target="_blank"
-                            rel="noreferrer"
-                        >
-                            <span className={styles.detailIcon}>
-                                <EnvironmentOutlined aria-hidden="true" />
-                            </span>
-                            <span className={styles.detailCopy}>
-                                <span>Adresse</span>
-                                <strong>Yasser Arafet, rond-point mosquée Errahmen</strong>
-                            </span>
-                            <ArrowRightOutlined className={styles.detailArrow} aria-hidden="true" />
-                        </a>
-                    </aside>
-
+                <div className={styles.grid}>
                     <div className={styles.formCard}>
-                        <div className={styles.formHeading}>
-                            <h2>Écrivez-nous</h2>
-                        </div>
+                        <h2>Envoyer un message</h2>
+                        <p className={styles.formIntro}>
+                            Votre message s’ouvrira dans WhatsApp, prêt à être envoyé.
+                        </p>
 
                         <form className={styles.form} onSubmit={handleSubmit}>
-                            <div className={styles.fieldGrid}>
+                            <div className={styles.fieldRow}>
                                 <label className={styles.field}>
                                     <span>Nom complet</span>
-                                    <input
-                                        autoComplete="name"
-                                        name="name"
-                                        placeholder="Ex. Amine Ben Ali"
-                                        required
-                                    />
+                                    <input autoComplete="name" name="name" placeholder="Ex. Amine Ben Ali" required />
                                 </label>
                                 <label className={styles.field}>
-                                    <span>Adresse e-mail</span>
-                                    <input
-                                        autoComplete="email"
-                                        name="email"
-                                        placeholder="vous@exemple.com"
-                                        required
-                                        type="email"
-                                    />
+                                    <span>Téléphone <em>(facultatif)</em></span>
+                                    <input autoComplete="tel" name="phone" placeholder="Ex. 52 000 000" type="tel" />
                                 </label>
                             </div>
 
                             <label className={styles.field}>
                                 <span>Objet</span>
-                                <input
-                                    name="subject"
-                                    placeholder="Comment pouvons-nous vous aider ?"
-                                    required
-                                />
+                                <select name="subject" required defaultValue="">
+                                    <option value="" disabled>Choisissez un sujet</option>
+                                    <option>Réparation d’un appareil</option>
+                                    <option>Achat d’un produit</option>
+                                    <option>Disponibilité ou prix</option>
+                                    <option>Autre demande</option>
+                                </select>
                             </label>
 
                             <label className={styles.field}>
-                                <span>Votre message</span>
-                                <textarea
-                                    name="message"
-                                    placeholder="Décrivez votre demande..."
-                                    required
-                                    rows={5}
-                                />
+                                <span>Message</span>
+                                <textarea name="message" placeholder="Décrivez votre demande…" required rows={5} />
                             </label>
 
                             <button className={styles.submitButton} type="submit">
-                                Continuer sur WhatsApp
-                                <ArrowRightOutlined aria-hidden="true" />
+                                <WhatsAppOutlined aria-hidden="true" />
+                                Envoyer via WhatsApp
                             </button>
-                            <p className={styles.formNote}>
-                                WhatsApp s’ouvrira avec votre message prérempli. Vérifiez-le avant
-                                l’envoi.
-                            </p>
                         </form>
                     </div>
+
+                    <div className={styles.mapCard}>
+                        <div className={styles.mapFrame}>
+                            <iframe
+                                src={STORE_EMBED_URL}
+                                title={`Carte : ${STORE_LOCATION.name}, ${STORE_LOCATION.address}`}
+                                loading="lazy"
+                                referrerPolicy="no-referrer-when-downgrade"
+                                allowFullScreen
+                            />
+                        </div>
+                        <div className={styles.mapFooter}>
+                            <div>
+                                <strong>{STORE_LOCATION.name}</strong>
+                                <span>{STORE_LOCATION.address}</span>
+                            </div>
+                            <a href={STORE_DIRECTIONS_URL} target="_blank" rel="noreferrer" className={styles.directions}>
+                                Itinéraire
+                            </a>
+                        </div>
+                    </div>
                 </div>
-                <StoreMap />
             </div>
         </section>
     );
