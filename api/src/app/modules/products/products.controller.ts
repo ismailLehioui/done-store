@@ -121,6 +121,11 @@ const getPublishedProduct = catchAsync(async (req: Request, res: Response) => {
     });
 });
 
+const getUpgrades = catchAsync(async (req: Request, res: Response) => {
+    const data = await ProductsService.getUpgrades(req.params.slug);
+    sendResponse(res, { statusCode: httpStatus.OK, success: true, data });
+});
+
 const createProduct = catchAsync(async (req: Request, res: Response) => {
     const data = await ProductsService.createProduct(req);
     sendResponse(res, {
@@ -159,6 +164,7 @@ export const ProductsController = {
     getPublishedProducts,
     getAdminProducts,
     getPublishedProduct,
+    getUpgrades,
     createProduct,
     updateProduct,
     deleteProduct,

@@ -17,6 +17,11 @@ const productsApi = baseApi.injectEndpoints({
             query: (slug) => ({ url: `${PRODUCTS_URL}/${slug}`, method: "GET" }),
             providesTags: [tagTypes.product],
         }),
+        /** Upsell: better versions of a product (same brand and category, a little pricier). */
+        getProductUpgrades: build.query<Product[], string>({
+            query: (slug) => ({ url: `${PRODUCTS_URL}/${slug}/upgrades`, method: "GET" }),
+            providesTags: [tagTypes.product],
+        }),
         getAdminProducts: build.query<ProductListResponse, ProductQuery>({
             query: (params) => ({ url: `${PRODUCTS_URL}/admin`, method: "GET", params }),
             transformResponse: (response: Product[], meta: IMeta) => ({ data: response, meta }),
@@ -92,6 +97,7 @@ const productsApi = baseApi.injectEndpoints({
 });
 
 export const {
+    useGetProductUpgradesQuery,
     useGetProductsQuery,
     useGetProductQuery,
     useGetAdminProductsQuery,

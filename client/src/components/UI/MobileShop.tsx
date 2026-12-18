@@ -17,7 +17,7 @@ import { usePathname, useRouter } from 'next/navigation';
 import { ReactNode, useEffect, useState } from 'react';
 import { useGetProductsQuery } from '@/redux/api/productsApi';
 import { useAppDispatch, useAppSelector } from '@/redux/hooks';
-import { addToCart, clearCart, removeFromCart, setCartQuantity, ShopItem, toggleFavorite } from '@/redux/slice/shopSlice';
+import { addToCart, clearCart, removeFromCart, setCartQuantity, ShopItem, toggleFavorite, toShopItem } from '@/redux/slice/shopSlice';
 import { ProductCategory } from '@/types/products';
 import { formatPrice } from '@/utils/productPricing';
 import styles from './MobileShop.module.css';
@@ -63,6 +63,14 @@ export default function MobileShop({ panel, onPanelChange, categories, navigatio
   const cartTotal = cart.reduce((sum, line) => sum + line.price * line.quantity, 0);
 
   // Highest published price bounds the price slider.
+  // cross-sell: cheap accessories in stock, loaded only when the cart is open and not empty
+  const { data: accessories } = useGetProductsQuery(
+    { page: 1, limit: 8, category: 'accessoires', available: 'true', sortBy: 'price', sortOrder: 'asc' },
+    { skip: panel !== 'cart' || cart.length === 0 },
+  );
+  const suggestions = (accessories?.data || [])
+    .filter((product) => !cart.some((line) => line.id === product.id))
+    .slice(0, 3);
   const { data: priciest } = useGetProductsQuery(
     { page: 1, limit: 1, sortBy: 'price', sortOrder: 'desc' },
     { skip: panel !== 'filters' },
@@ -226,6 +234,33 @@ export default function MobileShop({ panel, onPanelChange, categories, navigatio
               </li>
             ))}
           </ul>
+        )}
+        {cart.length > 0 && suggestions.length > 0 && (
+          <section className={styles.suggestions} aria-label="Accessoires suggérés">
+            <h3>Souvent ajoutés avec</h3>
+            <ul className={styles.itemList}>
+              {suggestions.map((product) => {
+                const item = toShopItem(product);
+                return (
+                  <li key={product.id} className={styles.item}>
+                    <Link href={`/products/${product.slug}`} onClick={close}><ItemThumb item={item} /></Link>
+                    <div className={styles.itemBody}>
+                      <Link href={`/products/${product.slug}`} onClick={close} className={styles.itemName}>{product.name}</Link>
+                      <span className={styles.itemPrice}>{formatPrice(product.price)}</span>
+                    </div>
+                    <button
+                      type="button"
+                      className={styles.suggestionAdd}
+                      aria-label={`Ajouter ${product.name} au panier`}
+                      onClick={() => dispatch(addToCart(item))}
+                    >
+                      <PlusOutlined /> Ajouter
+                    </button>
+                  </li>
+                );
+              })}
+            </ul>
+          </section>
         )}
       </Drawer>
     </>

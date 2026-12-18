@@ -175,6 +175,40 @@ const getPublishedProducts = async (query: ProductQuery) => {
     };
 };
 
+/**
+ * Upsell: up to 2 "better" products than this one: same category and brand, in stock, pricier but at
+ * most +60 %. The same model (e.g. more storage) comes first, then the closest price.
+ * Products without a brand (generic accessories) get none: the cart suggests accessories instead.
+ */
+const getUpgrades = async (slug: string) => {
+    const product = await prisma.product.findFirst({
+        where: { slug, isPublished: true },
+        select: { id: true, price: true, brand: true, model: true, categoryId: true },
+    });
+    const brand = product?.brand?.trim();
+    if (!product || !brand) return [];
+    const price = new Prisma.Decimal(product.price);
+    const candidates = await prisma.product.findMany({
+        where: {
+            id: { not: product.id },
+            isPublished: true,
+            category: { isActive: true },
+            categoryId: product.categoryId,
+            stock: { gt: 0 },
+            brand: { equals: brand, mode: "insensitive" },
+            price: { gt: price, lte: price.mul(1.6) },
+        },
+        include: { category: true },
+        orderBy: { price: "asc" },
+        take: 8,
+    });
+    const model = product.model?.trim().toLowerCase();
+    const sameModel = (item: { model: string | null }) => Boolean(model && item.model?.trim().toLowerCase() === model);
+    return candidates
+        .sort((first, second) => Number(sameModel(second)) - Number(sameModel(first)))
+        .slice(0, 2);
+};
+
 const getAdminProducts = async (query: ProductQuery) => {
     const where = productWhere(query, false);
     const skip = (query.page - 1) * query.limit;
@@ -290,6 +324,7 @@ const parseProductUpdateData = (value: unknown): ProductUpdateInput => {
 };
 
 export const ProductsService = {
+    getUpgrades,
     buildProductWhere: productWhere,
     getCategories,
     createCategory,

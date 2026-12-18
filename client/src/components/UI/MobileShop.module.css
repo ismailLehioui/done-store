@@ -321,3 +321,38 @@
   text-decoration: underline;
   cursor: pointer;
 }
+
+/* cart cross-sell */
+.suggestions {
+  margin-top: 22px;
+  border-top: 1px solid #efeee9;
+  padding-top: 16px;
+}
+
+.suggestions h3 {
+  margin: 0 0 8px;
+  color: #8a8780;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.suggestionAdd {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 5px;
+  align-self: center;
+  border: 1px solid #e2dfd6;
+  border-radius: 999px;
+  background: #fff;
+  padding: 6px 12px;
+  color: #171717;
+  font-size: 13px;
+  cursor: pointer;
+  transition: border-color 150ms ease, background 150ms ease;
+}
+
+.suggestionAdd:hover {
+  border-color: #ffc400;
+  background: #ffc400;
+}

@@ -2,11 +2,11 @@
 
 import { Alert, ConfigProvider, Empty } from "antd";
 import frFR from "antd/locale/fr_FR";
-import { MobileOutlined, PhoneOutlined } from "@ant-design/icons";
+import { MobileOutlined, PhoneOutlined, RightOutlined } from "@ant-design/icons";
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import { useGetProductQuery } from "@/redux/api/productsApi";
+import { useGetProductQuery, useGetProductUpgradesQuery } from "@/redux/api/productsApi";
 import { Product } from "@/types/products";
 import styles from "./product-detail.module.css";
 import SimilarProducts from "@/components/homepageUI/SimilarProducts";
@@ -170,6 +170,8 @@ function ProductDetails({
                     {available ? "Commander par téléphone" : "Demander la disponibilité"} · 52 548 570
                 </a>
 
+                <UpgradeOffer product={product} />
+
                 {product.description && (
                     <div className={styles.section}>
                         <h2>Description</h2>
@@ -191,6 +193,40 @@ function ProductDetails({
                     </div>
                 )}
             </section>
+        </div>
+    );
+}
+
+/** Upsell: "Version supérieure" — a better product of the same brand, with the price difference. */
+function UpgradeOffer({ product }: { product: Product }) {
+    const { data: upgrades } = useGetProductUpgradesQuery(product.slug);
+    if (!upgrades?.length) return null;
+
+    return (
+        <div className={styles.upgrade}>
+            <p className={styles.upgradeTitle}>Envisagez la version supérieure</p>
+            {upgrades.map((upgrade) => {
+                const difference = Number(upgrade.price) - Number(product.price);
+                return (
+                    <Link key={upgrade.id} href={`/products/${upgrade.slug}`} className={styles.upgradeItem}>
+                        <span className={styles.upgradeImage}>
+                            {upgrade.images?.[0] ? (
+                                <Image src={upgrade.images[0]} alt="" fill sizes="56px" className={styles.upgradeImageContent} />
+                            ) : (
+                                <MobileOutlined aria-hidden="true" />
+                            )}
+                        </span>
+                        <span className={styles.upgradeText}>
+                            <span className={styles.upgradeName}>{upgrade.name}</span>
+                            <span className={styles.upgradePrice}>
+                                {formatPrice(upgrade.price)}
+                                <em>+{formatPrice(difference)}</em>
+                            </span>
+                        </span>
+                        <RightOutlined className={styles.upgradeArrow} aria-hidden="true" />
+                    </Link>
+                );
+            })}
         </div>
     );
 }

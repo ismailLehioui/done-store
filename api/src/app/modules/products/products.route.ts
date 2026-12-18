@@ -19,6 +19,7 @@ router.post("/import/duplicates", adminOnly, ProductImportController.checkDuplic
 router.post("/import/images", adminOnly, CloudinaryHelper.upload.array("images", 8), ProductImportController.uploadImages);
 router.post("/import", adminOnly, ProductImportController.importProducts);
 router.get("/", ProductsController.getPublishedProducts);
+router.get("/:slug/upgrades", ProductsController.getUpgrades);
 router.get("/:slug", ProductsController.getPublishedProduct);
 router.post("/", adminOnly, CloudinaryHelper.upload.array("images", 8), ProductsController.createProduct);
 router.patch("/:id", adminOnly, CloudinaryHelper.upload.array("images", 8), ProductsController.updateProduct);
