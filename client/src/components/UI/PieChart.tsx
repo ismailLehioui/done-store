@@ -1,36 +1,28 @@
 'use client';
 import { memo } from 'react';
 import { Chart as ChartJS, ArcElement, Tooltip, Legend, type ChartOptions } from 'chart.js';
-import { Pie } from 'react-chartjs-2';
+import { Doughnut } from 'react-chartjs-2';
 
 ChartJS.register(ArcElement, Tooltip, Legend);
 
-const data = {
-    labels: ['Mobile', 'Leptop', 'Tablet', 'Others'],
-    datasets: [
-        {
-            label: 'Total Source Of Revenue',
-            data: [12, 19, 3, 5],
-            backgroundColor: [
-                '#ffc400',
-                '#111111',
-                '#ffd84d',
-                '#e63946',
-            ],
-            borderColor: ['#fff'],
-            borderWidth: 1,
-        },
-    ],
-};
-const options: ChartOptions<'pie'> = {
+const COLORS = ['#ffc400', '#171717', '#8a8780', '#ffd84d', '#e63946'];
+const options: ChartOptions<'doughnut'> = {
     responsive: true,
     maintainAspectRatio: false,
     animation: false,
+    plugins: { legend: { position: 'bottom' } },
 };
 
-const PieChart = () => (
+/** Repairs split by device type. */
+const PieChart = ({ items }: { items: { label: string; count: number }[] }) => (
     <div style={{ width: '100%', height: '100%', minWidth: 0 }}>
-        <Pie data={data} options={options} />
+        <Doughnut
+            options={options}
+            data={{
+                labels: items.map((item) => item.label),
+                datasets: [{ label: 'Réparations', data: items.map((item) => item.count), backgroundColor: COLORS, borderColor: '#fff', borderWidth: 2 }],
+            }}
+        />
     </div>
 );
 

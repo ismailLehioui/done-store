@@ -41,6 +41,20 @@
   color: #fff;
 }
 
+.light {
+  border-color: #ece8de;
+  background: #fff;
+  color: #171717;
+}
+
+.note {
+  display: block;
+  margin-top: 6px;
+  font-size: 12px;
+  font-weight: 600;
+  opacity: 0.75;
+}
+
 .statCopy {
   min-width: 0;
 }
