@@ -38,6 +38,9 @@
         position: sticky;
         top: 96px;
         align-self: start;
+        /* stop alongside the last row of products, not down by the pagination/footer
+           (= pagination block: 30px margin + 32px control) */
+        margin-bottom: 62px;
     }
 }
 

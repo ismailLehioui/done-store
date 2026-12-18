@@ -8,6 +8,7 @@ import {
   AppstoreOutlined,
   ArrowRightOutlined,
   DownOutlined,
+  FireOutlined,
   HeartOutlined,
   SearchOutlined,
   ShoppingCartOutlined,
@@ -58,6 +59,7 @@ export default function HomepageHeader() {
   const [isHeaderVisible, setIsHeaderVisible] = useState(true);
   const [headerSearch, setHeaderSearch] = useState('');
   const [shopPanel, setShopPanel] = useState<ShopPanel>(null);
+  const [isShopMenuOpen, setIsShopMenuOpen] = useState(false);
   const cartCount = useAppSelector((state) => state.shop.cart.reduce((sum, line) => sum + line.quantity, 0));
   const favoriteCount = useAppSelector((state) => state.shop.favorites.length);
   const user = useAppSelector((state) => state.auth.user);
@@ -286,11 +288,63 @@ export default function HomepageHeader() {
               <li>
                 <Dropdown
                   menu={{ items: categoryMenuItems }}
+                  open={isShopMenuOpen}
+                  onOpenChange={setIsShopMenuOpen}
                   trigger={['hover', 'click']}
                   mouseEnterDelay={0.08}
                   mouseLeaveDelay={0.2}
-                  placement="bottomRight"
+                  placement="bottom"
                   rootClassName={styles.categoryDropdown}
+                  dropdownRender={() => (
+                    <div className={styles.megaMenu} onClick={() => setIsShopMenuOpen(false)}>
+                      <div className={styles.megaAside}>
+                        <Link href="/products" className={styles.megaFeature}>
+                          <span className={styles.megaFeatureIcon}><AppstoreOutlined aria-hidden="true" /></span>
+                          <strong>Tous les produits</strong>
+                          <small>Tout le catalogue DONE TECH</small>
+                          <span className={styles.megaFeatureCta}>
+                            Découvrir <ArrowRightOutlined aria-hidden="true" />
+                          </span>
+                        </Link>
+                        <Link href="/products?onSale=true" className={styles.megaPromo}>
+                          <FireOutlined aria-hidden="true" />
+                          <span>
+                            <strong>Promotions</strong>
+                            <small>Les meilleures offres du moment</small>
+                          </span>
+                        </Link>
+                      </div>
+                      <div className={styles.megaCategories}>
+                        <p className={styles.megaHeading}>Parcourir par catégorie</p>
+                        <ul className={styles.megaGrid}>
+                          {orderedCategories.map((category) => (
+                            <li key={category.slug}>
+                              <Link
+                                href={`/products?category=${encodeURIComponent(category.slug)}`}
+                                className={styles.megaCategory}
+                              >
+                                <span className={styles.megaThumb}>
+                                  {category.image ? (
+                                    <Image src={category.image} alt="" fill sizes="56px" className={styles.megaThumbImage} />
+                                  ) : (
+                                    <AppstoreOutlined aria-hidden="true" />
+                                  )}
+                                </span>
+                                <span className={styles.megaCategoryText}>
+                                  <strong>{category.name}</strong>
+                                  {category._count && (
+                                    <small>
+                                      {category._count.products} produit{category._count.products > 1 ? 's' : ''}
+                                    </small>
+                                  )}
+                                </span>
+                              </Link>
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
+                    </div>
+                  )}
                 >
                   <button
                     type="button"
