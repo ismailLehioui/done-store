@@ -25,7 +25,7 @@ import {
 import frFR from "antd/locale/fr_FR";
 import dayjs, { Dayjs } from "dayjs";
 import type { UploadFile } from "antd/es/upload/interface";
-import { DeleteOutlined, EditOutlined, PlusOutlined } from "@ant-design/icons";
+import { DeleteOutlined, EditOutlined, EyeOutlined, PlusOutlined, ReloadOutlined, SearchOutlined } from "@ant-design/icons";
 import { useState } from "react";
 import {
     useAddProductCategoryMutation,
@@ -37,7 +37,8 @@ import {
     useUpdateProductCategoryMutation,
     useUpdateProductMutation,
 } from "@/redux/api/productsApi";
-import { Product, ProductCategory } from "@/types/products";
+import { Product, ProductCategory, ProductQuery } from "@/types/products";
+import { useDebounced } from "@/redux/hooks";
 import { getUserInfo } from "@/service/auth.service";
 import { useEffect } from "react";
 import { useCustomerQuery } from "@/redux/api/customersApi";
@@ -77,6 +78,15 @@ export default function AdminProductsPage() {
     const [categoryImage, setCategoryImage] = useState<UploadFile[]>([]);
     const [productPage, setProductPage] = useState(1);
     const [productPageSize, setProductPageSize] = useState(10);
+    // catalogue toolbar
+    const [productSearch, setProductSearch] = useState("");
+    const [filterCategory, setFilterCategory] = useState<string>();
+    const [filterStatus, setFilterStatus] = useState<"true" | "false">();
+    const [filterStock, setFilterStock] = useState<"true" | "false">();
+    const [filterPromo, setFilterPromo] = useState(false);
+    const [productSort, setProductSort] = useState("createdAt-desc");
+    const debouncedSearch = useDebounced({ searchQuery: productSearch.trim(), delay: 350 });
+    const [togglingId, setTogglingId] = useState<string>();
     const [userId, setUserId] = useState<string>();
     const [accessChecked, setAccessChecked] = useState(false);
     const [activeTab, setActiveTab] = useState("products");
@@ -102,7 +112,17 @@ export default function AdminProductsPage() {
         error: productsQueryError,
     } =
         useGetAdminProductsQuery(
-            { page: productPage, limit: productPageSize, sortBy: "createdAt", sortOrder: "desc" },
+            {
+                page: productPage,
+                limit: productPageSize,
+                sortBy: productSort.split("-")[0] as ProductQuery["sortBy"],
+                sortOrder: productSort.split("-")[1] as ProductQuery["sortOrder"],
+                ...(debouncedSearch && { searchTerm: debouncedSearch }),
+                ...(filterCategory && { category: filterCategory }),
+                ...(filterStatus && { isPublished: filterStatus }),
+                ...(filterStock && { available: filterStock }),
+                ...(filterPromo && { onSale: "true" as const }),
+            },
             { skip: !isAdmin },
         );
     const {
@@ -243,8 +263,58 @@ export default function AdminProductsPage() {
         }
     };
 
+    const hasProductFilters = Boolean(productSearch || filterCategory || filterStatus || filterStock || filterPromo);
+
+    /** Wraps a toolbar change so the table goes back to page 1. */
+    const withFirstPage = <T,>(setter: (value: T) => void) => (value: T) => {
+        setter(value);
+        setProductPage(1);
+    };
+
+    const resetProductFilters = () => {
+        setProductSearch("");
+        setFilterCategory(undefined);
+        setFilterStatus(undefined);
+        setFilterStock(undefined);
+        setFilterPromo(false);
+        setProductSort("createdAt-desc");
+        setProductPage(1);
+    };
+
+    /** Publish / unpublish straight from the table (partial update, other fields untouched). */
+    const togglePublished = async (product: Product, isPublished: boolean) => {
+        const formData = new FormData();
+        formData.append("data", JSON.stringify({ isPublished }));
+        setTogglingId(product.id);
+        try {
+            await updateProduct({ id: product.id, data: formData }).unwrap();
+            message.success(isPublished ? "Produit publié." : "Produit retiré du site.");
+        } catch {
+            message.error("Impossible de modifier la publication.");
+        } finally {
+            setTogglingId(undefined);
+        }
+    };
+
     const productColumns = [
-        { title: "Produit", dataIndex: "name", key: "name" },
+        {
+            title: "Produit",
+            dataIndex: "name",
+            key: "name",
+            render: (name: string, product: Product) => (
+                <Space size={12}>
+                    {product.images?.[0] ? (
+                        <Image src={product.images[0]} alt="" width={44} height={44} style={{ objectFit: "cover", borderRadius: 8 }} preview={false} />
+                    ) : (
+                        <span style={{ display: "inline-block", width: 44, height: 44, borderRadius: 8, background: "#f4f3ef" }} />
+                    )}
+                    <span>
+                        <strong style={{ display: "block" }}>{name}</strong>
+                        <small style={{ color: "#8a8780" }}>{[product.brand, product.model].filter(Boolean).join(" · ") || product.slug}</small>
+                    </span>
+                </Space>
+            ),
+        },
         { title: "Catégorie", dataIndex: ["category", "name"], key: "category" },
         {
             title: "Prix (TND)",
@@ -257,18 +327,42 @@ export default function AdminProductsPage() {
                 </>
             ),
         },
-        { title: "Stock", dataIndex: "stock", key: "stock" },
         {
-            title: "Publication",
+            title: "Stock",
+            dataIndex: "stock",
+            key: "stock",
+            render: (stock: number) => (
+                <Tag color={stock <= 0 ? "red" : stock <= 3 ? "orange" : "default"}>
+                    {stock <= 0 ? "Épuisé" : stock}
+                </Tag>
+            ),
+        },
+        {
+            title: "Publié",
             dataIndex: "isPublished",
             key: "isPublished",
-            render: (published: boolean) => <Tag color={published ? "green" : "default"}>{published ? "Publié" : "Brouillon"}</Tag>,
+            render: (published: boolean, product: Product) => (
+                <Switch
+                    size="small"
+                    checked={published}
+                    loading={togglingId === product.id}
+                    onChange={(checked) => togglePublished(product, checked)}
+                    aria-label={published ? `Retirer ${product.name} du site` : `Publier ${product.name}`}
+                />
+            ),
         },
         {
             title: "Actions",
             key: "actions",
             render: (_: unknown, product: Product) => (
                 <Space>
+                    <Button
+                        aria-label={`Voir ${product.name} sur le site`}
+                        icon={<EyeOutlined />}
+                        href={`/products/${product.slug}`}
+                        target="_blank"
+                        disabled={!product.isPublished}
+                    />
                     <Button aria-label={`Modifier ${product.name}`} icon={<EditOutlined />} onClick={() => startEditProduct(product)} />
                     <Popconfirm title="Supprimer ce produit ?" onConfirm={() => removeProduct(product.id)} okText="Supprimer" cancelText="Annuler">
                         <Button aria-label={`Supprimer ${product.name}`} danger icon={<DeleteOutlined />} />
@@ -365,8 +459,63 @@ export default function AdminProductsPage() {
                                         action={<Button type="link" onClick={() => setActiveTab("categories")}>Gérer les catégories</Button>}
                                     />
                                 )}
-                                <div className="d-flex justify-content-end mb-3">
-                                    <Button type="primary" className="bg-primary" icon={<PlusOutlined />} onClick={startCreateProduct} disabled={catalogUnauthorized}>
+                                <div className="d-flex flex-wrap align-items-center gap-2 mb-3">
+                                    <Input
+                                        allowClear
+                                        prefix={<SearchOutlined style={{ color: "#8a8780" }} />}
+                                        placeholder="Rechercher : nom, marque, modèle…"
+                                        value={productSearch}
+                                        onChange={(event) => withFirstPage(setProductSearch)(event.target.value)}
+                                        style={{ width: 280 }}
+                                    />
+                                    <Select
+                                        allowClear
+                                        placeholder="Catégorie"
+                                        value={filterCategory}
+                                        onChange={withFirstPage(setFilterCategory)}
+                                        options={categories.map((category) => ({ value: category.slug, label: category.name }))}
+                                        style={{ width: 170 }}
+                                    />
+                                    <Select
+                                        allowClear
+                                        placeholder="Publication"
+                                        value={filterStatus}
+                                        onChange={withFirstPage(setFilterStatus)}
+                                        options={[{ value: "true", label: "Publiés" }, { value: "false", label: "Brouillons" }]}
+                                        style={{ width: 140 }}
+                                    />
+                                    <Select
+                                        allowClear
+                                        placeholder="Stock"
+                                        value={filterStock}
+                                        onChange={withFirstPage(setFilterStock)}
+                                        options={[{ value: "true", label: "En stock" }, { value: "false", label: "Épuisés" }]}
+                                        style={{ width: 130 }}
+                                    />
+                                    <Checkbox checked={filterPromo} onChange={(event) => withFirstPage(setFilterPromo)(event.target.checked)}>
+                                        En promo
+                                    </Checkbox>
+                                    <Select
+                                        value={productSort}
+                                        onChange={withFirstPage(setProductSort)}
+                                        options={[
+                                            { value: "createdAt-desc", label: "Plus récents" },
+                                            { value: "createdAt-asc", label: "Plus anciens" },
+                                            { value: "name-asc", label: "Nom A → Z" },
+                                            { value: "price-asc", label: "Prix croissant" },
+                                            { value: "price-desc", label: "Prix décroissant" },
+                                        ]}
+                                        style={{ width: 160 }}
+                                    />
+                                    {hasProductFilters && (
+                                        <Button type="text" icon={<ReloadOutlined />} onClick={resetProductFilters}>
+                                            Réinitialiser
+                                        </Button>
+                                    )}
+                                    <span className="ms-auto" style={{ color: "#6b685f" }}>
+                                        {productResponse?.meta.total ?? 0} produit(s)
+                                    </span>
+                                    <Button type="primary" icon={<PlusOutlined />} onClick={startCreateProduct} disabled={catalogUnauthorized}>
                                         Ajouter un produit
                                     </Button>
                                 </div>
@@ -374,6 +523,7 @@ export default function AdminProductsPage() {
                                     rowKey="id"
                                     loading={productsLoading}
                                     dataSource={productRows}
+                                    locale={{ emptyText: hasProductFilters ? "Aucun produit ne correspond à ces critères." : "Aucun produit pour le moment." }}
                                     columns={productColumns}
                                     scroll={{ x: 700 }}
                                     pagination={{
