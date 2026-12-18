@@ -36,7 +36,19 @@ const LoginUser = async (user: IProps): Promise<ILoginResponse> => {
 }
 
 const SignUpUser = async (req: Request): Promise<User | null> => {
-    let user: User = JSON.parse(req.body.data)
+    // Whitelist: a public sign-up is always a customer (role, id, timestamps are never taken from the client).
+    const body = JSON.parse(req.body.data || "{}");
+    const user = {
+        name: String(body.name || "").trim(),
+        email: String(body.email || "").trim().toLowerCase(),
+        password: String(body.password || ""),
+        address: body.address ? String(body.address) : undefined,
+        profileImg: undefined as string | undefined,
+        role: 'customer' as const,
+    };
+    if (!user.name || !user.email || user.password.length < 6) {
+        throw new ApiError(httpStatus.BAD_REQUEST, 'Nom, e-mail et mot de passe (6 caractères minimum) sont requis')
+    }
     const file = req.file as IUpload;
     if(file){
         const uploadImage: ICloudinaryResponse = await CloudinaryHelper.uploadFile(file);

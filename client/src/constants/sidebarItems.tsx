@@ -24,8 +24,8 @@ export const sidebarItems = (role?: string) => {
         },
         {
             icon: <TeamOutlined />,
-            label: <Link href="/admin">Administrateurs</Link>,
-            key: "/admin"
+            label: <Link href="/admin/team">Équipe</Link>,
+            key: "/admin/team"
         },
         {
             icon: <CalendarOutlined />,

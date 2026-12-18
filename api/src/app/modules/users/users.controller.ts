@@ -7,6 +7,7 @@ import httpStatus from "http-status";
 import { IUser } from "../../../interfaces/common";
 import pick from "../../../shared/pick";
 import { userSearchableField } from "./users.constant";
+import ApiError from "../../errors/apiError";
 
 const getAllUser = catchAsync(async (req: Request, res: Response) => {
     const filter = pick(req.query, userSearchableField);
@@ -22,6 +23,10 @@ const getAllUser = catchAsync(async (req: Request, res: Response) => {
 })
 
 const getSingleUser = catchAsync(async (req: Request, res: Response) => {
+    const actor = req.user as { id: string; role: string };
+    if (actor.role === 'customer' && actor.id !== req.params.id) {
+        throw new ApiError(httpStatus.FORBIDDEN, 'You can only view your own profile');
+    }
     const result = await UserService.getSingleAllUser(req.params.id);
     sendResponse<IUser>(res, {
         statusCode: httpStatus.OK,
@@ -33,7 +38,7 @@ const getSingleUser = catchAsync(async (req: Request, res: Response) => {
 
 const getAdminUsers = catchAsync(async (req: Request, res: Response) => {
     const result = await UserService.getAdminUsers();
-    sendResponse<IUser[]>(res, {
+    sendResponse(res, {
         statusCode: httpStatus.OK,
         message: "Admin Retrieve Successfully",
         success: true,
@@ -42,7 +47,7 @@ const getAdminUsers = catchAsync(async (req: Request, res: Response) => {
 })
 
 const deleteUser = catchAsync(async (req: Request, res: Response) => {
-    await UserService.deleteUser(req.params.id);
+    await UserService.deleteUser(req.params.id, req.user as any);
     sendResponse<User>(res, {
         statusCode: httpStatus.OK,
         message: 'User Deleted Successfully',
@@ -59,7 +64,21 @@ const updateUser = catchAsync(async (req: Request, res: Response) => {
     })
 })
 
+const promoteToAdmin = catchAsync(async (req: Request, res: Response) => {
+    const email = typeof req.body?.email === 'string' ? req.body.email : '';
+    if (!/^\S+@\S+\.\S+$/.test(email.trim())) throw new ApiError(httpStatus.BAD_REQUEST, 'Adresse e-mail invalide');
+    const data = await UserService.promoteToAdmin(email, req.user as any);
+    sendResponse(res, { statusCode: httpStatus.OK, success: true, message: 'Administrateur ajouté', data });
+})
+
+const revokeAdmin = catchAsync(async (req: Request, res: Response) => {
+    const data = await UserService.revokeAdmin(req.params.id, req.user as any);
+    sendResponse(res, { statusCode: httpStatus.OK, success: true, message: 'Droits administrateur retirés', data });
+})
+
 export const UserController = {
+    promoteToAdmin,
+    revokeAdmin,
     getAllUser,
     getSingleUser,
     updateUser,

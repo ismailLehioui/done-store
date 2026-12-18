@@ -6,10 +6,16 @@ import { CloudinaryHelper } from '../../../helpers/uploadHelper';
 
 const router = express.Router();
 
-router.get('/admins', auth(AuthUser.ADMIN, AuthUser.SUPER_ADMIN), UserController.getAdminUsers);
+const staff = auth(AuthUser.ADMIN, AuthUser.SUPER_ADMIN);
+
+// Team ("Équipe"): everyone in the staff can read it, only a super admin can change it (checked in the service too).
+router.get('/admins', staff, UserController.getAdminUsers);
+router.post('/team', auth(AuthUser.SUPER_ADMIN), UserController.promoteToAdmin);
+router.patch('/team/:id/revoke', auth(AuthUser.SUPER_ADMIN), UserController.revokeAdmin);
+
 router.get('/:id', auth(AuthUser.ADMIN, AuthUser.SUPER_ADMIN, AuthUser.CUSTOMER), UserController.getSingleUser);
-router.get('/', UserController.getAllUser);
-router.delete('/:id', auth(AuthUser.ADMIN, AuthUser.SUPER_ADMIN), UserController.deleteUser);
+router.get('/', staff, UserController.getAllUser);
+router.delete('/:id', staff, UserController.deleteUser);
 router.patch('/:id',
     CloudinaryHelper.upload.single('file'),
     auth(AuthUser.ADMIN, AuthUser.SUPER_ADMIN, AuthUser.CUSTOMER),

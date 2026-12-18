@@ -60,9 +60,6 @@ body {
 .navbar-toggler-icon {
   filter: invert(1);
 }
-.ant-btn span{
-  display: flex;
-}
 
 .ant-layout-sider-children,
 .ant-menu-dark {
@@ -75,8 +72,15 @@ body {
 :where(.css-dev-only-do-not-override-amq5gd).ant-menu-dark>.ant-menu.ant-menu-root.ant-menu-vertical {
   background: transparent;
 }
-.ant-btn span{
-  display: flex !important;
+/* Icon + label on one line, vertically centered (a block-level span stacked them). */
+.ant-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.ant-btn > span {
+  display: inline-flex !important;
+  align-items: center;
 }
 
 :where(.css-dev-only-do-not-override-amq5gd).ant-modal .ant-modal-title {

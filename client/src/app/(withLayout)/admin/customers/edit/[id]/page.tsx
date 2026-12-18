@@ -38,7 +38,6 @@ const EditCustomer = ({ params }: { params: any }) => {
     const defaultValues = {
         name: data?.name || '',
         email: data?.email || '',
-        role: data?.role || '',
         address: data?.address || '',
         profileImg: data?.profileImg || ''
     }
@@ -76,13 +75,6 @@ const EditCustomer = ({ params }: { params: any }) => {
                                 type="email"
                                 size="large"
                                 label="Email"
-                            />
-                        </Col>
-                        <Col span={12} style={{ margin: "10px 0" }}>
-                            <FormSelectField
-                                name="role"
-                                label="User Role"
-                                options={UserTypeOptions}
                             />
                         </Col>
 

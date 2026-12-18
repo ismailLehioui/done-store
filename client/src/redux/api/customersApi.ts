@@ -26,6 +26,16 @@ const customersApi = baseApi.injectEndpoints({
             }),
             providesTags: [tagTypes.customers]
         }),
+        /** Super admin: give admin rights to an existing account (by e-mail). */
+        promoteAdmin: build.mutation({
+            query: (email: string) => ({ url: `${CUSTEMERS}/team`, method: "POST", data: { email } }),
+            invalidatesTags: [tagTypes.customers, tagTypes.user],
+        }),
+        /** Super admin: the admin goes back to a customer account. */
+        revokeAdmin: build.mutation({
+            query: (id: string) => ({ url: `${CUSTEMERS}/team/${id}/revoke`, method: "PATCH" }),
+            invalidatesTags: [tagTypes.customers, tagTypes.user],
+        }),
         addCustomers: build.mutation({
             query: (data) => ({
                 url: `/auth/signup`,
@@ -63,4 +73,4 @@ const customersApi = baseApi.injectEndpoints({
     }),
 })
 
-export const { useAddCustomersMutation, useCustomerQuery, useCustomersQuery, useDeleteCustomersMutation, useUpdateCustomersMutation, useGetAdminsQuery } = customersApi;   
+export const { useAddCustomersMutation, useCustomerQuery, useCustomersQuery, useDeleteCustomersMutation, useUpdateCustomersMutation, useGetAdminsQuery, usePromoteAdminMutation, useRevokeAdminMutation } = customersApi;   

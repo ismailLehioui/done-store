@@ -68,13 +68,6 @@ const CreateCustomerPage = () => {
                                 label="Email"
                             />
                         </Col>
-                        <Col span={8} style={{ margin: "10px 0" }}>
-                            <FormSelectField
-                                name="role"
-                                label="User Role"
-                                options={UserTypeOptions}
-                            />
-                        </Col>
 
                         <Col span={8} style={{ margin: "10px 0" }}>
                             <FormInput
