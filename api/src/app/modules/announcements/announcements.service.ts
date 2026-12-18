@@ -1,3 +1,4 @@
+import { deleteImageIfUnused } from "../../../shared/imageCleanup";
 import { Announcement } from "@prisma/client";
 import { Request } from "express";
 import httpStatus from "http-status";
@@ -69,7 +70,7 @@ const update = async (req: Request): Promise<Announcement> => {
     const data = parseData(req.body.data, true);
     const image = await uploadImage(req.file);
 
-    return prisma.announcement.update({
+    const updated = await prisma.announcement.update({
         where: { id: existing.id },
         data: {
             ...(data.title !== undefined && { title: data.title }),
@@ -83,12 +84,16 @@ const update = async (req: Request): Promise<Announcement> => {
             ...((image || data.image) && { image: image || data.image }),
         },
     });
+    // the picture was replaced: free the old file in Cloudinary
+    if (updated.image !== existing.image) await deleteImageIfUnused(existing.image);
+    return updated;
 };
 
 const remove = async (id: string): Promise<void> => {
     const existing = await prisma.announcement.findUnique({ where: { id } });
     if (!existing) throw new ApiError(httpStatus.NOT_FOUND, "Announcement not found");
     await prisma.announcement.delete({ where: { id } });
+    await deleteImageIfUnused(existing.image);
 };
 
 export const AnnouncementService = { getActive, getAll, create, update, remove };

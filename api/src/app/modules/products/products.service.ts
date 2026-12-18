@@ -1,3 +1,4 @@
+import { deleteImageIfUnused } from "../../../shared/imageCleanup";
 import { Prisma, Product, ProductCategory } from "@prisma/client";
 import { Request } from "express";
 import httpStatus from "http-status";
@@ -92,7 +93,7 @@ const updateCategory = async (
     const existing = await prisma.productCategory.findUnique({ where: { id } });
     if (!existing) throw new ApiError(httpStatus.NOT_FOUND, "Category not found");
     const uploadedImage = await uploadCategoryImage(file);
-    return rejectDuplicateKey(() => prisma.productCategory.update({
+    const updated = await rejectDuplicateKey(() => prisma.productCategory.update({
         where: { id },
         data: {
             ...(data.name !== undefined && { name: data.name }),
@@ -104,6 +105,9 @@ const updateCategory = async (
                 : data.image !== undefined && { image: data.image || null }),
         },
     }));
+    // the picture was replaced or removed: free the old file in Cloudinary
+    if (updated.image !== existing.image) await deleteImageIfUnused(existing.image);
+    return updated;
 };
 
 const deleteCategory = async (id: string): Promise<void> => {
@@ -111,7 +115,8 @@ const deleteCategory = async (id: string): Promise<void> => {
     if (productCount > 0) {
         throw new ApiError(httpStatus.CONFLICT, "Move or delete this category's products before deleting it");
     }
-    await prisma.productCategory.delete({ where: { id } });
+    const deleted = await prisma.productCategory.delete({ where: { id } });
+    await deleteImageIfUnused(deleted.image);
 };
 
 const productWhere = (query: ProductQuery, publicOnly = true): Prisma.ProductWhereInput => {
