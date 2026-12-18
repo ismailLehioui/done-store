@@ -34,6 +34,10 @@ const productsApi = baseApi.injectEndpoints({
         checkImportDuplicates: build.mutation<Record<string, SimilarProduct[]>, { items: { key: string; name: string; brand?: string | null; model?: string | null }[] }>({
             query: (data) => ({ url: "/products/import/duplicates", method: "POST", data }),
         }),
+        /** Dropped / pasted importer images, stored in Cloudinary; returns their URLs. */
+        uploadImportImages: build.mutation<string[], FormData>({
+            query: (data) => ({ url: "/products/import/images", method: "POST", data, headers: { "Content-Type": "multipart/form-data" } }),
+        }),
         /** Saves up to 10 reviewed products; returns one result per product. */
         importProducts: build.mutation<ImportResult[], { products: ImportProductPayload[] }>({
             query: (data) => ({ url: "/products/import", method: "POST", data }),
@@ -93,6 +97,7 @@ export const {
     useGetAdminProductsQuery,
     useCheckImportDuplicatesMutation,
     useImportProductsMutation,
+    useUploadImportImagesMutation,
     useGetProductCategoriesQuery,
     useGetAdminProductCategoriesQuery,
     useAddProductMutation,

@@ -9,6 +9,8 @@ import prisma from "../../../shared/prisma";
 import ApiError from "../../errors/apiError";
 import { productInputSchema } from "./products.validation";
 import { toSlug } from "./products.service";
+import { CloudinaryHelper } from "../../../helpers/uploadHelper";
+import config from "../../../config";
 
 /*
  * Bulk product importer (admin only).
@@ -76,7 +78,12 @@ const findSimilar = async (items: { key: string; name: string; brand?: string | 
     return result;
 };
 
+const MAX_UPLOAD_BYTES = 8 * 1024 * 1024;
+const ownCloudinaryPrefix = () => `https://res.cloudinary.com/${config.cloudinary.name}/`;
+
 const copyImage = (url: string) => new Promise<string>((resolve, reject) => {
+    // already in our storage (dropped / pasted in the importer): keep it as is
+    if (config.cloudinary.name && url.startsWith(ownCloudinaryPrefix())) return resolve(url);
     const timer = setTimeout(() => reject(new Error("Image download timed out")), IMAGE_TIMEOUT_MS);
     cloudinary.uploader.upload(url, { resource_type: "image", folder: "products" })
         .then((result) => resolve(result.secure_url))
@@ -151,4 +158,19 @@ const importProducts = catchAsync(async (req: Request, res: Response) => {
     sendResponse(res, { statusCode: httpStatus.OK, success: true, data: results });
 });
 
-export const ProductImportController = { checkDuplicates, importProducts };
+/** Images dropped or pasted in the importer: stored in Cloudinary right away, URLs returned. */
+const uploadImages = catchAsync(async (req: Request, res: Response) => {
+    const files = (req.files as Express.Multer.File[] | undefined) || [];
+    if (!files.length) throw new ApiError(httpStatus.BAD_REQUEST, "No image received");
+    const invalid = files.find((file) => !file.mimetype.startsWith("image/") || file.size > MAX_UPLOAD_BYTES);
+    if (invalid) throw new ApiError(httpStatus.BAD_REQUEST, "Only images up to 8 MB are accepted");
+    try {
+        const uploaded = await Promise.all(files.map((file) => CloudinaryHelper.uploadFile(file)));
+        sendResponse(res, { statusCode: httpStatus.CREATED, success: true, data: uploaded.map((image) => image.secure_url) });
+    } catch (error) {
+        console.error("[product import] image upload", error);
+        throw new ApiError(httpStatus.EXPECTATION_FAILED, "Failed to upload images");
+    }
+});
+
+export const ProductImportController = { checkDuplicates, importProducts, uploadImages };

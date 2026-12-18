@@ -6,12 +6,12 @@ import {
 } from "antd";
 import frFR from "antd/locale/fr_FR";
 import {
-    CloudDownloadOutlined, DeleteOutlined, DownloadOutlined, InboxOutlined, LinkOutlined, ReloadOutlined, SearchOutlined, WarningOutlined,
+    CloudDownloadOutlined, CloudUploadOutlined, DeleteOutlined, DownloadOutlined, InboxOutlined, LinkOutlined, ReloadOutlined, SearchOutlined, WarningOutlined,
 } from "@ant-design/icons";
 import Link from "next/link";
 import { useMemo, useRef, useState } from "react";
 import {
-    useCheckImportDuplicatesMutation, useGetAdminProductCategoriesQuery, useImportProductsMutation,
+    useCheckImportDuplicatesMutation, useGetAdminProductCategoriesQuery, useImportProductsMutation, useUploadImportImagesMutation,
 } from "@/redux/api/productsApi";
 import { ImportDraft, ImportProductPayload } from "@/types/productImport";
 import {
@@ -134,6 +134,8 @@ const ProductImporterPage = () => {
     const activeCategories = categories.filter((category) => category.isActive);
     const [checkDuplicates] = useCheckImportDuplicatesMutation();
     const [importProducts] = useImportProductsMutation();
+    const [uploadImportImages] = useUploadImportImagesMutation();
+    const [uploadingKey, setUploadingKey] = useState<string>();
 
     // search tab
     const [query, setQuery] = useState("");
@@ -239,6 +241,31 @@ const ProductImporterPage = () => {
 
     const updateDraft = (key: string, patch: Partial<ImportDraft>) =>
         setDrafts((current) => current.map((draft) => (draft.key === key ? { ...draft, ...patch } : draft)));
+
+    /** Dropped, picked or pasted image files: sent to Cloudinary now, then selected for the product. */
+    const addImageFiles = async (draft: ImportDraft, files: File[]) => {
+        const images = files.filter((file) => file.type.startsWith("image/"));
+        if (!images.length) { message.error("Seules les images sont acceptées."); return; }
+        if (images.some((file) => file.size > 8 * 1024 * 1024)) { message.error("8 Mo maximum par image."); return; }
+        const room = 8 - draft.selectedImages.length;
+        if (room <= 0) { message.error("8 images maximum par produit."); return; }
+        const formData = new FormData();
+        images.slice(0, room).forEach((file) => formData.append("images", file));
+        setUploadingKey(draft.key);
+        try {
+            const urls = await uploadImportImages(formData).unwrap();
+            setDrafts((current) => current.map((item) => item.key !== draft.key ? item : {
+                ...item,
+                images: [...item.images, ...urls.map((url) => ({ url, license: "Ajoutée par l’administrateur" }))],
+                selectedImages: [...item.selectedImages, ...urls].slice(0, 8),
+            }));
+            message.success(`${urls.length} image(s) ajoutée(s).`);
+        } catch {
+            message.error("L’envoi des images a échoué.");
+        } finally {
+            setUploadingKey(undefined);
+        }
+    };
 
     const removeDraft = (key: string) => {
         setDrafts((current) => current.filter((draft) => draft.key !== key));
@@ -609,6 +636,41 @@ const ProductImporterPage = () => {
                                                     );
                                                 })}
                                             </div>
+                                            {!done && (
+                                                <div
+                                                    tabIndex={0}
+                                                    role="button"
+                                                    aria-label="Coller une image avec Ctrl+V"
+                                                    onPaste={(event) => {
+                                                        const files = Array.from(event.clipboardData.files);
+                                                        if (files.length) { event.preventDefault(); addImageFiles(draft, files); }
+                                                    }}
+                                                    style={{ marginTop: 10, borderRadius: 10, outlineColor: "#ffc400" }}
+                                                >
+                                                    <Upload.Dragger
+                                                        accept="image/*"
+                                                        multiple
+                                                        showUploadList={false}
+                                                        disabled={uploadingKey === draft.key}
+                                                        beforeUpload={(file, fileList) => {
+                                                            // called once per file: send the whole batch on the first one
+                                                            if (file === fileList[0]) addImageFiles(draft, fileList as File[]);
+                                                            return false;
+                                                        }}
+                                                        style={{ background: "#fbfaf7" }}
+                                                    >
+                                                        <p className="ant-upload-drag-icon" style={{ marginBottom: 6 }}>
+                                                            {uploadingKey === draft.key ? <ReloadOutlined spin /> : <CloudUploadOutlined />}
+                                                        </p>
+                                                        <p className="ant-upload-text" style={{ fontSize: 14 }}>
+                                                            {uploadingKey === draft.key ? "Envoi des images…" : "Glissez-déposez vos images ici ou cliquez pour choisir"}
+                                                        </p>
+                                                        <p className="ant-upload-hint" style={{ fontSize: 12 }}>
+                                                            Ou cliquez sur ce cadre puis collez une image avec Ctrl+V · 8 Mo max par image
+                                                        </p>
+                                                    </Upload.Dragger>
+                                                </div>
+                                            )}
                                             {!done && (
                                                 <Space.Compact style={{ maxWidth: 520, width: "100%", marginTop: 8 }}>
                                                     <Input

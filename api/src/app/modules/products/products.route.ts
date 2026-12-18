@@ -16,6 +16,7 @@ router.delete("/categories/:id", adminOnly, ProductsController.deleteCategory);
 
 router.get("/admin", adminOnly, ProductsController.getAdminProducts);
 router.post("/import/duplicates", adminOnly, ProductImportController.checkDuplicates);
+router.post("/import/images", adminOnly, CloudinaryHelper.upload.array("images", 8), ProductImportController.uploadImages);
 router.post("/import", adminOnly, ProductImportController.importProducts);
 router.get("/", ProductsController.getPublishedProducts);
 router.get("/:slug", ProductsController.getPublishedProduct);
