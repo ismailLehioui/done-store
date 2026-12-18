@@ -1,10 +1,11 @@
 "use client";
 
 import {
-    Alert, AutoComplete, Button, Card, Checkbox, ConfigProvider, Empty, Image, Input, InputNumber, message,
+    Alert, AutoComplete, Button, Card, Checkbox, ConfigProvider, DatePicker, Empty, Image, Input, InputNumber, message,
     Progress, Select, Space, Switch, Table, Tabs, Tag, Tooltip, Typography, Upload,
 } from "antd";
 import frFR from "antd/locale/fr_FR";
+import dayjs from "dayjs";
 import {
     CloudDownloadOutlined, CloudUploadOutlined, DeleteOutlined, DownloadOutlined, InboxOutlined, LinkOutlined, ReloadOutlined, SearchOutlined, WarningOutlined,
 } from "@ant-design/icons";
@@ -277,6 +278,7 @@ const ProductImporterPage = () => {
         !draft.price && "prix",
         !draft.categoryId && "catégorie",
         !draft.description.trim() && "description",
+        Boolean(draft.oldPrice && draft.price && draft.oldPrice <= draft.price) && "ancien prix > prix",
     ].filter(Boolean) as string[];
 
     const pending = useMemo(() => drafts.filter((draft) => draft.status !== "created"), [drafts]);
@@ -304,6 +306,8 @@ const ProductImporterPage = () => {
                     model: draft.model || undefined,
                     description: draft.description.trim().slice(0, 5000),
                     price: draft.price!,
+                    oldPrice: draft.oldPrice || null,
+                    promoEndsAt: draft.oldPrice && draft.promoEndsAt ? draft.promoEndsAt : null,
                     stock: draft.stock,
                     condition: draft.condition,
                     categoryId: draft.categoryId!,
@@ -584,6 +588,30 @@ const ProductImporterPage = () => {
                                             </label>
                                             <label>Prix de vente (DT)
                                                 <InputNumber style={{ width: "100%" }} min={0.001} precision={3} value={draft.price} onChange={(value) => updateDraft(draft.key, { price: value ?? undefined })} status={!draft.price ? "error" : undefined} />
+                                            </label>
+                                            <label>Ancien prix barré (promo)
+                                                <InputNumber
+                                                    style={{ width: "100%" }}
+                                                    min={0.001}
+                                                    precision={3}
+                                                    placeholder="Vide = pas de promo"
+                                                    value={draft.oldPrice}
+                                                    status={draft.oldPrice && draft.price && draft.oldPrice <= draft.price ? "error" : undefined}
+                                                    onChange={(value) => updateDraft(draft.key, { oldPrice: value ?? undefined, ...(value ? {} : { promoEndsAt: undefined }) })}
+                                                />
+                                                <small style={{ color: "#8a8780" }}>Laisser vide s’il n’y a pas de promotion.</small>
+                                            </label>
+                                            <label>Fin de la promo (vente flash)
+                                                <DatePicker
+                                                    style={{ width: "100%" }}
+                                                    showTime={{ format: "HH:mm" }}
+                                                    format="DD/MM/YYYY HH:mm"
+                                                    disabled={done || !draft.oldPrice}
+                                                    disabledDate={(date) => date.isBefore(dayjs(), "day")}
+                                                    value={draft.promoEndsAt ? dayjs(draft.promoEndsAt) : null}
+                                                    onChange={(value) => updateDraft(draft.key, { promoEndsAt: value ? value.toISOString() : undefined })}
+                                                />
+                                                <small style={{ color: "#8a8780" }}>Optionnel : affiche un compte à rebours.</small>
                                             </label>
                                             <label>Stock<InputNumber style={{ width: "100%" }} min={0} precision={0} value={draft.stock} onChange={(value) => updateDraft(draft.key, { stock: Number(value ?? 0) })} /></label>
                                             <label>État

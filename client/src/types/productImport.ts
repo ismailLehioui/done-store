@@ -25,6 +25,10 @@ export interface ImportDraft {
     images: ImportImage[];
     selectedImages: string[];
     price?: number;
+    /** Struck-through price; empty when there is no promotion. */
+    oldPrice?: number;
+    /** ISO date; optional flash-sale end (shows a countdown). */
+    promoEndsAt?: string;
     stock: number;
     categoryId?: string;
     condition: ProductCondition;
@@ -43,6 +47,8 @@ export interface ImportProductPayload {
     model?: string;
     description: string;
     price: number;
+    oldPrice?: number | null;
+    promoEndsAt?: string | null;
     stock: number;
     condition: ProductCondition;
     categoryId: string;
