@@ -2,7 +2,7 @@
 
 import { Alert, ConfigProvider, Empty } from "antd";
 import frFR from "antd/locale/fr_FR";
-import { ArrowLeftOutlined, CheckCircleOutlined, PhoneOutlined } from "@ant-design/icons";
+import { MobileOutlined, PhoneOutlined } from "@ant-design/icons";
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useState } from "react";
@@ -13,6 +13,7 @@ import SimilarProducts from "@/components/homepageUI/SimilarProducts";
 import { AddToCartButton, FavoriteButton } from "@/components/homepageUI/ShopButtons";
 
 import { formatPrice, getActivePromo } from "@/utils/productPricing";
+import { shopFont } from "@/utils/fonts";
 
 export default function ProductDetailPage({ params }: { params: { slug: string } }) {
     const { data: product, isLoading, isError } = useGetProductQuery(params.slug);
@@ -24,17 +25,20 @@ export default function ProductDetailPage({ params }: { params: { slug: string }
 
     return (
         <ConfigProvider locale={frFR}>
-            <main className={styles.page}>
+            <main className={`${styles.page} ${shopFont.className}`}>
                 <div className={`container ${styles.container}`}>
                     <nav className={styles.breadcrumb} aria-label="Fil d’Ariane">
-                        <Link href="/products">
-                            <ArrowLeftOutlined aria-hidden="true" />
-                            Retour au catalogue
-                        </Link>
-                        {product?.category?.name && (
+                        <Link href="/products">Boutique</Link>
+                        {product?.category && (
                             <>
                                 <span aria-hidden="true">/</span>
-                                <span>{product.category.name}</span>
+                                <Link href={`/products?category=${product.category.slug}`}>{product.category.name}</Link>
+                            </>
+                        )}
+                        {product && (
+                            <>
+                                <span aria-hidden="true">/</span>
+                                <span className={styles.breadcrumbCurrent}>{product.name}</span>
                             </>
                         )}
                     </nav>
@@ -89,6 +93,12 @@ function ProductDetails({
     const selectedSrc = product.images?.[selectedImage];
     const available = product.stock > 0;
     const promo = getActivePromo(product);
+    const specs = [
+        { label: "Marque", value: product.brand },
+        { label: "Modèle", value: product.model },
+        { label: "État", value: product.condition === "new" ? "Neuf" : "Occasion" },
+        { label: "Catégorie", value: product.category?.name },
+    ].filter((spec) => spec.value);
 
     return (
         <div className={styles.productLayout}>
@@ -100,18 +110,15 @@ function ProductDetails({
                             alt={product.name}
                             fill
                             priority
-                            sizes="(max-width: 800px) 100vw, 52vw"
+                            sizes="(max-width: 900px) 100vw, 50vw"
                             className={styles.mainImageContent}
                         />
                     ) : (
                         <div className={styles.imagePlaceholder}>
-                            <span className={styles.placeholderIcon}>DT</span>
-                            <span>Image bientôt disponible</span>
+                            <MobileOutlined aria-hidden="true" />
                         </div>
                     )}
-                    <span className={styles.imageCount}>
-                        {product.images?.length ? `${selectedImage + 1} / ${product.images.length}` : "DONE TECH"}
-                    </span>
+                    {promo && <span className={styles.discountBadge}>-{promo.percent} %</span>}
                 </div>
                 {product.images?.length > 1 && (
                     <div className={styles.thumbnails} aria-label="Choisir une image">
@@ -124,13 +131,7 @@ function ProductDetails({
                                 className={`${styles.thumbnail} ${selectedImage === index ? styles.thumbnailSelected : ""}`}
                                 key={`${src}-${index}`}
                             >
-                                <Image
-                                    src={src}
-                                    alt=""
-                                    fill
-                                    sizes="76px"
-                                    className={styles.thumbnailImage}
-                                />
+                                <Image src={src} alt="" fill sizes="72px" className={styles.thumbnailImage} />
                             </button>
                         ))}
                     </div>
@@ -138,79 +139,57 @@ function ProductDetails({
             </section>
 
             <section className={styles.details}>
-                <div className={styles.productLabels}>
-                    {product.category?.name && <span className={styles.categoryBadge}>{product.category.name}</span>}
-                    <span className={styles.conditionBadge}>
-                        {product.condition === "new" ? "Neuf" : "Occasion"}
-                    </span>
-                </div>
-
+                <p className={styles.eyebrow}>
+                    {[product.brand, product.condition === "new" ? "Neuf" : "Occasion"].filter(Boolean).join(" · ")}
+                </p>
                 <h1 className={styles.productName}>{product.name}</h1>
-                {(product.brand || product.model) && (
-                    <p className={styles.productModel}>
-                        {[product.brand, product.model].filter(Boolean).join(" · ")}
+
+                <div className={styles.priceRow}>
+                    <span className={styles.price}>{formatPrice(product.price)}</span>
+                    {promo && <del className={styles.oldPrice}>{formatPrice(promo.oldPrice)}</del>}
+                </div>
+                {promo?.endsAt && (
+                    <p className={styles.promoEnds}>
+                        Offre valable jusqu’au {promo.endsAt.toLocaleDateString("fr-FR", { day: "numeric", month: "long" })}
                     </p>
                 )}
 
-                <div className={styles.pricePanel}>
-                    <span>{promo ? `Promo -${promo.percent}%` : "Prix"}</span>
-                    <strong className={promo ? styles.promoPrice : undefined}>{formatPrice(product.price)}</strong>
-                    {promo && <del className={styles.oldPrice}>{formatPrice(promo.oldPrice)}</del>}
-                    {promo?.endsAt && (
-                        <small className={styles.promoEnds}>
-                            Jusqu’au {promo.endsAt.toLocaleDateString("fr-FR", { day: "numeric", month: "long" })}
-                        </small>
-                    )}
-                </div>
-
-                <div className={`${styles.stockStatus} ${available ? styles.inStock : styles.outOfStock}`}>
-                    <CheckCircleOutlined aria-hidden="true" />
-                    <span>
-                        {available ? `${product.stock} ${product.stock === 1 ? "unité disponible" : "unités disponibles"}` : "Actuellement indisponible"}
-                    </span>
-                </div>
-
-                <div className={styles.descriptionBlock}>
-                    <h2>Description</h2>
-                    <p>{product.description}</p>
-                </div>
-
-                <dl className={styles.specifications}>
-                    {product.brand && (
-                        <>
-                            <dt>Marque</dt>
-                            <dd>{product.brand}</dd>
-                        </>
-                    )}
-                    {product.model && (
-                        <>
-                            <dt>Modèle</dt>
-                            <dd>{product.model}</dd>
-                        </>
-                    )}
-                    <dt>État</dt>
-                    <dd>{product.condition === "new" ? "Neuf" : "Occasion"}</dd>
-                    {product.category?.name && (
-                        <>
-                            <dt>Catégorie</dt>
-                            <dd>{product.category.name}</dd>
-                        </>
-                    )}
-                </dl>
+                <p className={`${styles.stockStatus} ${available ? styles.inStock : styles.outOfStock}`}>
+                    <span className={styles.stockDot} aria-hidden="true" />
+                    {available
+                        ? product.stock <= 2 ? `Plus que ${product.stock} en stock` : "En stock"
+                        : "Actuellement indisponible"}
+                </p>
 
                 <div className={styles.shopActions}>
                     <AddToCartButton product={product} className={styles.addToCart} />
                     <FavoriteButton product={product} className={styles.favorite} activeClassName={styles.favoriteActive} />
                 </div>
+                <a href="tel:+21652548570" className={styles.orderButton}>
+                    <PhoneOutlined aria-hidden="true" />
+                    {available ? "Commander par téléphone" : "Demander la disponibilité"} · 52 548 570
+                </a>
 
-                <div className={styles.orderPanel}>
-                    <a href="tel:+21652548570" className={styles.orderButton}>
-                        <PhoneOutlined aria-hidden="true" />
-                        {available ? "Appeler pour commander" : "Demander la disponibilité"}
-                        <span>52 548 570</span>
-                    </a>
-                    <p>Commande et renseignements directement par téléphone.</p>
-                </div>
+                {product.description && (
+                    <div className={styles.section}>
+                        <h2>Description</h2>
+                        <p className={styles.description}>{product.description}</p>
+                    </div>
+                )}
+
+                {specs.length > 0 && (
+                    <div className={styles.section}>
+                        <h2>Caractéristiques</h2>
+                        <dl className={styles.specifications}>
+                            {specs.map((spec) => (
+                                <div key={spec.label}>
+                                    <dt>{spec.label}</dt>
+                                    <dd>{spec.value}</dd>
+                                </div>
+                            ))}
+                        </dl>
+                    </div>
+                )}
             </section>
         </div>
     );
