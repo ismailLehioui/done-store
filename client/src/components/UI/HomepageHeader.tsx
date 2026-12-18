@@ -13,7 +13,7 @@ import {
   SearchOutlined,
   ShoppingCartOutlined,
 } from '@ant-design/icons';
-import { usePathname, useRouter } from 'next/navigation';
+import { usePathname, useRouter, useSearchParams } from 'next/navigation';
 import { isLoggedIn, loggedOut } from '@/service/auth.service';
 import { authKey } from '@/constants/storageKey';
 import avatar from '@/assets/avatar.jpg';
@@ -53,6 +53,15 @@ export default function HomepageHeader() {
   useShopPersistence();
   const router = useRouter();
   const pathname = usePathname();
+  const searchParams = useSearchParams();
+  /** A link with a query (e.g. a category) is active only when that query matches too. */
+  const isLinkActive = (href: string) => {
+    const [itemPath, query] = href.split('?');
+    const pathMatches = pathname === itemPath || (itemPath !== '/' && pathname.startsWith(`${itemPath}/`));
+    if (!pathMatches || !query) return pathMatches;
+    return Array.from(new URLSearchParams(query).entries()).every(([key, value]) => searchParams.get(key) === value);
+  };
+  const isSmartphonesPage = isLinkActive('/products?category=smartphones');
   const [isLogin, setIsLogin] = useState(false);
   const [authChecked, setAuthChecked] = useState(false);
   const [isMenuOpen, setIsMenuOpen] = useState(false);
@@ -128,6 +137,11 @@ export default function HomepageHeader() {
 
   const accountMenuItems: MenuProps['items'] = [
     {
+      key: 'dashboard',
+      label: <Link href={dashboardPath}>Tableau de bord</Link>,
+    },
+    { type: 'divider' },
+    {
       key: 'logout',
       label: (
         <button type="button" className={styles.logoutButton} onClick={logout}>
@@ -188,9 +202,7 @@ export default function HomepageHeader() {
 
   const renderNavigationItems = (items: NavigationItem[]) =>
     items.map(({ label, href }) => {
-      const itemPath = href.split('?')[0];
-      const isActive =
-        pathname === itemPath || (itemPath !== '/' && pathname.startsWith(`${itemPath}/`));
+      const isActive = isLinkActive(href);
 
       return (
         <li key={href}>
@@ -348,7 +360,7 @@ export default function HomepageHeader() {
                 >
                   <button
                     type="button"
-                    className={`${styles.navLink} ${pathname === '/products' ? styles.navLinkActive : ''} ${styles.categoryToggle}`}
+                    className={`${styles.navLink} ${pathname === '/products' && !isSmartphonesPage ? styles.navLinkActive : ''} ${styles.categoryToggle}`}
                     aria-label="Parcourir les catégories de produits"
                   >
                     Boutique
@@ -374,13 +386,6 @@ export default function HomepageHeader() {
             {authChecked && (
               isLogin ? (
                 <>
-                  <Link
-                    href={dashboardPath}
-                    className={styles.dashboardLink}
-                    onClick={() => setIsMenuOpen(false)}
-                  >
-                    Tableau de bord
-                  </Link>
                   <Dropdown menu={{ items: accountMenuItems }} trigger={['click']} placement="bottomRight">
                     <button
                       type="button"

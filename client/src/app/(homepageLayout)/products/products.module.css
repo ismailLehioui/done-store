@@ -17,7 +17,7 @@
 
 .catalogueLayout {
     display: grid;
-    grid-template-columns: 265px minmax(0, 1fr);
+    grid-template-columns: 230px minmax(0, 1fr);
     align-items: start;
     gap: 26px;
 }
@@ -41,6 +41,41 @@
         /* stop alongside the last row of products, not down by the pagination/footer
            (= pagination block: 30px margin + 32px control) */
         margin-bottom: 62px;
+    }
+}
+
+/* desktop: a light column instead of a boxed card */
+@media (min-width: 901px) {
+    .filterPanel {
+        border: 0;
+        border-radius: 0;
+        background: transparent;
+        padding: 0;
+        box-shadow: none;
+    }
+
+    .filterBlock h3 {
+        color: #8a8780 !important;
+        font-size: 12px !important;
+        font-weight: 600 !important;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+    }
+
+    .optionCount {
+        min-width: 0 !important;
+        border: 0 !important;
+        padding: 0 !important;
+        color: #a19e96 !important;
+    }
+
+    .optionList .optionActive {
+        background: none !important;
+        font-weight: 600 !important;
+    }
+
+    .optionList .optionActive span:first-child {
+        border-bottom: 2px solid #ffc400;
     }
 }
 
@@ -301,7 +336,7 @@
 
 .productGrid {
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: 18px;
 }
 
@@ -715,4 +750,10 @@
     color: #8a8780;
     font-size: 12px;
     font-weight: 600;
+}
+
+@media (min-width: 901px) and (max-width: 1199px) {
+    .productGrid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
 }

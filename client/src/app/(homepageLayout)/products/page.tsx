@@ -2,14 +2,7 @@
 
 import { Alert, ConfigProvider, Empty, InputNumber, Pagination, Select, Slider } from "antd";
 import frFR from "antd/locale/fr_FR";
-import {
-    ArrowRightOutlined,
-    FilterOutlined,
-    MobileOutlined,
-    PhoneOutlined,
-} from "@ant-design/icons";
-import Image from "next/image";
-import Link from "next/link";
+import { FilterOutlined, PhoneOutlined } from "@ant-design/icons";
 import { useEffect, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useDebounced } from "@/redux/hooks";
@@ -17,7 +10,7 @@ import { useGetProductCategoriesQuery, useGetProductsQuery } from "@/redux/api/p
 import { Product } from "@/types/products";
 import styles from "./products.module.css";
 
-import { formatPrice, getActivePromo } from "@/utils/productPricing";
+import ProductCard from "@/components/homepageUI/ProductCard";
 
 export default function ProductsPage() {
     const router = useRouter();
@@ -101,8 +94,9 @@ export default function ProductsPage() {
         setPriceDraft([minPrice ?? 0, maxPrice ?? priceCeiling]);
     }, [minPrice, maxPrice, priceCeiling]);
 
-    const applyPrice = () => {
-        const [low, high] = priceDraft;
+    /** Applied as soon as the slider is released or a price field loses focus: no "Filtrer" button needed. */
+    const applyPrice = (range: [number, number] = priceDraft) => {
+        const [low, high] = range;
         const params = new URLSearchParams(window.location.search);
         if (low > 0) params.set("minPrice", String(low)); else params.delete("minPrice");
         if (high < priceCeiling) params.set("maxPrice", String(high)); else params.delete("maxPrice");
@@ -157,7 +151,7 @@ export default function ProductsPage() {
                                 className={`${styles.filterFields} ${filtersOpen ? styles.filterFieldsOpen : ""}`}
                             >
                                 <section className={styles.filterBlock}>
-                                    <h3>Filtrer par prix</h3>
+                                    <h3>Prix</h3>
                                     <Slider
                                         range
                                         min={0}
@@ -165,6 +159,7 @@ export default function ProductsPage() {
                                         step={10}
                                         value={priceDraft}
                                         onChange={(value) => setPriceDraft(value as [number, number])}
+                                        onAfterChange={(value) => applyPrice(value as [number, number])}
                                         aria-label="Fourchette de prix"
                                     />
                                     <div className={styles.priceRange}>
@@ -177,6 +172,8 @@ export default function ProductsPage() {
                                             onChange={(value) => setPriceDraft([Number(value ?? 0), priceDraft[1]])}
                                             addonAfter="DT"
                                             className={styles.priceInput}
+                                            onBlur={() => applyPrice()}
+                                            onPressEnter={() => applyPrice()}
                                         />
                                         <InputNumber
                                             aria-label="Prix maximum"
@@ -187,15 +184,14 @@ export default function ProductsPage() {
                                             onChange={(value) => setPriceDraft([priceDraft[0], Number(value ?? priceCeiling)])}
                                             addonAfter="DT"
                                             className={styles.priceInput}
+                                            onBlur={() => applyPrice()}
+                                            onPressEnter={() => applyPrice()}
                                         />
                                     </div>
-                                    <button type="button" className={styles.applyButton} onClick={applyPrice}>
-                                        Filtrer
-                                    </button>
                                 </section>
 
                                 <section className={styles.filterBlock}>
-                                    <h3>Catégories de produits</h3>
+                                    <h3>Catégories</h3>
                                     <ul className={styles.optionList}>
                                         <li>
                                             <button
@@ -364,64 +360,5 @@ export default function ProductsPage() {
                 </div>
             </main>
         </ConfigProvider>
-    );
-}
-
-function ProductCard({ product }: { product: Product }) {
-    const promo = getActivePromo(product);
-    return (
-        <article className={styles.productCard}>
-            <Link
-                href={`/products/${product.slug}`}
-                className={styles.productLink}
-                aria-label={`Voir le produit ${product.name}`}
-            >
-                <div className={styles.productImage}>
-                    {product.images?.[0] ? (
-                        <Image
-                            src={product.images[0]}
-                            alt={product.name}
-                            fill
-                            sizes="(max-width: 640px) 100vw, (max-width: 1000px) 50vw, 25vw"
-                            className={styles.productImageContent}
-                        />
-                    ) : (
-                        <div className={styles.imagePlaceholder}>
-                            <MobileOutlined aria-hidden="true" />
-                            <span>Image à venir</span>
-                        </div>
-                    )}
-                    <span className={styles.conditionBadge}>
-                        {product.condition === "new" ? "Neuf" : "Occasion"}
-                    </span>
-                    {product.stock <= 0 && <span className={styles.outOfStockBadge}>Épuisé</span>}
-                    {promo && <span className={styles.discountBadge}>-{promo.percent}%</span>}
-                </div>
-
-                <div className={styles.productInfo}>
-                    <span className={styles.productCategory}>{product.category?.name || "Produit"}</span>
-                    <h3 className={styles.productName}>{product.name}</h3>
-                    {(product.brand || product.model) && (
-                        <p className={styles.productModel}>
-                            {[product.brand, product.model].filter(Boolean).join(" · ")}
-                        </p>
-                    )}
-                    <div className={styles.productFooter}>
-                        <span className={styles.priceGroup}>
-                            <strong className={`${styles.productPrice} ${promo ? styles.promoPrice : ""}`}>
-                                {formatPrice(product.price)}
-                            </strong>
-                            {promo && <del className={styles.oldPrice}>{formatPrice(promo.oldPrice)}</del>}
-                        </span>
-                        <span className={product.stock > 0 ? styles.stockAvailable : styles.stockUnavailable}>
-                            {product.stock > 0 ? "En stock" : "Indisponible"}
-                        </span>
-                    </div>
-                    <span className={styles.viewProduct}>
-                        Découvrir <ArrowRightOutlined aria-hidden="true" />
-                    </span>
-                </div>
-            </Link>
-        </article>
     );
 }

@@ -26,8 +26,10 @@ export const FavoriteButton = ({ product, className, activeClassName }: {
 };
 
 /** Adds one unit to the browser cart; disabled when out of stock. */
-export const AddToCartButton = ({ product, className, label = 'Ajouter au panier' }: {
+export const AddToCartButton = ({ product, className, label = 'Ajouter au panier', iconOnly = false }: {
     product: Product; className?: string; label?: string;
+    /** Compact round button: cart icon only (label kept for screen readers). */
+    iconOnly?: boolean;
 }) => {
     const dispatch = useAppDispatch();
     const inStock = product.stock > 0;
@@ -36,13 +38,15 @@ export const AddToCartButton = ({ product, className, label = 'Ajouter au panier
             type="button"
             className={className}
             disabled={!inStock}
+            aria-label={iconOnly ? (inStock ? `${label} : ${product.name}` : 'Épuisé') : undefined}
+            title={iconOnly ? (inStock ? label : 'Épuisé') : undefined}
             onClick={() => {
                 dispatch(addToCart(toShopItem(product)));
                 message.success(`${product.name} ajouté au panier`);
             }}
         >
             <ShoppingCartOutlined aria-hidden="true" />
-            {inStock ? label : 'Épuisé'}
+            {!iconOnly && (inStock ? label : 'Épuisé')}
         </button>
     );
 };
