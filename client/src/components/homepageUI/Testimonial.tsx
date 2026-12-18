@@ -50,13 +50,14 @@ const Testimonial = () => {
                         modules={[Autoplay, Pagination, Navigation]}
                         spaceBetween={24}
                         slidesPerView={1}
-                        centeredSlides={reviews.length === 1}
+                        // keep a normal card width and centre the row when there are only 1–2 reviews
+                        centerInsufficientSlides
                         autoplay={reviews.length > 1 ? { delay: 5000, disableOnInteraction: false } : false}
                         pagination={reviews.length > 1 ? { clickable: true } : false}
                         navigation={reviews.length > 3}
                         breakpoints={{
-                            640: { slidesPerView: Math.min(2, reviews.length) },
-                            1024: { slidesPerView: Math.min(3, reviews.length) },
+                            640: { slidesPerView: 2 },
+                            1024: { slidesPerView: 3 },
                         }}
                     >
                         {reviews.map((review: any) => (

@@ -3,9 +3,28 @@
 import Contents from "@/components/UI/Content";
 import SideBar from "@/components/UI/Sidebar";
 import { isLoggedIn } from "@/service/auth.service";
-import { Layout, Row, Space, Spin } from "antd";
+import { ConfigProvider, Layout, Row, Space, Spin, ThemeConfig } from "antd";
 import { useRouter } from "next/navigation";
 import React, { useEffect, useState } from "react";
+
+/** Same palette as the storefront: black primary actions, warm greys, gold accents. */
+const dashboardTheme: ThemeConfig = {
+  token: {
+    colorPrimary: "#171717",
+    colorLink: "#947000",
+    colorLinkHover: "#d4a200",
+    borderRadius: 10,
+    colorBorder: "#e4e0d7",
+    colorBorderSecondary: "#efede6",
+    colorBgLayout: "#f8f7f4",
+  },
+  components: {
+    Button: { primaryShadow: "none", fontWeight: 600 },
+    Table: { headerBg: "#faf9f6", headerColor: "#6b685f", rowHoverBg: "#fffbeb" },
+    Card: { borderRadiusLG: 14 },
+    Tag: { borderRadiusSM: 999 },
+  },
+};
 
 const DashboardLayout = ({ children }: { children: React.ReactNode }) => {
   const isUserLoggedIn = isLoggedIn();
@@ -34,6 +53,7 @@ const DashboardLayout = ({ children }: { children: React.ReactNode }) => {
   }
 
   return (
+    <ConfigProvider theme={dashboardTheme}>
     <Layout hasSider style={{ minHeight: '100vh' }}>
       <SideBar
         mobileOpen={mobileSidebarOpen}
@@ -43,6 +63,7 @@ const DashboardLayout = ({ children }: { children: React.ReactNode }) => {
         {children}
       </Contents>
     </Layout>
+    </ConfigProvider>
   )
 }
 

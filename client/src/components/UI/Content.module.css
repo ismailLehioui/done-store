@@ -1,12 +1,12 @@
 .content {
   min-width: 0;
   min-height: 100vh;
-  background: #f5f6f8;
+  background: #f8f7f4;
 }
 
 .pageContent {
   min-width: 0;
-  padding: 10px;
+  padding: 24px 28px 36px;
 }
 
 @media (max-width: 991px) {

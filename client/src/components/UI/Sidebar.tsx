@@ -5,6 +5,7 @@ import { Drawer, Layout, Menu } from "antd";
 import { sidebarItems } from "@/constants/sidebarItems";
 import Image from "next/image";
 import avatar from "@/assets/avatar.jpg";
+import logo from "@/assets/logo-dark.png";
 import { getUserInfo } from "@/service/auth.service";
 import { useCustomerQuery } from "@/redux/api/customersApi";
 import Link from "next/link";
@@ -46,15 +47,16 @@ const SideBar = ({ mobileOpen, onMobileClose }: SideBarProps) => {
 
     const renderSidebarContent = (isCollapsed: boolean) => (
         <>
-            <div className={styles.brand}>
-                <span className={styles.brandMark}>D</span>
-                {!isCollapsed && (
-                    <span className={styles.brandText}>
-                        DONE TECH
-                        <small>{isAdmin ? "ESPACE ADMINISTRATION" : "ESPACE CLIENT"}</small>
-                    </span>
+            <Link href="/" className={styles.brand} onClick={onMobileClose} aria-label="DONE TECH, accueil">
+                {isCollapsed ? (
+                    <span className={styles.brandMark}>D</span>
+                ) : (
+                    <>
+                        <Image src={logo} alt="DONE TECH" width={104} height={53} className={styles.logo} />
+                        <small className={styles.brandText}>{isAdmin ? "Administration" : "Espace client"}</small>
+                    </>
                 )}
-            </div>
+            </Link>
 
             <div className={`${styles.profile} ${isCollapsed ? styles.profileCollapsed : ""}`}>
                 <div className={styles.avatarFrame}>
@@ -91,7 +93,7 @@ const SideBar = ({ mobileOpen, onMobileClose }: SideBarProps) => {
             <div className={styles.menuSection}>
                 {!isCollapsed && <p className={styles.sectionLabel}>MENU PRINCIPAL</p>}
                 <Menu
-                    theme="dark"
+                    theme="light"
                     mode="inline"
                     selectedKeys={selectedKey ? [selectedKey] : []}
                     items={items}
@@ -115,7 +117,8 @@ const SideBar = ({ mobileOpen, onMobileClose }: SideBarProps) => {
                 {renderSidebarContent(collapsed)}
             </Sider>
             <Drawer
-                title="Navigation"
+                title={null}
+                closeIcon={null}
                 placement="left"
                 width={280}
                 open={mobileOpen}

@@ -4,8 +4,12 @@
   align-items: center;
   justify-content: space-between;
   padding: 0 32px;
-  border-bottom: 1px solid #eceef1;
-  background: #fff;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  border-bottom: 1px solid #ece8de;
+  background: rgb(255 255 255 / 95%);
+  backdrop-filter: blur(12px);
   line-height: normal;
 }
 
@@ -25,7 +29,10 @@
 }
 
 .role {
-  color: #666;
+  border-radius: 999px;
+  background: #fff6d6;
+  padding: 4px 12px;
+  color: #947000;
   font-size: 13px;
   font-weight: 700;
   text-transform: capitalize;

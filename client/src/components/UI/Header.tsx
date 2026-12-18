@@ -9,6 +9,12 @@ import { userLoggedOut } from '@/redux/slice/userSlice';
 import useAuthCheck from '@/redux/hooks/useAuthCheck';
 import styles from './header.module.css';
 
+const roleLabels: Record<string, string> = {
+    customer: 'Client',
+    admin: 'Administrateur',
+    super_admin: 'Super admin',
+};
+
 type HeaderProps = {
     onOpenSidebar: () => void;
 };
@@ -28,7 +34,7 @@ const Header = ({ onOpenSidebar }: HeaderProps) => {
             key: "0",
             label: (
                 <Button onClick={logout} type="text" danger>
-                    Logout
+                    Déconnexion
                 </Button>
             ),
         },
@@ -43,7 +49,7 @@ const Header = ({ onOpenSidebar }: HeaderProps) => {
                 onClick={onOpenSidebar}
             />
             <div className={styles.account}>
-                <span className={styles.role}>{user?.role || "Compte"}</span>
+                <span className={styles.role}>{roleLabels[user?.role ?? ""] || "Compte"}</span>
                 <Dropdown menu={{ items }} trigger={["click"]}>
                     <button type="button" className={styles.accountButton} aria-label="Menu du compte">
                         <Avatar size="large" icon={<UserOutlined />} />
