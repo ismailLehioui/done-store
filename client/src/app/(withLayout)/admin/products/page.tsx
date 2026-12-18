@@ -39,6 +39,7 @@ import {
 } from "@/redux/api/productsApi";
 import { Product, ProductCategory, ProductQuery } from "@/types/products";
 import { useDebounced } from "@/redux/hooks";
+import ImageDropZone from "@/components/Forms/ImageDropZone";
 import { getUserInfo } from "@/service/auth.service";
 import { useEffect } from "react";
 import { useCustomerQuery } from "@/redux/api/customersApi";
@@ -736,16 +737,7 @@ export default function AdminProductsPage() {
                         {editingCategory?.image && !categoryImage.length && (
                             <Image src={editingCategory.image} alt="" width={90} height={90} style={{ objectFit: "cover", borderRadius: 10 }} className="mb-2" />
                         )}
-                        <Upload
-                            accept="image/*"
-                            listType="picture"
-                            maxCount={1}
-                            fileList={categoryImage}
-                            beforeUpload={() => false}
-                            onChange={({ fileList }) => setCategoryImage(fileList.slice(-1))}
-                        >
-                            <Button icon={<PlusOutlined />}>{editingCategory?.image ? "Remplacer l’image" : "Choisir une image"}</Button>
-                        </Upload>
+                        <ImageDropZone fileList={categoryImage} onChange={setCategoryImage} pasteActive={categoryModalOpen} />
                     </Form.Item>
                     <Form.Item name="isActive" valuePropName="checked">
                         <Switch checkedChildren="Active" unCheckedChildren="Inactive" />

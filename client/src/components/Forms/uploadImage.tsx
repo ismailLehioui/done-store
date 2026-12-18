@@ -1,89 +1,34 @@
 'use client';
 
-import { LoadingOutlined, PlusOutlined } from "@ant-design/icons";
-import { message, Upload } from "antd";
-import type { UploadChangeParam } from "antd/es/upload";
-import type { RcFile, UploadFile, UploadProps } from "antd/es/upload/interface";
-import Image from "next/image";
-import { useState, useEffect } from "react";
+import type { UploadFile } from "antd/es/upload/interface";
+import { useEffect, useState } from "react";
 import { useFormContext } from "react-hook-form";
-const getBase64 = (img: RcFile, callback: (url: string) => void) => {
-    const reader = new FileReader();
-    reader.addEventListener("load", () => callback(reader.result as string));
-    reader.readAsDataURL(img);
-};
+import ImageDropZone from "./ImageDropZone";
 
-const beforeUpload = (file: RcFile) => {
-    const isJpgOrPng = file.type === "image/jpeg" || file.type === "image/png";
-    if (!isJpgOrPng) {
-        message.error("You can only upload JPG/PNG file!");
-    }
-    const isLt2M = file.size / 1024 / 1024 < 2;
-    if (!isLt2M) {
-        message.error("Image must smaller than 2MB!");
-    }
-    return isJpgOrPng && isLt2M;
-};
 type ImageUploadProps = {
     name: string;
+    /** Kept for compatibility with existing callers; the drop zone has its own wording. */
     buttonLabel?: string;
-}
+};
 
-const UploadImage = ({ name, buttonLabel = "Upload" }: ImageUploadProps) => {
-    const [loading, setLoading] = useState(false);
-    const [imageUrl, setImageUrl] = useState<string>();
-    const { setValue, formState: { isSubmitted } } = useFormContext();
-    const handleChange: UploadProps["onChange"] = (
-        info: UploadChangeParam<UploadFile>
-    ) => {
-        if (info.file.status === "uploading") {
-            setLoading(true);
-            return;
-        }
-        if (info.file.status === "done") {
-            setValue(name, info.file.originFileObj)
-            getBase64(info.file.originFileObj as RcFile, (url) => {
-                setLoading(false);
-                setImageUrl(url);
-            });
-        }
-    };
+/** react-hook-form image field: drag & drop, click to browse, or Ctrl+V. The File is put in the form value `name`. */
+const UploadImage = ({ name }: ImageUploadProps) => {
+    const [fileList, setFileList] = useState<UploadFile[]>([]);
+    const { setValue, formState: { isSubmitSuccessful } } = useFormContext();
 
     useEffect(() => {
-        if (isSubmitted) {
-            setImageUrl('')
-        }
-    }, [isSubmitted, imageUrl])
-
-    const uploadButton = (
-        <div>
-            {loading ? <LoadingOutlined /> : <PlusOutlined />}
-            <div style={{ marginTop: 8 }}>{buttonLabel}</div>
-        </div>
-    );
+        if (isSubmitSuccessful) setFileList([]);
+    }, [isSubmitSuccessful]);
 
     return (
-        <Upload
-            name={name}
-            listType="picture-card"
-            className="avatar-uploader"
-            showUploadList={false}
-            action="/api/file"
-            beforeUpload={beforeUpload}
-            onChange={handleChange}
-        >
-            {imageUrl ? (
-                <Image
-                    src={imageUrl}
-                    alt="avatar"
-                    style={{ width: "100%" }}
-                    width={100}
-                    height={100}
-                />
-            ) : (
-                uploadButton
-            )}
-        </Upload>
+        <ImageDropZone
+            fileList={fileList}
+            maxSizeMb={5}
+            onChange={(files) => {
+                setFileList(files);
+                setValue(name, files[0]?.originFileObj);
+            }}
+        />
     );
 };
 

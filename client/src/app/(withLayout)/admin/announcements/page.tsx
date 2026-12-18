@@ -16,11 +16,11 @@ import {
     Switch,
     Table,
     Tag,
-    Upload,
 } from "antd";
 import frFR from "antd/locale/fr_FR";
 import type { UploadFile } from "antd/es/upload/interface";
-import { DeleteOutlined, EditOutlined, PlusOutlined, UploadOutlined } from "@ant-design/icons";
+import { DeleteOutlined, EditOutlined, PlusOutlined } from "@ant-design/icons";
+import ImageDropZone from "@/components/Forms/ImageDropZone";
 import Link from "next/link";
 import { useState } from "react";
 import {
@@ -266,16 +266,7 @@ export default function AdminAnnouncementsPage() {
                             {editing && !imageFiles.length && (
                                 <Image src={editing.image} alt="" width={160} height={70} style={{ objectFit: "cover", borderRadius: 6 }} className="mb-2" />
                             )}
-                            <Upload
-                                accept="image/*"
-                                listType="picture"
-                                maxCount={1}
-                                fileList={imageFiles}
-                                beforeUpload={() => false}
-                                onChange={({ fileList }) => setImageFiles(fileList.slice(-1))}
-                            >
-                                <Button icon={<UploadOutlined />}>Choisir une image</Button>
-                            </Upload>
+                            <ImageDropZone fileList={imageFiles} onChange={setImageFiles} pasteActive={modalOpen} />
                         </Form.Item>
                     </Form>
                 </Modal>
