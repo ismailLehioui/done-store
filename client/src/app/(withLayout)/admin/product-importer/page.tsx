@@ -10,7 +10,7 @@ import {
     CloudDownloadOutlined, CloudUploadOutlined, DeleteOutlined, DownloadOutlined, InboxOutlined, LinkOutlined, ReloadOutlined, SearchOutlined, WarningOutlined,
 } from "@ant-design/icons";
 import Link from "next/link";
-import { useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import {
     useCheckImportDuplicatesMutation, useGetAdminProductCategoriesQuery, useImportProductsMutation, useUploadImportImagesMutation,
 } from "@/redux/api/productsApi";
@@ -137,6 +137,7 @@ const ProductImporterPage = () => {
     const [importProducts] = useImportProductsMutation();
     const [uploadImportImages] = useUploadImportImagesMutation();
     const [uploadingKey, setUploadingKey] = useState<string>();
+    const [pasteKey, setPasteKey] = useState<string>();
 
     // search tab
     const [query, setQuery] = useState("");
@@ -272,6 +273,19 @@ const ProductImporterPage = () => {
         setDrafts((current) => current.filter((draft) => draft.key !== key));
         setSelectedKeys((current) => current.filter((selected) => selected !== key));
     };
+
+    // Ctrl+V (no click needed) sends the copied image to the product card under the mouse.
+    useEffect(() => {
+        const onPaste = (event: ClipboardEvent) => {
+            const files = Array.from(event.clipboardData?.files || []);
+            const target = drafts.find((draft) => draft.key === pasteKey && draft.status !== "created");
+            if (!files.length || !target) return;
+            event.preventDefault();
+            addImageFiles(target, files);
+        };
+        window.addEventListener("paste", onPaste);
+        return () => window.removeEventListener("paste", onPaste);
+    });
 
     const missingFields = (draft: ImportDraft) => [
         !draft.name.trim() && "nom",
@@ -528,6 +542,7 @@ const ProductImporterPage = () => {
                                     <Card
                                         key={draft.key}
                                         size="small"
+                                        onMouseEnter={() => setPasteKey(draft.key)}
                                         style={{ borderColor: done ? "#b7eb8f" : draft.status ? "#ffccc7" : undefined, opacity: done ? 0.75 : 1 }}
                                         title={
                                             <Space wrap>
@@ -665,16 +680,7 @@ const ProductImporterPage = () => {
                                                 })}
                                             </div>
                                             {!done && (
-                                                <div
-                                                    tabIndex={0}
-                                                    role="button"
-                                                    aria-label="Coller une image avec Ctrl+V"
-                                                    onPaste={(event) => {
-                                                        const files = Array.from(event.clipboardData.files);
-                                                        if (files.length) { event.preventDefault(); addImageFiles(draft, files); }
-                                                    }}
-                                                    style={{ marginTop: 10, borderRadius: 10, outlineColor: "#ffc400" }}
-                                                >
+                                                <div style={{ marginTop: 10 }}>
                                                     <Upload.Dragger
                                                         accept="image/*"
                                                         multiple
@@ -694,7 +700,7 @@ const ProductImporterPage = () => {
                                                             {uploadingKey === draft.key ? "Envoi des images…" : "Glissez-déposez vos images ici ou cliquez pour choisir"}
                                                         </p>
                                                         <p className="ant-upload-hint" style={{ fontSize: 12 }}>
-                                                            Ou cliquez sur ce cadre puis collez une image avec Ctrl+V · 8 Mo max par image
+                                                            {pasteKey === draft.key ? "Ctrl+V colle l’image copiée dans ce produit" : "Survolez ce produit puis faites Ctrl+V pour coller une image"} · 8 Mo max
                                                         </p>
                                                     </Upload.Dragger>
                                                 </div>

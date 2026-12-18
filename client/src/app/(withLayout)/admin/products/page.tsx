@@ -90,6 +90,36 @@ export default function AdminProductsPage() {
     const [userId, setUserId] = useState<string>();
     const [accessChecked, setAccessChecked] = useState(false);
     const [activeTab, setActiveTab] = useState("products");
+
+    // Ctrl+V anywhere while the product form is open adds the copied image(s), no click needed.
+    useEffect(() => {
+        if (!productModalOpen) return;
+        const onPaste = (event: ClipboardEvent) => {
+            const files = Array.from(event.clipboardData?.files || []).filter((file) => file.type.startsWith("image/"));
+            if (!files.length) return; // plain text paste in a field: leave it alone
+            event.preventDefault();
+            setNewImages((current) => {
+                const room = 8 - currentImages.length - current.length;
+                if (room <= 0) { message.error("8 images maximum par produit."); return current; }
+                return [
+                    ...current,
+                    ...files.slice(0, room).map((file, index) => {
+                        const uid = `paste-${Date.now()}-${index}`;
+                        return {
+                            uid,
+                            name: file.name || `image-collee-${index + 1}.png`,
+                            status: "done" as const,
+                            originFileObj: Object.assign(file, { uid }) as RcFile,
+                            thumbUrl: URL.createObjectURL(file),
+                        };
+                    }),
+                ];
+            });
+            message.success("Image collée.");
+        };
+        window.addEventListener("paste", onPaste);
+        return () => window.removeEventListener("paste", onPaste);
+    }, [productModalOpen, currentImages.length]);
     useEffect(() => {
         const id = getUserInfo()?.id;
         if (id) setUserId(id);
@@ -652,29 +682,8 @@ export default function AdminProductsPage() {
                             </span>
                         ))}
                     </Space>
-                    {/* drop, pick or paste (Ctrl+V) images; they are sent with the form on save */}
-                    <div
-                        onPaste={(event) => {
-                            const files = Array.from(event.clipboardData.files).filter((file) => file.type.startsWith("image/"));
-                            if (!files.length) return;
-                            event.preventDefault();
-                            const room = 8 - currentImages.length - newImages.length;
-                            if (room <= 0) { message.error("8 images maximum par produit."); return; }
-                            setNewImages((current) => [
-                                ...current,
-                                ...files.slice(0, room).map((file, index) => {
-                                    const uid = `paste-${Date.now()}-${index}`;
-                                    return {
-                                        uid,
-                                        name: file.name || `image-collee-${index + 1}.png`,
-                                        status: "done" as const,
-                                        originFileObj: Object.assign(file, { uid }) as RcFile,
-                                        thumbUrl: URL.createObjectURL(file),
-                                    };
-                                }),
-                            ]);
-                        }}
-                    >
+                    {/* drop or pick images here; Ctrl+V anywhere in the open form pastes one (see effect above) */}
+                    <div>
                         <Upload.Dragger
                             accept="image/*"
                             listType="picture"
@@ -693,7 +702,7 @@ export default function AdminProductsPage() {
                             <p className="ant-upload-drag-icon" style={{ marginBottom: 6 }}><CloudUploadOutlined /></p>
                             <p className="ant-upload-text" style={{ fontSize: 14 }}>Glissez-déposez vos images ici ou cliquez pour choisir</p>
                             <p className="ant-upload-hint" style={{ fontSize: 12 }}>
-                                Ou cliquez sur ce cadre puis collez une image avec Ctrl+V · 8 images max ({currentImages.length + newImages.length}/8)
+                                Ou faites simplement Ctrl+V pour coller une image · 8 images max ({currentImages.length + newImages.length}/8)
                             </p>
                         </Upload.Dragger>
                     </div>
