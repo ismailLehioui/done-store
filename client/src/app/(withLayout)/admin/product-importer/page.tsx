@@ -7,7 +7,7 @@ import {
 import frFR from "antd/locale/fr_FR";
 import dayjs from "dayjs";
 import {
-    CloudDownloadOutlined, CloudUploadOutlined, DeleteOutlined, DownloadOutlined, InboxOutlined, LinkOutlined, ReloadOutlined, SearchOutlined, WarningOutlined,
+    ArrowDownOutlined, CloudDownloadOutlined, CloudUploadOutlined, DeleteOutlined, DownloadOutlined, InboxOutlined, LinkOutlined, ReloadOutlined, SearchOutlined, WarningOutlined,
 } from "@ant-design/icons";
 import Link from "next/link";
 import { useEffect, useMemo, useRef, useState } from "react";
@@ -76,11 +76,12 @@ const mapLimited = async <T, R>(items: T[], limit: number, worker: (item: T) => 
 };
 
 /** Table shared by the "several products" and "CSV" tabs: review matches before adding them. */
-const MatchTable = ({ lines, onChange, onAdd, adding }: {
+const MatchTable = ({ lines, onChange, onAdd, adding, reviewButton }: {
     lines: LineMatch[];
     onChange: (lines: LineMatch[]) => void;
     onAdd: (slugs: string[]) => void;
     adding: boolean;
+    reviewButton?: React.ReactNode;
 }) => {
     const update = (index: number, patch: Partial<LineMatch>) => onChange(lines.map((line, i) => (i === index ? { ...line, ...patch } : line)));
     const selectable = lines.filter((line) => line.chosen);
@@ -144,6 +145,7 @@ const MatchTable = ({ lines, onChange, onAdd, adding }: {
                 >
                     Ajouter à la revue ({included.length})
                 </Button>
+                {reviewButton}
             </div>
         </>
     );
@@ -157,6 +159,8 @@ const ProductImporterPage = () => {
     const [uploadImportImages] = useUploadImportImagesMutation();
     const [uploadingKey, setUploadingKey] = useState<string>();
     const [pasteKey, setPasteKey] = useState<string>();
+    const reviewRef = useRef<HTMLDivElement>(null);
+    const scrollToReview = () => window.setTimeout(() => reviewRef.current?.scrollIntoView({ behavior: "smooth", block: "start" }), 120);
 
     // search tab
     const [query, setQuery] = useState("");
@@ -255,6 +259,7 @@ const ProductImporterPage = () => {
             setSelectedKeys((current) => [...current, ...newDrafts.map((draft) => draft.key)]);
             setPicked([]);
             message.success(`${newDrafts.length} produit(s) ajouté(s) à la revue.`);
+            scrollToReview();
         } finally {
             setAdding(false);
         }
@@ -398,6 +403,13 @@ const ProductImporterPage = () => {
         URL.revokeObjectURL(url);
     };
 
+    /** "Go to the review" shortcut shown beside the add button once something is in the review. */
+    const reviewButton = drafts.length > 0 ? (
+        <Button size="large" block icon={<ArrowDownOutlined />} onClick={scrollToReview}>
+            Voir la revue ({pending.length} à importer)
+        </Button>
+    ) : null;
+
     return (
         <ConfigProvider locale={frFR}>
             <div style={{ maxWidth: 1200 }}>
@@ -471,6 +483,7 @@ const ProductImporterPage = () => {
                                                     >
                                                         Ajouter à la revue ({picked.length})
                                                     </Button>
+                                                    {reviewButton}
                                                 </div>
                                             </>
                                         ) : query.trim().length >= 2 && !searching ? <Empty description="Aucun résultat" /> : null}
@@ -494,7 +507,7 @@ const ProductImporterPage = () => {
                                                 Rechercher tous les modèles
                                             </Button>
                                         </div>
-                                        <MatchTable lines={bulkLines} onChange={setBulkLines} onAdd={addToReview} adding={adding} />
+                                        <MatchTable lines={bulkLines} onChange={setBulkLines} onAdd={addToReview} adding={adding} reviewButton={reviewButton} />
                                     </>
                                 ),
                             },
@@ -511,7 +524,7 @@ const ProductImporterPage = () => {
                                             <p className="ant-upload-drag-icon"><InboxOutlined /></p>
                                             <p className="ant-upload-text">{matching ? "Analyse en cours…" : "Cliquez ou déposez votre fichier CSV ici"}</p>
                                         </Upload.Dragger>
-                                        <MatchTable lines={csvLines} onChange={setCsvLines} onAdd={addToReview} adding={adding} />
+                                        <MatchTable lines={csvLines} onChange={setCsvLines} onAdd={addToReview} adding={adding} reviewButton={reviewButton} />
                                     </>
                                 ),
                             },
@@ -520,6 +533,7 @@ const ProductImporterPage = () => {
                 </Card>
 
                 {drafts.length > 0 && (
+                    <div ref={reviewRef} style={{ scrollMarginTop: 80 }}>
                     <Card
                         title={`Revue avant import (${drafts.length})`}
                         extra={
@@ -763,6 +777,7 @@ const ProductImporterPage = () => {
                             </Button>
                         </div>
                     </Card>
+                    </div>
                 )}
             </div>
         </ConfigProvider>
