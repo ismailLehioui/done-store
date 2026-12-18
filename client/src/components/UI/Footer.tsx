@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { EnvironmentOutlined, PhoneOutlined } from '@ant-design/icons';
 import logoDark from '@/assets/logo-dark.png';
 import styles from './Footer.module.css';
+import { STORE_MAPS_URL } from "@/constants/store";
 
 const discoveryLinks = [
     { label: 'Nos produits', href: '/products' },
@@ -59,7 +60,7 @@ const Footer = () => (
                     <h2>Nous contacter</h2>
                     <a
                         className={styles.contactLink}
-                        href="https://www.google.com/maps/search/?api=1&query=Yasser+Arafet%2C+rond-point+mosqu%C3%A9e+Errahmen"
+                        href={STORE_MAPS_URL}
                         target="_blank"
                         rel="noreferrer"
                     >

@@ -9,6 +9,8 @@ import {
 } from '@ant-design/icons';
 import contactImage from '@/assets/homepage/contact.png';
 import styles from './ContactUs.module.css';
+import StoreMap from './StoreMap';
+import { STORE_MAPS_URL } from '@/constants/store';
 
 const ContactUs = () => {
     const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
@@ -71,7 +73,7 @@ const ContactUs = () => {
 
                         <a
                             className={styles.detailCard}
-                            href="https://www.google.com/maps/search/?api=1&query=Yasser+Arafet%2C+rond-point+mosqu%C3%A9e+Errahmen"
+                            href={STORE_MAPS_URL}
                             target="_blank"
                             rel="noreferrer"
                         >
@@ -144,6 +146,7 @@ const ContactUs = () => {
                         </form>
                     </div>
                 </div>
+                <StoreMap />
             </div>
         </section>
     );

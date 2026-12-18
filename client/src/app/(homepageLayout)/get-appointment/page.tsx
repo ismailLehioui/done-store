@@ -15,6 +15,7 @@ import { useRouter } from 'next/navigation';
 import Link from 'next/link';
 import Swal from 'sweetalert2';
 import styles from './appointment.module.css';
+import { STORE_MAPS_URL } from "@/constants/store";
 
 const issueTranslations: Record<string, string> = {
     'Screen Damage': 'Écran cassé ou endommagé',
@@ -235,7 +236,7 @@ const GetAppointment = () => {
                                     </a>
                                     <a
                                         className={styles.addressLink}
-                                        href="https://www.google.com/maps/search/?api=1&query=Yasser+Arafet%2C+rond-point+mosqu%C3%A9e+Errahmen"
+                                        href={STORE_MAPS_URL}
                                         target="_blank"
                                         rel="noreferrer"
                                     >
