@@ -75,7 +75,7 @@ const SignUP = () => {
     }, [isError, error, isSuccess, router])
 
     return (
-      <GoogleOAuthProvider clientId={googleClientId || ""}>
+      <GoogleOAuthProvider clientId={googleClientId || ""} locale="fr">
         <main className={styles.page}>
             <aside className={styles.brandPanel}>
                 <Link href="/" className={styles.logoLink} aria-label="DONE TECH, accueil">
@@ -114,7 +114,6 @@ const SignUP = () => {
                                     onSuccess={handleGoogleSuccess}
                                     onError={() => setErrorMessage("L’inscription avec Google a été annulée ou a échoué")}
                                     text="signup_with"
-                                    locale="fr"
                                     shape="pill"
                                     width="320"
                                 />
