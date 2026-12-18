@@ -20,6 +20,22 @@ import {
 } from "@/utils/techApi";
 
 const MAX_LINES = 200;
+
+/** Action bar that stays glued to the bottom of the screen (handy on phones with long result lists). */
+const stickyBar: React.CSSProperties = {
+    position: "sticky",
+    bottom: 0,
+    zIndex: 5,
+    display: "flex",
+    flexWrap: "wrap",
+    gap: 8,
+    margin: "12px -12px -12px",
+    padding: "10px 12px calc(10px + env(safe-area-inset-bottom))",
+    borderTop: "1px solid #ece8de",
+    background: "rgb(255 255 255 / 96%)",
+    backdropFilter: "blur(8px)",
+    boxShadow: "0 -8px 18px -14px rgb(32 29 21 / 35%)",
+};
 const IMPORT_CHUNK = 5;
 const DETAIL_CONCURRENCY = 4;
 
@@ -116,16 +132,19 @@ const MatchTable = ({ lines, onChange, onAdd, adding }: {
                     },
                 ]}
             />
-            <Button
-                type="primary"
-                className="mt-2"
-                icon={<CloudDownloadOutlined />}
-                loading={adding}
-                disabled={!included.length}
-                onClick={() => onAdd(included.map((line) => line.chosen!))}
-            >
-                Ajouter à la revue ({included.length})
-            </Button>
+            <div style={stickyBar}>
+                <Button
+                    type="primary"
+                    size="large"
+                    block
+                    icon={<CloudDownloadOutlined />}
+                    loading={adding}
+                    disabled={!included.length}
+                    onClick={() => onAdd(included.map((line) => line.chosen!))}
+                >
+                    Ajouter à la revue ({included.length})
+                </Button>
+            </div>
         </>
     );
 };
@@ -440,16 +459,19 @@ const ProductImporterPage = () => {
                                                         );
                                                     })}
                                                 </div>
-                                                <Button
-                                                    type="primary"
-                                                    className="mt-3"
-                                                    icon={<CloudDownloadOutlined />}
-                                                    disabled={!picked.length}
-                                                    loading={adding}
-                                                    onClick={() => addToReview(picked)}
-                                                >
-                                                    Ajouter à la revue ({picked.length})
-                                                </Button>
+                                                <div style={stickyBar}>
+                                                    <Button
+                                                        type="primary"
+                                                        size="large"
+                                                        block
+                                                        icon={<CloudDownloadOutlined />}
+                                                        disabled={!picked.length}
+                                                        loading={adding}
+                                                        onClick={() => addToReview(picked)}
+                                                    >
+                                                        Ajouter à la revue ({picked.length})
+                                                    </Button>
+                                                </div>
                                             </>
                                         ) : query.trim().length >= 2 && !searching ? <Empty description="Aucun résultat" /> : null}
                                     </>
@@ -731,7 +753,7 @@ const ProductImporterPage = () => {
                             })}
                         </Space>
 
-                        <Space className="mt-4" wrap>
+                        <div style={stickyBar}>
                             <Button type="primary" size="large" loading={importing} disabled={!selectedKeys.length}
                                 onClick={() => runImport(selectedKeys)}>
                                 Importer la sélection ({drafts.filter((draft) => selectedKeys.includes(draft.key) && draft.status !== "created").length})
@@ -739,7 +761,7 @@ const ProductImporterPage = () => {
                             <Button size="large" loading={importing} disabled={!pending.length} onClick={() => runImport(pending.map((draft) => draft.key))}>
                                 Importer tout ({pending.length})
                             </Button>
-                        </Space>
+                        </div>
                     </Card>
                 )}
             </div>
