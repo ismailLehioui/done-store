@@ -1,5 +1,6 @@
 import { Product, ProductCategory, ProductListResponse, ProductQuery } from "@/types/products";
 import { IMeta } from "@/types";
+import { ImportProductPayload, ImportResult, SimilarProduct } from "@/types/productImport";
 import { tagTypes } from "../tag-types";
 import { baseApi } from "./baseApi";
 
@@ -28,6 +29,15 @@ const productsApi = baseApi.injectEndpoints({
         getAdminProductCategories: build.query<ProductCategory[], void>({
             query: () => ({ url: `${PRODUCTS_URL}/categories/admin`, method: "GET" }),
             providesTags: [tagTypes.productCategory],
+        }),
+        /** Existing products similar to the ones about to be imported, keyed by draft key. */
+        checkImportDuplicates: build.mutation<Record<string, SimilarProduct[]>, { items: { key: string; name: string; brand?: string | null; model?: string | null }[] }>({
+            query: (data) => ({ url: "/products/import/duplicates", method: "POST", data }),
+        }),
+        /** Saves up to 10 reviewed products; returns one result per product. */
+        importProducts: build.mutation<ImportResult[], { products: ImportProductPayload[] }>({
+            query: (data) => ({ url: "/products/import", method: "POST", data }),
+            invalidatesTags: [tagTypes.product, tagTypes.productCategory],
         }),
         addProduct: build.mutation<Product, FormData>({
             query: (data) => ({
@@ -81,6 +91,8 @@ export const {
     useGetProductsQuery,
     useGetProductQuery,
     useGetAdminProductsQuery,
+    useCheckImportDuplicatesMutation,
+    useImportProductsMutation,
     useGetProductCategoriesQuery,
     useGetAdminProductCategoriesQuery,
     useAddProductMutation,

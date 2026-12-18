@@ -13,7 +13,7 @@ import {
     ProductUpdateInput,
 } from "./products.validation";
 
-const toSlug = (value: string) => value
+export const toSlug = (value: string) => value
     .normalize("NFKD")
     .replace(/[\u0300-\u036f]/g, "")
     .toLowerCase()

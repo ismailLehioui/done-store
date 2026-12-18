@@ -2,6 +2,7 @@ import type { MenuProps } from "antd";
 import Link from "next/link";
 import { USER_ROLE } from "./role";
 import {
+    CloudDownloadOutlined,
     AppstoreOutlined,
     CalendarOutlined,
     DashboardOutlined,
@@ -55,6 +56,11 @@ export const sidebarItems = (role?: string) => {
             icon: <AppstoreOutlined />,
             label: <Link href="/admin/products">Produits</Link>,
             key: "/admin/products"
+        },
+        {
+            icon: <CloudDownloadOutlined />,
+            label: <Link href="/admin/product-importer">Import de produits</Link>,
+            key: "/admin/product-importer"
         },
         {
             icon: <NotificationOutlined />,

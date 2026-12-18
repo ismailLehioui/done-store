@@ -1,3 +1,4 @@
+import { ProductImportController } from "./products.import";
 import express from "express";
 import { CloudinaryHelper } from "../../../helpers/uploadHelper";
 import { AuthUser } from "../../../enums/user";
@@ -14,6 +15,8 @@ router.patch("/categories/:id", adminOnly, CloudinaryHelper.upload.single("image
 router.delete("/categories/:id", adminOnly, ProductsController.deleteCategory);
 
 router.get("/admin", adminOnly, ProductsController.getAdminProducts);
+router.post("/import/duplicates", adminOnly, ProductImportController.checkDuplicates);
+router.post("/import", adminOnly, ProductImportController.importProducts);
 router.get("/", ProductsController.getPublishedProducts);
 router.get("/:slug", ProductsController.getPublishedProduct);
 router.post("/", adminOnly, CloudinaryHelper.upload.array("images", 8), ProductsController.createProduct);
