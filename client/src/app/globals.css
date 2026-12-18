@@ -8,6 +8,11 @@
   margin: 0;
   font-family: 'Roboto Condensed', sans-serif;
 }
+/* Public site (not the dashboard): Inter everywhere, icon fonts excluded. */
+.public-site,
+.public-site *:not([class^="ri-"]):not([class*=" ri-"]):not(.anticon):not(.anticon *) {
+  font-family: var(--font-shop), -apple-system, "Segoe UI", sans-serif;
+}
 a{
   text-decoration: none;
   color: inherit;

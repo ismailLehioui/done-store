@@ -1,4 +1,7 @@
 import { Inter } from 'next/font/google';
 
-/** Thin, clean typeface for the shop (product cards and product page), self-hosted by Next at build time. */
-export const shopFont = Inter({ subsets: ['latin'], weight: ['400', '500'], display: 'swap' });
+/**
+ * Clean typeface of the public site (not the dashboard), self-hosted by Next at build time.
+ * Variable font: every weight is available.
+ */
+export const shopFont = Inter({ subsets: ['latin'], display: 'swap', variable: '--font-shop' });
