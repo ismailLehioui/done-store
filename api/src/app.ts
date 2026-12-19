@@ -1,5 +1,6 @@
 import express, { Application, NextFunction, Request, Response } from 'express';
 import cors from 'cors';
+import multer from 'multer';
 import helmet from 'helmet';
 import CookieParser from 'cookie-parser';
 import routes from './app/routes';
@@ -8,6 +9,9 @@ import ApiError from './app/errors/apiError';
 import config from './config';
 
 const app: Application = express();
+
+// Render puts one proxy in front of the app: use its X-Forwarded-For to get the visitor's IP (rate limiting).
+app.set('trust proxy', 1);
 
 // Security headers (no X-Powered-By, nosniff, HSTS, frame denial...). Files in /public stay loadable by the site.
 app.disable('x-powered-by');
@@ -39,6 +43,10 @@ app.use('/api/v1', routes);
 app.use((err: any, req: Request, res: Response, next: NextFunction) => {
     if (err instanceof ApiError) {
         res.status(err.statusCode).json({ sucess: false, message: err.message })
+    } else if (err instanceof multer.MulterError) {
+        // Upload rejected by the limits in uploadHelper (too big, too many files...).
+        const message = err.code === 'LIMIT_FILE_SIZE' ? 'Image trop lourde (5 Mo maximum)' : 'Fichier refusé';
+        res.status(httpStatus.BAD_REQUEST).json({ sucess: false, message })
     } else {
         console.error(`[${req.method} ${req.originalUrl}]`, err);
         res.status(httpStatus.INTERNAL_SERVER_ERROR).json({

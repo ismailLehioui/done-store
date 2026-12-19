@@ -40,21 +40,33 @@ test("admin filters can include unpublished products", () => {
     assert.deepEqual(where.AND, [{ isPublished: false }]);
 });
 
-test("admin middleware rejects customers and allows administrators", async () => {
+test("admin middleware reads the current role from the database", async () => {
+    const prisma = require("../dist/shared/prisma").default;
+    // Accounts as stored now: "revoked" still holds an old admin token but is a customer again.
+    const accounts = {
+        customer: { role: AuthUser.CUSTOMER, email: "c@test.local" },
+        admin: { role: AuthUser.ADMIN, email: "a@test.local" },
+        revoked: { role: AuthUser.CUSTOMER, email: "r@test.local" },
+    };
+    const originalFindUnique = prisma.user.findUnique;
+    prisma.user.findUnique = async ({ where }) => accounts[where.id] || null;
+
     const adminOnly = auth(AuthUser.ADMIN, AuthUser.SUPER_ADMIN);
-    const requestWithRole = (role) => ({
-        headers: { authorization: jwt.sign({ role }, process.env.JWT_SECRET) },
-    });
-    const run = async (role) => {
+    const run = async (id, tokenRole) => {
         let nextError;
-        await adminOnly(requestWithRole(role), {}, (error) => { nextError = error; });
+        const req = { headers: { authorization: jwt.sign({ id, role: tokenRole }, process.env.JWT_SECRET) } };
+        await adminOnly(req, {}, (error) => { nextError = error; });
         return nextError;
     };
 
-    const customerError = await run(AuthUser.CUSTOMER);
-    const adminError = await run(AuthUser.ADMIN);
-    assert.equal(customerError.statusCode, 401);
-    assert.equal(adminError, undefined);
+    try {
+        assert.equal((await run("customer", AuthUser.CUSTOMER)).statusCode, 403);
+        assert.equal(await run("admin", AuthUser.ADMIN), undefined);
+        assert.equal((await run("revoked", AuthUser.ADMIN)).statusCode, 403);
+        assert.equal((await run("deleted", AuthUser.ADMIN)).statusCode, 401);
+    } finally {
+        prisma.user.findUnique = originalFindUnique;
+    }
 });
 
 test("onSale filter keeps products with an old price and an active promotion", () => {

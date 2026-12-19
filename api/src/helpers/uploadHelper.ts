@@ -2,6 +2,8 @@ import { v2 as cloudinary } from 'cloudinary';
 import multer from 'multer';
 import { ICloudinaryResponse } from '../interfaces/file';
 import config from '../config';
+import httpStatus from 'http-status';
+import ApiError from '../app/errors/apiError';
 
 cloudinary.config({
     cloud_name: config.cloudinary.name,
@@ -9,7 +11,17 @@ cloudinary.config({
     api_secret: config.cloudinary.secret
 });
 
-const upload = multer({ storage: multer.memoryStorage() });
+const ALLOWED_IMAGE_TYPES = new Set(['image/jpeg', 'image/png', 'image/webp', 'image/gif', 'image/avif']);
+
+// Images only, 5 MB each: protects the server memory and keeps other file types out of Cloudinary.
+const upload = multer({
+    storage: multer.memoryStorage(),
+    limits: { fileSize: 5 * 1024 * 1024, files: 8 },
+    fileFilter: (_req, file, callback) => {
+        if (ALLOWED_IMAGE_TYPES.has(file.mimetype)) return callback(null, true);
+        callback(new ApiError(httpStatus.BAD_REQUEST, 'Seules les images (JPEG, PNG, WebP, GIF, AVIF) sont acceptées'));
+    },
+});
 
 const uploadFile = async (file: any): Promise<ICloudinaryResponse> => {
     if (!file || !file.buffer) {
@@ -18,7 +30,7 @@ const uploadFile = async (file: any): Promise<ICloudinaryResponse> => {
 
     return new Promise((resolve, reject) => {
         cloudinary.uploader.upload_stream(
-            { resource_type: 'auto' },
+            { resource_type: 'image' },
             (error: any, result: any) => {
                 if (error) {
                     reject(error);

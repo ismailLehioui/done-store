@@ -4,6 +4,7 @@ import httpStatus from "http-status";
 import { JwtHelpers } from "../../helpers/jwtHelpers";
 import config from "../../config";
 import { Secret } from "jsonwebtoken";
+import prisma from "../../shared/prisma";
 
 const auth = (...authRules: string[]) => async (req:Request, res:Response, next: NextFunction) => {
 
@@ -14,10 +15,18 @@ const auth = (...authRules: string[]) => async (req:Request, res:Response, next:
         }
         const verifiedToken = JwtHelpers.verifiedAccessToken(token, config.jwt_secret as Secret);
 
-        req.user = verifiedToken;
+        // The role in the token can be stale: read the account now, so a deleted user or a revoked admin loses access at once.
+        const account = verifiedToken?.id
+            ? await prisma.user.findUnique({ where: { id: verifiedToken.id }, select: { role: true, email: true } })
+            : null;
+        if (!account) {
+            throw new ApiError(httpStatus.UNAUTHORIZED, 'Session expirée, reconnectez-vous');
+        }
 
-        if(authRules.length && !authRules.includes(verifiedToken.role)){
-            throw new ApiError(httpStatus.UNAUTHORIZED, 'Not Authorized Please login !')
+        req.user = { ...verifiedToken, role: account.role, email: account.email };
+
+        if(authRules.length && !authRules.includes(account.role as string)){
+            throw new ApiError(httpStatus.FORBIDDEN, 'Accès refusé');
         }
         next();
     } catch (error) {

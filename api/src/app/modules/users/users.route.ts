@@ -17,8 +17,8 @@ router.get('/:id', auth(AuthUser.ADMIN, AuthUser.SUPER_ADMIN, AuthUser.CUSTOMER)
 router.get('/', staff, UserController.getAllUser);
 router.delete('/:id', staff, UserController.deleteUser);
 router.patch('/:id',
-    CloudinaryHelper.upload.single('file'),
     auth(AuthUser.ADMIN, AuthUser.SUPER_ADMIN, AuthUser.CUSTOMER),
+    CloudinaryHelper.upload.single('file'),
     (req: Request, res: Response, next: NextFunction) => {
         return UserController.updateUser(req, res, next)
     }
