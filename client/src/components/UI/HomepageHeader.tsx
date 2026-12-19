@@ -20,7 +20,7 @@ import avatar from '@/assets/avatar.jpg';
 import { useAppSelector } from '@/redux/hooks';
 import { userLoggedOut } from '@/redux/slice/userSlice';
 import useAuthCheck from '@/redux/hooks/useAuthCheck';
-import { useEffect, useState } from 'react';
+import { Suspense, useEffect, useState } from 'react';
 import type { FormEvent } from 'react';
 import { useGetProductCategoriesQuery } from '@/redux/api/productsApi';
 import { ProductCategory } from '@/types/products';
@@ -53,12 +53,24 @@ const fallbackCategories: ProductCategory[] = [
   { id: 'accessoires', name: 'Accessoires', slug: 'accessoires', isActive: true },
 ];
 
+/**
+ * Reports the URL query to the header. useSearchParams() makes Next.js skip server rendering up to the
+ * nearest <Suspense>: isolated here (rendering nothing), the rest of the page stays server-rendered.
+ */
+function SearchParamsReporter({ onChange }: { onChange: (query: string) => void }) {
+  const searchParams = useSearchParams();
+  const query = searchParams.toString();
+  useEffect(() => onChange(query), [query, onChange]);
+  return null;
+}
+
 export default function HomepageHeader() {
   useAuthCheck();
   useShopPersistence();
   const router = useRouter();
   const pathname = usePathname();
-  const searchParams = useSearchParams();
+  const [currentQuery, setCurrentQuery] = useState('');
+  const searchParams = new URLSearchParams(currentQuery);
   /** A link with a query (e.g. a category) is active only when that query matches too. */
   const isLinkActive = (href: string) => {
     const [itemPath, query] = href.split('?');
@@ -246,6 +258,9 @@ export default function HomepageHeader() {
 
   return (
     <>
+    <Suspense fallback={null}>
+      <SearchParamsReporter onChange={setCurrentQuery} />
+    </Suspense>
     <header className={`${styles.header} ${isHeaderVisible ? '' : styles.headerHidden}`}>
       <div className={`container ${styles.container}`}>
         <Link

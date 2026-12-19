@@ -29,8 +29,11 @@ const SlideCta = ({ announcement }: { announcement: Announcement }) => {
 };
 
 /** Homepage announcement carousel, managed from /admin/announcements. */
-const HeroSection = () => {
-    const { data: announcements = [], isLoading } = useGetAnnouncementsQuery();
+const HeroSection = ({ initialAnnouncements }: { initialAnnouncements?: Announcement[] | null }) => {
+    // Server-rendered list first (image in the HTML), then the live list once the browser has fetched it.
+    const { data, isLoading: isFetchingFirst } = useGetAnnouncementsQuery();
+    const announcements = data ?? initialAnnouncements ?? [];
+    const isLoading = isFetchingFirst && !initialAnnouncements;
     const [active, setActive] = useState(0);
     const [paused, setPaused] = useState(false);
     const count = announcements.length;
