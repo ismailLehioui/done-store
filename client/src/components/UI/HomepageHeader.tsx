@@ -32,7 +32,7 @@ type NavigationItem = { label: string; href: string };
 
 const navigationItems: NavigationItem[] = [
   { label: 'Accueil', href: '/' },
-  { label: 'Smartphones', href: '/products?category=smartphones' },
+  { label: 'iPhone', href: '/products?category=iPhone' },
 ];
 
 const secondaryNavigationItems: NavigationItem[] = [
