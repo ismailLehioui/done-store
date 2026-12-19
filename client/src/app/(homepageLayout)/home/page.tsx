@@ -5,8 +5,8 @@ import FlashSale from "@/components/homepageUI/FlashSale";
 import HeroSection from "@/components/homepageUI/HeroSection";
 import NeedContact from "@/components/homepageUI/NeedContact";
 import ShopByCategory from "@/components/homepageUI/ShopByCategory";
-import Testimonial from "@/components/homepageUI/Testimonial";
 import TrustStrip from "@/components/homepageUI/TrustStrip";
+import Testimonial from "@/components/homepageUI/LazyTestimonial";
 
 const HomePage = () => {
   return (

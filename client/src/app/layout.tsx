@@ -1,11 +1,17 @@
+import 'bootstrap/dist/css/bootstrap.min.css'
+import 'remixicon/fonts/remixicon.css'
 import Providers from '@/lib/Providers'
 import './globals.css'
 import type { Metadata } from 'next'
-import { Inter } from 'next/font/google'
-import Script from 'next/script'
-import Head from 'next/head'
+import { Roboto_Condensed } from 'next/font/google'
 
-const inter = Inter({ subsets: ['latin'] })
+// Dashboard font, self-hosted by Next (no render-blocking Google Fonts request). Public pages use Inter (PublicFont).
+const robotoCondensed = Roboto_Condensed({
+  subsets: ['latin'],
+  weight: ['300', '400', '700'],
+  display: 'swap',
+  variable: '--font-dashboard',
+})
 
 export const metadata: Metadata = {
   title: 'DONE TECH',
@@ -18,17 +24,12 @@ export default function RootLayout({
   children: React.ReactNode
 }) {
   return (
-    <html lang="en">
-      <body className={inter.className}>
+    <html lang="fr">
+      <body className={robotoCondensed.variable}>
         <Providers>
           {children}
         </Providers>
       </body>
-        <Script
-          src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0-beta1/dist/js/bootstrap.bundle.min.js"
-          integrity="sha384-ygbV9kiqUc6oa4msXn9868pTtWMgiQaeYH7/t7LECLbyPA2x65Kgf80OJFdroafW"
-          crossOrigin="anonymous"
-        />
     </html>
   )
 }

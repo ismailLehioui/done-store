@@ -25,8 +25,13 @@ import type { FormEvent } from 'react';
 import { useGetProductCategoriesQuery } from '@/redux/api/productsApi';
 import { ProductCategory } from '@/types/products';
 import useShopPersistence from '@/redux/hooks/useShopPersistence';
-import MobileShop, { ShopPanel } from './MobileShop';
+import dynamic from 'next/dynamic';
+import type { ShopPanel } from './MobileShop';
 import styles from './HomepageHeader.module.css';
+
+// Bottom bar + drawers (antd Drawer, Slider, InputNumber): own chunk, rendered on the client only.
+// The bar is position: fixed, so loading it after hydration causes no layout shift.
+const MobileShop = dynamic(() => import('./MobileShop'), { ssr: false });
 
 type NavigationItem = { label: string; href: string };
 
