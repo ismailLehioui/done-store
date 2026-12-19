@@ -1,5 +1,6 @@
 import express, { Application, NextFunction, Request, Response } from 'express';
 import cors from 'cors';
+import helmet from 'helmet';
 import CookieParser from 'cookie-parser';
 import routes from './app/routes';
 import httpStatus from 'http-status';
@@ -8,7 +9,20 @@ import config from './config';
 
 const app: Application = express();
 
-app.use(cors());
+// Security headers (no X-Powered-By, nosniff, HSTS, frame denial...). Files in /public stay loadable by the site.
+app.disable('x-powered-by');
+app.use(helmet({ crossOriginResourcePolicy: { policy: 'cross-origin' } }));
+
+// Only the site may call the API from a browser. Extra origins: CORS_ORIGINS="https://a.com,https://b.com".
+// Requests without an Origin header (server-side fetch, Stripe, health pings) are not affected.
+const allowedOrigins = new Set([
+    'https://done-tech.vercel.app',
+    'http://localhost:3000',
+    ...(process.env.CORS_ORIGINS || '').split(',').map((o) => o.trim()).filter(Boolean),
+]);
+app.use(cors({
+    origin: (origin, callback) => callback(null, !origin || allowedOrigins.has(origin)),
+}));
 app.use(CookieParser());
 
 app.use(express.json());
