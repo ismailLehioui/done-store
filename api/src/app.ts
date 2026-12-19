@@ -15,6 +15,11 @@ app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 app.use(express.static('public'));
 
+// Keep-alive ping for the Render free plan (no database access). See KEEP-ALIVE.md before removing.
+app.get('/health', (req: Request, res: Response) => {
+    res.status(200).json({ ok: true });
+});
+
 app.use('/api/v1', routes);
 
 app.use((err: any, req: Request, res: Response, next: NextFunction) => {
