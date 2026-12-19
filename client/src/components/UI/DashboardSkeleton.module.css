@@ -1,0 +1,94 @@
+.shell {
+  display: flex;
+  min-height: 100vh;
+  background: #f8f7f4;
+}
+
+.sidebar {
+  flex: 0 0 280px;
+  padding: 20px 16px;
+  border-right: 1px solid #ece8de;
+  background: #fff;
+}
+
+.main {
+  flex: 1;
+  min-width: 0;
+}
+
+.header {
+  height: 72px;
+  border-bottom: 1px solid #ece8de;
+  background: #fff;
+}
+
+.content {
+  padding: 24px;
+}
+
+.block,
+.line {
+  border-radius: 10px;
+  background: linear-gradient(90deg, #efede6 25%, #f7f5f0 50%, #efede6 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.2s ease-in-out infinite;
+}
+
+.logo {
+  width: 104px;
+  height: 40px;
+  margin-bottom: 28px;
+}
+
+.line {
+  height: 14px;
+  margin-bottom: 18px;
+}
+
+.title {
+  width: 220px;
+  height: 26px;
+  margin-bottom: 20px;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+.card {
+  height: 96px;
+  border-radius: 14px;
+}
+
+.panel {
+  height: 320px;
+  border-radius: 14px;
+}
+
+@keyframes shimmer {
+  to {
+    background-position: -200% 0;
+  }
+}
+
+@media (max-width: 991px) {
+  .sidebar {
+    display: none;
+  }
+}
+
+@media (max-width: 575px) {
+  .content {
+    padding: 16px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .block,
+  .line {
+    animation: none;
+  }
+}

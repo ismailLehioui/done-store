@@ -152,6 +152,15 @@ export default function HomepageHeader() {
       ? '/admin/dashboard'
       : '/customer/dashboard';
 
+  // Load the dashboard code as soon as the account menu opens, so the click feels instant.
+  const prefetchDashboard = () => {
+    if (isLogin) router.prefetch(dashboardPath);
+  };
+
+  useEffect(() => {
+    if (isMenuOpen && isLogin) router.prefetch(dashboardPath);
+  }, [isMenuOpen, isLogin, dashboardPath, router]);
+
   const accountMenuItems: MenuProps['items'] = [
     {
       key: 'dashboard',
@@ -406,7 +415,12 @@ export default function HomepageHeader() {
             {authChecked && (
               isLogin ? (
                 <>
-                  <Dropdown menu={{ items: accountMenuItems }} trigger={['click']} placement="bottomRight">
+                  <Dropdown
+                    menu={{ items: accountMenuItems }}
+                    trigger={['click']}
+                    placement="bottomRight"
+                    onOpenChange={(open) => open && prefetchDashboard()}
+                  >
                     <button
                       type="button"
                       className={styles.profileButton}

@@ -3,7 +3,9 @@
 import Contents from "@/components/UI/Content";
 import SideBar from "@/components/UI/Sidebar";
 import { isLoggedIn } from "@/service/auth.service";
-import { ConfigProvider, Layout, Row, Space, Spin, ThemeConfig } from "antd";
+import { isAppHydrated } from "@/lib/hydration";
+import { ConfigProvider, Layout, ThemeConfig } from "antd";
+import DashboardSkeleton from "@/components/UI/DashboardSkeleton";
 import { useRouter } from "next/navigation";
 import React, { useEffect, useState } from "react";
 
@@ -29,7 +31,8 @@ const dashboardTheme: ThemeConfig = {
 const DashboardLayout = ({ children }: { children: React.ReactNode }) => {
   const isUserLoggedIn = isLoggedIn();
   const router = useRouter();
-  const [isLoading, setIsLoading] = useState<boolean>(false);
+  // Ready at once on client-side navigation; on a full page load, wait for the effect below.
+  const [isLoading, setIsLoading] = useState<boolean>(() => isAppHydrated() && isUserLoggedIn);
   const [mobileSidebarOpen, setMobileSidebarOpen] = useState(false);
 
   useEffect(() => {
@@ -41,15 +44,7 @@ const DashboardLayout = ({ children }: { children: React.ReactNode }) => {
   }, [router, isUserLoggedIn]);
 
   if (!isLoading) {
-    return <Row
-      justify="center"
-      align="middle"
-      style={{ height: "100vh" }}
-    >
-      <Space>
-        <Spin tip="Loading" size='large' />
-      </Space>
-    </Row>
+    return <DashboardSkeleton />
   }
 
   return (
