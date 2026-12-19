@@ -1,6 +1,7 @@
 import express, { Application, NextFunction, Request, Response } from 'express';
 import cors from 'cors';
 import multer from 'multer';
+import { Prisma } from '@prisma/client';
 import helmet from 'helmet';
 import CookieParser from 'cookie-parser';
 import routes from './app/routes';
@@ -43,6 +44,11 @@ app.use('/api/v1', routes);
 app.use((err: any, req: Request, res: Response, next: NextFunction) => {
     if (err instanceof ApiError) {
         res.status(err.statusCode).json({ sucess: false, message: err.message })
+    } else if (err instanceof Prisma.PrismaClientKnownRequestError && (err.code === 'P2025' || err.code === 'P2002')) {
+        // Record not found (update/delete on an unknown id) or duplicate unique value: client errors, not server errors.
+        const notFound = err.code === 'P2025';
+        res.status(notFound ? httpStatus.NOT_FOUND : httpStatus.CONFLICT)
+            .json({ sucess: false, message: notFound ? 'Élément introuvable' : 'Cette valeur existe déjà' })
     } else if (err instanceof multer.MulterError) {
         // Upload rejected by the limits in uploadHelper (too big, too many files...).
         const message = err.code === 'LIMIT_FILE_SIZE' ? 'Image trop lourde (5 Mo maximum)' : 'Fichier refusé';

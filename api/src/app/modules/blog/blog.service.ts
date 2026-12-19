@@ -1,4 +1,4 @@
-import { Blogs } from "@prisma/client";
+import { Blogs, Prisma } from "@prisma/client";
 import prisma from "../../../shared/prisma";
 import { Request } from "express";
 import { CloudinaryHelper } from "../../../helpers/uploadHelper";
@@ -10,9 +10,27 @@ import { IBlogFilters, blogSearchablFields } from "./blog.interface";
 import calculatePagination, { safeSortField } from "../../../shared/paginationHelper";
 import { IGenericResponse } from "../../../interfaces/common";
 
+/** Only these fields come from the client; the author and timestamps are set by the server. */
+const parseBlogData = (raw: unknown, partial: boolean): { title?: string; description?: string } => {
+    let body: Record<string, unknown>;
+    try {
+        body = typeof raw === 'string' ? JSON.parse(raw) : null;
+    } catch {
+        body = null as never;
+    }
+    if (!body || typeof body !== 'object') throw new ApiError(httpStatus.BAD_REQUEST, 'Données de l’article manquantes');
+    const data: { title?: string; description?: string } = {};
+    for (const field of ['title', 'description'] as const) {
+        const value = body[field];
+        if (typeof value === 'string' && value.trim()) data[field] = value.trim();
+        else if (!partial) throw new ApiError(httpStatus.BAD_REQUEST, 'Titre et texte de l’article requis');
+    }
+    return data;
+};
+
 const createBlog = async (req: Request): Promise<Blogs> => {
     const user = req.user;
-    const data = JSON.parse(req.body.data);
+    const data: Record<string, unknown> = parseBlogData(req.body.data, false);
     const file = req.file;
 
     if (file) {
@@ -27,7 +45,7 @@ const createBlog = async (req: Request): Promise<Blogs> => {
         data['userId'] = user.id
     }
     const result = await prisma.blogs.create({
-        data: data,
+        data: data as Prisma.BlogsUncheckedCreateInput,
     })
     return result
 }
@@ -103,7 +121,7 @@ const deleteBlog = async (id: string): Promise<Blogs | null> => {
 }
 
 const updateBlog = async (req: Request): Promise<Blogs | null> => {
-    const data: Partial<Blogs> = JSON.parse(req.body.data);
+    const data: Partial<Blogs> = parseBlogData(req.body.data, true);
     const file = req.file;
     const id = req.params.id;
 

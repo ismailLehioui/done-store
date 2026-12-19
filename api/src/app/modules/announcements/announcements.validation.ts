@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { httpUrl } from "../../../shared/httpUrl";
 
 export const ANNOUNCEMENT_PLACEMENTS = ["slider", "weekly-offers", "flash-sale", "new-arrivals"] as const;
 export const announcementPlacementSchema = z.enum(ANNOUNCEMENT_PLACEMENTS);
@@ -14,7 +15,7 @@ export const announcementInputSchema = z.object({
     ctaLink: z.string().trim().max(500)
         .refine((value) => value.startsWith("/") || /^https?:\/\//.test(value), "Link must start with / or http(s)://")
         .optional().nullable().or(z.literal("")),
-    image: z.string().url().optional(),
+    image: httpUrl().optional(),
     placement: announcementPlacementSchema.optional(),
     sortOrder: z.coerce.number().int().min(0).max(1000).optional(),
     isActive: z.boolean().optional(),

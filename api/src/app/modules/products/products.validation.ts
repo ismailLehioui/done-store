@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { httpUrl } from "../../../shared/httpUrl";
 
 const optionalText = z.string().trim().max(120).optional().nullable();
 
@@ -14,7 +15,7 @@ export const productInputSchema = z.object({
     condition: z.enum(["new", "used"]),
     stock: z.coerce.number().int().min(0).max(1000000),
     categoryId: z.string().uuid(),
-    images: z.array(z.string().url()).max(8).optional(),
+    images: z.array(httpUrl()).max(8).optional(),
     isPublished: z.boolean().optional(),
 });
 
@@ -22,7 +23,7 @@ export const categoryInputSchema = z.object({
     name: z.string().trim().min(2).max(100),
     slug: z.string().trim().max(120).optional(),
     description: z.string().trim().max(500).optional().nullable(),
-    image: z.string().url().optional().nullable(),
+    image: httpUrl().optional().nullable(),
     isActive: z.boolean().optional(),
 });
 
