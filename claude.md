@@ -7,6 +7,7 @@ French phone-repair service + product catalogue. Roles: `customer`, `admin`, `su
 - `api/`: Express 4, TS, Prisma 5, PostgreSQL, Zod. Routes in `src/app/routes/index.ts` (`/api/v1`); features in `src/app/modules/<feature>/` (route/controller/service/validation); shared in `src/shared/`, middleware in `src/app/middlewares/`.
 - Schema: `api/prisma/schema.prisma` (source of truth). `Service` = repair (belongs to User); `Order` = repair invoice (belongs to Service, not e-commerce); `Product` → `ProductCategory`. No cart/checkout.
 - Local: client `:3000`, API `:5051/api/v1` (`npm run dev` in each).
+- Docs: `docs/` (architecture, data model, API reference, one sheet per feature in `docs/fonctionnalites/`). Read the relevant sheet before exploring code; update it in the same change as the feature.
 
 ## Token economy (budget is limited)
 - Answer briefly in French. No recaps, no restating the plan, no long explanations unless asked.

@@ -11,6 +11,8 @@ Site de **DONE TECH**, atelier de réparation de téléphones et boutique à Sah
 | Site | https://done-tech.vercel.app |
 | API | https://done-tech-api.onrender.com/api/v1 |
 
+> 📘 **Documentation technique** : [docs/](docs/README.md). Vous y trouverez l'architecture, le modèle de données, la référence de l'API, une fiche par fonctionnalité et la marche à suivre pour en ajouter une.
+
 ---
 
 ## Sommaire
