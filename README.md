@@ -1,274 +1,203 @@
-<div align="center">
-  <img src="https://res.cloudinary.com/dg8dkpulv/image/upload/v1701016109/fixmyphone3_crop_qksmvn.png" alt="logo" width="200" height="auto" />
-  <h1>Fix My Phone</h1>
-  # Next.js Project with Node.js and Express Backend
-  <p>
-    Welcome to our Next.js project with a Node.js and Express backend! This project aims to provide a comprehensive solution for managing mobile device repairs. Users can register, request services, track their repairs, make payments, and more. Admins have tools to efficiently manage service requests, appointments, technicians, inventory, and customer accounts.
-  </p>
-  
-<!-- Badges -->
-<p>
-  <a href="https://github.com/Louis3797/awesome-readme-template/graphs/contributors">
-    <img src="https://img.shields.io/github/contributors/Louis3797/awesome-readme-template" alt="contributors" />
-  </a>
-  <a href="">
-    <img src="https://img.shields.io/github/last-commit/Louis3797/awesome-readme-template" alt="last update" />
-  </a>
-  <a href="#">
-    <img src="https://img.shields.io/github/forks/Louis3797/awesome-readme-template" alt="forks" />
-  </a>
-  <a href="#">
-    <img src="https://img.shields.io/github/stars/Louis3797/awesome-readme-template" alt="stars" />
-  </a>
-  <a href="#">
-    <img src="https://img.shields.io/github/issues/Louis3797/awesome-readme-template" alt="open issues" />
-  </a>
-</p>
-   
-<h4>
-    <a href="https://fix-my-phone-ujjalzaman.vercel.app/">View Demo</a>
-  <span> · </span>
-    <a href="https://ujjalzaman-b6c8a.web.app/">Portfolio</a>
-  <span> · </span>
-    <a href="https://youtu.be/IRuWuqt7yOs ">Project Youtube Video</a>
-  <span> · </span>
-  </h4>
-</div>
+# DONE TECH
 
-<br />
+Site de **DONE TECH**, atelier de réparation de téléphones et boutique à Sahloul (Sousse, Tunisie).
 
-<!-- Table of Contents -->
+- **Réparations** : le client dépose une demande, suit l'avancement et consulte sa facture. Il paie en boutique.
+- **Boutique en ligne** : catalogue de smartphones et d'accessoires, panier, favoris, commande en ligne **payée à la livraison** (7 DT, toute la Tunisie).
+- **Tableau de bord** pour l'équipe : réparations, factures, commandes boutique, produits, blog, annonces, clients et statistiques.
 
-# Table of Contents
+| | Adresse |
+|---|---|
+| Site | https://done-tech.vercel.app |
+| API | https://done-tech-api.onrender.com/api/v1 |
 
-- [About the Project](#about-the-project)
-  - [Screenshots](#screenshots)
-  - [Tech Stack](#tech-stack)
-  - [Features](#features)
-  - [Color Reference](#color-reference)
-  - [Environment Variables](#environment-variables)
-- [Getting Started](#getting-started)
-  - [Prerequisites](#prerequisites)
-  - [Installation](#installation)
-  - [Run Locally](#run-locally)
-  - [Deployment](#deployment)
-- [Contributing](#contributing)
-- [Contact](#contact)
+---
 
-<!-- Features -->
+## Sommaire
 
-### Features
+- [Fonctionnalités](#fonctionnalités)
+- [Technologies](#technologies)
+- [Structure du projet](#structure-du-projet)
+- [Installation en local](#installation-en-local)
+- [Variables d'environnement](#variables-denvironnement)
+- [Tests](#tests)
+- [Sécurité](#sécurité)
+- [Déploiement](#déploiement)
 
-<!-- About the Project -->
+---
 
-## What Features Will You Find Here?
+## Fonctionnalités
 
-### Admin
+### Visiteurs et clients
+- Accueil avec carrousel d'annonces, services, avis clients et contact (carte, WhatsApp, téléphone).
+- **Boutique** :
+  - filtres (catégorie, état neuf/occasion, prix, disponibilité, promotions) ;
+  - fiche produit avec suggestions de modèles supérieurs ;
+  - panier et favoris, gardés dans le navigateur et synchronisés avec le compte.
+- **Commande** (`/checkout`) :
+  - coordonnées et gouvernorat (24 au choix) ;
+  - livraison à 7 DT et paiement à la livraison ;
+  - acceptation des [CGV](client/src/app/(homepageLayout)/cgv/page.tsx) (`/cgv`) ;
+  - numéro de commande `DT-1001`… affiché à la fin, et appel de confirmation avant l'envoi.
+- Compte : inscription, connexion par e-mail ou Google, profil avec photo.
+- Réparations : demande avec photo, suivi du statut, facture (à régler en boutique), avis.
 
-    - Dynamic home page, serving as the landing page for all users.
-    - Admin and user dashboards.
-    - User login page with professional handling of all kinds of validations.
-    - **Service Request Management:** - View and manage repair service requests, assign them to technicians, and update the status.
-    - **Appointment Scheduling:** - Manage appointment schedules, including adding, modifying, or canceling appointments.
-    - **Technician Management:** - Manage technician schedules, assignments, and workloads.
-    - **Payment Verification:** - Verify and process payments made by customers.
-    - **Customer Management:** - Manage customer accounts, including account creation.
-    - **Communication:** - Communicate with customers and technicians to provide updates, address concerns, and resolve issues.
-    - **Reporting and Analytics:**
+### Équipe (admin)
+- Tableau de bord : chiffre d'affaires, réparations, clients, stock, 6 derniers mois.
+- Réparations : statut, technicien, création de la facture, bouton « Marquer payée ».
+- **Commandes boutique** : liste, recherche et changement de statut (Nouvelle → Confirmée → Expédiée → Livrée / Annulée). Une annulation remet le stock en vente.
+- Produits et catégories (8 images maximum par produit, promotions avec date de fin).
+- Import de produits en masse depuis TechAPI ou un fichier CSV, avec détection des doublons.
+- Blog, annonces (carrousel), clients.
 
-- Generate reports on repair service performance, revenue, and other key metrics.
+### Super admin
+- Page **Équipe** : donner ou retirer les droits d'admin à un compte existant.
 
-### Super Admin
+---
 
-    - ** User Role Management:** - Super Admins can create, modify, or delete admin accounts and have access to all functionality.
+## Technologies
 
-### Customer Features
+| Partie | Outils |
+|---|---|
+| Client (`client/`) | Next.js 13.5 (App Router), TypeScript, Redux Toolkit / RTK Query, Ant Design, CSS Modules |
+| API (`api/`) | Node.js 20, Express 4, TypeScript, Prisma 5, Zod, JWT, Multer, Helmet, express-rate-limit |
+| Base de données | PostgreSQL |
+| Images | Cloudinary |
+| Tests | `node:test` (API), Vitest (client) |
+| Hébergement | Vercel (client), Render (API et base) |
 
-    - **Registration and Login ** - Customers can create accounts and log in to access the website's features.
-    - **Service Request:** - Users can request repairs for their mobile devices, providing details such as device type, issue description, and preferred appointment time.
-    - **Service Tracking:** - Track the status of repair requests, including updates on progress and estimated completion times.
-    - **Appointment Booking:** - Schedule repair appointments, choosing from available time slots.
-    - **Payment Processing:** - Make secure online payments for repair services.
-    - **Order History:** - View repair order history, including invoices and receipts.
-    - **Messaging and Notifications:** - Receive notifications about repair updates and communicate with the service team.
-    - ** Profile Management:** - Update personal information, including contact details and payment methods.
+---
 
-<!-- Screenshots -->
+## Structure du projet
 
-### Screenshots
+Il n'y a pas d'espace de travail npm à la racine : chaque partie s'installe et se lance dans son propre dossier.
 
-<div align="center"> 
-  <img src="https://res.cloudinary.com/dg8dkpulv/image/upload/v1701016100/home_page_1_gjbopl.png" alt="screenshot" />
-  <img src="https://res.cloudinary.com/dg8dkpulv/image/upload/v1701016094/appointment_wi8vvc.png" />
-  <img src="https://res.cloudinary.com/dg8dkpulv/image/upload/v1701016090/Dashboard_oaeh2j.png" />
-  <img src="https://res.cloudinary.com/dg8dkpulv/image/upload/v1701016107/screencapture-fix-my-phone-ujjalzaman-vercel-app-blog-2023-11-25-22_02_02_h61aph.png" />
-</div>
+```
+client/                      site Next.js (port 3000)
+  src/app/(homepageLayout)/  pages publiques (accueil, boutique, CGV…)
+  src/app/(withLayout)/      tableaux de bord admin et client
+  src/app/checkout/          page de commande
+  src/redux/api/             appels à l'API (RTK Query)
+  src/__tests__/             tests Vitest
 
-<!-- TechStack -->
-
-### Tech Stack
-
-<details>
-  <summary>Client</summary>
-  <ul>
-    <li><a href="https://www.typescriptlang.org/">Typescript</a></li>
-    <li><a href="https://nextjs.org/">Next.js</a></li>
-    <li><a href="#">Bootstrap</a></li>
-    <li><a href="#">Stripe</a></li>
-    <li><a href="#">Ant Design</a></li>
-    <li><a href="#">Swiper</a></li>
-    <li><a href="#">React Hook Form</a></li>
-    <li><a href="#">React Chartsjs-2</a></li>
-  </ul>
-</details>
-
-<details>
-  <summary>Server</summary>
-  <ul>
-    <li><a href="https://www.typescriptlang.org/">Typescript</a></li>
-    <li><a href="https://expressjs.com/">Express.js</a></li>
-    <li><a href="#">Prisma</a></li>
-    <li><a href="#">Stripe</a></li>
-    <li><a href="#">Jwt</a></li>
-    <li><a href="#">multer</a></li>
-    <li><a href="#">zod</a></li>
-</details>
-
-<details>
-<summary>Database</summary>
-  <ul>
-    <li><a href="https://www.postgresql.org/">PostgreSQL</a></li>
-  </ul>
-</details>
-
-<!-- Color Reference -->
-
-### Color Reference
-
-| Color           | Hex                                                              |
-| --------------- | ---------------------------------------------------------------- |
-| Primary Color   | ![#457b9d](https://via.placeholder.com/10/222831?text=+) #457b9d |
-| Secondary Color | ![#588157](https://via.placeholder.com/10/393E46?text=+) #588157 |
-| Accent Color    | ![#1d3557](https://via.placeholder.com/10/00ADB5?text=+) #1d3557 |
-| Text Color      | ![#1d3557](https://via.placeholder.com/10/EEEEEE?text=+) #1d3557 |
-
-<!-- Getting Started -->
-
-## Getting Started
-
-### The front-end and Express code are in the same directory, with the Express API located at ./api and frontend is ./client directory
-
-1. Clone or download the project source code to your local machine.
-2. Install dependencies. This can be done using a package manager such as npm (Node Package Manager) or yarn.
-3. Run the development server. This can be done using a command line tool such as the terminal, where you can run the command npm start or yarn start.
-4. Access the project in your web browser by navigating to `http://localhost:3000` or another specified URL.
-
-### 1. Clone the repository:
-
-```bash
-git clone https://github.com/Ujjalzaman/Repair-mobile-nextjs-full-stack.git
+api/                         API Express (port 5051, préfixe /api/v1)
+  prisma/schema.prisma       schéma de la base (référence)
+  src/app/routes/index.ts    liste des routes
+  src/app/modules/<module>/  route, contrôleur, service et validation de chaque module
+  src/app/middlewares/       authentification, limites de requêtes
+  test/                      tests de l'API
 ```
 
-### 2. Install Frontend Dependencies:
+---
 
+## Installation en local
+
+Il faut **Node.js 20** et **PostgreSQL**.
+
+```bash
+git clone https://github.com/ismailLehioui/done-store.git
+cd done-store
+```
+
+### API
+```bash
+cd api
+npm install            # lance aussi `prisma generate`
+# créer api/.env (voir « Variables d'environnement »)
+npx prisma db push     # crée les tables dans la base locale
+npm run dev            # http://localhost:5051/api/v1
+```
+
+### Client
 ```bash
 cd client
 npm install
+# créer client/.env.local (voir ci-dessous)
+npm run dev            # http://localhost:3000
 ```
 
-Setup environment for the frontend:
-Under the src/app folder, create an env.local file.
+---
 
-Set the following credentials in the env.local file:
+## Variables d'environnement
+
+Ne commitez jamais les fichiers `.env` : ils sont dans `.gitignore`.
+
+### `api/.env`
+
+| Variable | Rôle |
+|---|---|
+| `NODE_ENV` | `development` en local, `production` sur Render |
+| `PORT` | port de l'API (5051 en local) |
+| `DATABASE_URL` | base PostgreSQL utilisée en développement |
+| `DATABASE_PROD_URL` | base PostgreSQL utilisée en production et par Prisma CLI |
+| `JWT_SECRET` | secret de signature des jetons (long et aléatoire) |
+| `JWT_EXPIRED_IN` | durée de validité des jetons, par exemple `7d` |
+| `JWT_SECRET_SALT_ROUND` | coût bcrypt |
+| `CLOUDINARY_CLOUD_NAME`, `CLOUDINARY_API_KEY`, `CLOUDINARY_API_SECRET` | stockage des images |
+| `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET` | connexion avec Google |
+| `CORS_ORIGINS` | *(facultatif)* autres sites autorisés, séparés par des virgules |
+| `SHIPPING_FEE_TND` | *(facultatif)* frais de livraison, 7 par défaut |
+| `PRISMA_CONNECTION_LIMIT`, `PRISMA_POOL_TIMEOUT` | *(facultatif)* pool de connexions (5 et 20 par défaut) |
+
+### `client/.env.local`
+
+| Variable | Rôle |
+|---|---|
+| `NEXT_PUBLIC_API_BASE_URL` | adresse de l'API, par exemple `http://localhost:5051/api/v1` |
+| `NEXT_PUBLIC_GOOGLE_CLIENT_ID` | bouton « Se connecter avec Google » |
+| `NEXT_PUBLIC_GOOGLE_MAPS_EMBED_KEY` | *(facultatif)* carte Google Maps officielle |
+
+---
+
+## Tests
 
 ```bash
-NEXT_PUBLIC_API_BASE_URL=http://localhost:3030/api/v1  # Replace with your backend link
-NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY=pk_test_5454747d54  # Replace with your Stripe publishable key for the payment gateway
-STRIPE_SECRET_KEY=sk_test_656565  # Replace with your Stripe secret key
+cd api
+npm test                 # 213 tests
+npm run test:coverage    # avec couverture (environ 98 % des lignes)
+
+cd ../client
+npm test                 # 40 tests (Vitest)
+npm run test:coverage    # couverture de la logique (environ 99 %)
+npm run lint
 ```
 
-### 3. Install Backend Project:
+Les tests de l'API lancent la vraie application Express. La base de données et Cloudinary y sont **simulés** : les tests ne touchent jamais à des données réelles.
 
-    To set up an Express API in the "./api" directory of a project, you can follow these steps:
-    1. Install the required dependencies by running npm install or yarn install in the terminal and including the express module as a dependency.
-    2. Set up the server and configure middleware in a file such as index.js within the "./api" directory. Import the express module and create an instance of an express application, set up routes for handling HTTP requests, and configure middleware for handling requests and responses.
-    3. Set up environment variables for the project by creating a file such as .env in the root directory and specifying key-value pairs for any environment-specific variables, such as a port number or database credentials.
-    4. Start the server by running a command such as node index.js or nodemon index.js in the terminal.
-    5. Test the API by sending HTTP requests to the server using tools such as Postman or cURL.
+Ils vérifient notamment :
+- les droits d'accès de chaque route (401 sans connexion, 403 pour un rôle insuffisant) ;
+- qu'un client ne peut ni voir ni modifier les données d'un autre ;
+- la connexion (limite de tentatives, message identique pour un e-mail inconnu ou un mauvais mot de passe) ;
+- que le prix d'une commande est calculé par le serveur, la réservation du stock et la remise en stock à l'annulation ;
+- la validation de tous les formulaires et des fichiers envoyés.
 
-    ```bash
-    cd api
-    npm install
-    ```
-    Setup environment for the backend:
-    Create a .env file in the api directory.
+---
 
-    Set the following credentials in the .env file:
+## Sécurité
 
-    ```bash
-    DATABASE_PROD_URL=database url
-    NODE_ENV='development'
-    PORT=5051
-    JWT_SECRET=secret key
-    JWT_EXPIRED_IN=30d
-    JWT_REFRESH_SECRET=refresh token
-    JWT_SECRET_SALT_ROUND=10
+- L'API vérifie les droits de chaque requête, pas seulement l'interface. Le rôle est relu en base à chaque appel, donc un admin retiré perd l'accès tout de suite.
+- Les prix, totaux et frais de livraison sont calculés par le serveur. Le stock est réservé de façon atomique.
+- Limites de requêtes :
+  - connexion : 10 essais par 15 minutes ;
+  - inscription : 5 par heure ;
+  - commandes : 10 par heure et par adresse.
+- Images uniquement (JPEG, PNG, WebP, GIF, AVIF), 5 Mo maximum ; liens d'images en `http(s)` seulement.
+- En-têtes de sécurité :
+  - côté API : Helmet ;
+  - côté client : CSP, HSTS et `X-Frame-Options`.
+- CORS limité aux adresses du site.
+- Les mots de passe sont chiffrés avec bcrypt et ne sont jamais renvoyés par l'API.
 
-    # Cloudinary
-    CLOUD_NAME=dg8dkpulv
-    API_KEY=454831555123244
-    API_SECRET=t7UWrk_ZpfWm1rGsGskWyn2TDJI
-    NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY=stripe publishable key
-    STRIPE_SECRET_KEY=stripe secret key
-    ```
+---
 
-<!-- Prerequisites -->
+## Déploiement
 
-### Prerequisites
+| Partie | Service | Remarques |
+|---|---|---|
+| Client | Vercel | dossier racine `client`, définir `NEXT_PUBLIC_API_BASE_URL` |
+| API | Render | build `npm install && npm run build`, start `npm start` |
+| Base | Render PostgreSQL | après un changement de schéma, lancer `npx prisma db push` depuis `api/` |
 
-```bash
- In this project use nodejs 20
-```
+Sur le plan gratuit, Render met l'API en veille. La route `/health` permet à un service de ping de la garder éveillée : voir [api/KEEP-ALIVE.md](api/KEEP-ALIVE.md).
 
-<!-- Contributing -->
-
-## Contributing
-
-<a href="#">
-  <img src="https://contrib.rocks/image?repo=Louis3797/awesome-readme-template" />
-</a>
-
-Contributions are always welcome!
-
-See `contributing.md` for ways to get started.
-
-## Contributing:
-
-1. Fork the repository by clicking the "Fork" button on the top right corner of the project's GitHub page. This will create a copy of the project in your own GitHub account.
-
-2. Clone the forked repository to your local machine by running the command `git clone https://github.com/your-username/online-doctor-appointment.git` in your terminal.
-
-3.Install the project's dependencies by running npm install or yarn install in the project's root directory.
-Create a new branch for your changes by running the command `git checkout -b branch-name`, where branch-name is a descriptive name for your branch.
-Make your desired changes to the code.
-
-4.Test your changes locally by running npm start or yarn start and accessing the project in your web browser at `http://localhost:3000` or another specified URL. 5. Add and commit your changes to your local repository by running the command git add . followed by `git commit -m "Your commit message here"`
-
-6. Push your changes to your forked repository by running the command `git push origin branch-name`
-
-7. Create a pull request (PR) by navigating to your forked repository on GitHub and clicking the "New pull request" button. Make sure that the base branch is set to the original project's branch that you want to contribute to, and the head branch is set to your forked repository's branch that contains your changes.
-
-8.Write a descriptive title and message for your pull request, explaining the changes you made and why they should be merged.
-Wait for the project's maintainers to review your pull request and provide feedback. You may be asked to make further changes or address any issues before your changes are merged.
-
-9.Once your pull request is approved and merged, your changes will become part of the project. Congratulations, you have successfully contributed to the project!
-
-Thank you for considering this project. If you have any questions, please do not hesitate to contact me.
-
-<!-- Contact -->
-
-## Contact
-
-Ujjal zaman - [@linkedin](www.linkedin.com/in/ujjal-zaman) - ujjalzaman@gmail.com
-
-Portfolio Link: [https://ujjalzaman-b6c8a.web.app/](https://ujjalzaman-b6c8a.web.app/)
+Paiement en ligne : prévu plus tard avec **Konnect** (cartes tunisiennes, e-DINAR, Flouci), une fois le compte marchand ouvert.

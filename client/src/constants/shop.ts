@@ -1,6 +1,9 @@
 /** Delivery fee shown at checkout (the API computes the real total with the same value). */
 export const SHIPPING_FEE = 7;
 
+/** Same limit as the API (MAX_QUANTITY_PER_LINE): more than this per product is ordered by phone. */
+export const MAX_QUANTITY_PER_LINE = 10;
+
 export const ORDER_PHONE_DISPLAY = '52 548 570';
 export const ORDER_PHONE_LINK = 'tel:+21652548570';
 

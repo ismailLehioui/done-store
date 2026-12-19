@@ -20,7 +20,7 @@ import { useAppDispatch, useAppSelector } from '@/redux/hooks';
 import { addToCart, clearCart, removeFromCart, setCartQuantity, ShopItem, toggleFavorite, toShopItem } from '@/redux/slice/shopSlice';
 import { ProductCategory } from '@/types/products';
 import { formatPrice } from '@/utils/productPricing';
-import { SHIPPING_FEE } from '@/constants/shop';
+import { MAX_QUANTITY_PER_LINE, SHIPPING_FEE } from '@/constants/shop';
 import styles from './MobileShop.module.css';
 
 export type ShopPanel = 'filters' | 'favorites' | 'cart' | 'menu' | null;
@@ -225,7 +225,7 @@ export default function MobileShop({ panel, onPanelChange, categories, navigatio
                     <button type="button" aria-label="Diminuer la quantité" disabled={line.quantity <= 1}
                       onClick={() => dispatch(setCartQuantity({ id: line.id, quantity: line.quantity - 1 }))}><MinusOutlined /></button>
                     <span>{line.quantity}</span>
-                    <button type="button" aria-label="Augmenter la quantité" disabled={line.quantity >= line.stock}
+                    <button type="button" aria-label="Augmenter la quantité" disabled={line.quantity >= Math.min(line.stock, MAX_QUANTITY_PER_LINE)}
                       onClick={() => dispatch(setCartQuantity({ id: line.id, quantity: line.quantity + 1 }))}><PlusOutlined /></button>
                   </div>
                 </div>

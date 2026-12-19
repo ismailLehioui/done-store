@@ -1,4 +1,5 @@
 import { createSlice, PayloadAction } from "@reduxjs/toolkit";
+import { MAX_QUANTITY_PER_LINE } from "@/constants/shop";
 import { Product } from "@/types/products";
 
 /** Minimal product snapshot kept in the browser for the cart and favourites (no server-side cart exists). */
@@ -40,7 +41,9 @@ export const toShopItem = (
     stock: product.stock,
 });
 
-const clampQuantity = (quantity: number, stock: number) => Math.max(1, Math.min(quantity, Math.max(stock, 1)));
+/** 1 ≤ quantity ≤ stock, and never above what one order line accepts on the API. */
+export const clampQuantity = (quantity: number, stock: number) =>
+    Math.max(1, Math.min(quantity, Math.max(stock, 1), MAX_QUANTITY_PER_LINE));
 
 const shopSlice = createSlice({
     name: "shop",
