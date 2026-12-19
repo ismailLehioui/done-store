@@ -128,7 +128,7 @@
   dependencies:
     "@types/express" "*"
 
-"@types/node@*", "@types/node@>=8.1.0":
+"@types/node@*":
   version "20.8.5"
   resolved "https://registry.npmjs.org/@types/node/-/node-20.8.5.tgz"
   integrity sha512-SPlobFgbidfIeOYlzXiEjSYeIJiOCthv+9tSQVpvk4PAdIIc+2SmjNVzWXk9t0Y7dl73Zdf+OgXKHX9XtkqUpw==
@@ -925,7 +925,7 @@ proxy-addr@~2.0.7:
     forwarded "0.2.0"
     ipaddr.js "1.9.1"
 
-qs@^6.11.0, qs@~6.16.0:
+qs@~6.16.0:
   version "6.16.3"
   resolved "https://registry.npmjs.org/qs/-/qs-6.16.3.tgz"
   integrity sha512-sW09qAaIaVrB8p5tTWxx32sY5b0gZnF2tMBX/vwlv4iv5lvri8GnpYWKRKunDgrOF0YgjFZOPvUh8/QMmYhoww==
@@ -1071,14 +1071,6 @@ string_decoder@~1.1.1:
   integrity sha512-n/ShnvDi6FHbbVfviro+WojiFzv+s8MPMHBczVePfUpDJLwoLT0ht1l4YwBCbi8pJAveEEdnkHyPyTP/mzRfwg==
   dependencies:
     safe-buffer "~5.1.0"
-
-stripe@^14.5.0:
-  version "14.5.0"
-  resolved "https://registry.npmjs.org/stripe/-/stripe-14.5.0.tgz"
-  integrity sha512-MTt0P0VYDAj2VZyZMW41AxcXVs9s06EDFIHYat4UUkluJgnBHo4T4E2byPhnxoJCPvdzWBwBLnhWbSOg//VTpA==
-  dependencies:
-    "@types/node" ">=8.1.0"
-    qs "^6.11.0"
 
 toidentifier@~1.0.1:
   version "1.0.1"

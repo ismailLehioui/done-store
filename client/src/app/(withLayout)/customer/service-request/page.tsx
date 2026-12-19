@@ -111,11 +111,7 @@ const ServiceRequest = () => {
                         {
                             data?.status === 'payment_pending' &&
                             <>
-                                <Link href={`/submit-payment/${data.id}`}>
-                                    <Button type='primary' className="bg-warning" style={{ margin: "5px 5px" }}>
-                                        Pay
-                                    </Button>
-                                </Link>
+                                <span style={{ margin: "5px 5px", fontWeight: 600 }}>À régler en boutique</span>
                             </>
                         }
                         <Button type='primary' className="bg-primary" style={{ margin: "5px 5px" }} onClick={() => showModal(data.id)}>

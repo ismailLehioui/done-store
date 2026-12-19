@@ -1,7 +1,8 @@
 'use client';
 
 import { message } from 'antd';
-import { HeartFilled, HeartOutlined, ShoppingCartOutlined } from '@ant-design/icons';
+import { HeartFilled, HeartOutlined, ShoppingCartOutlined, ThunderboltOutlined } from '@ant-design/icons';
+import { useRouter } from 'next/navigation';
 import { useAppDispatch, useAppSelector } from '@/redux/hooks';
 import { addToCart, toggleFavorite, toShopItem } from '@/redux/slice/shopSlice';
 import { Product } from '@/types/products';
@@ -47,6 +48,26 @@ export const AddToCartButton = ({ product, className, label = 'Ajouter au panier
         >
             <ShoppingCartOutlined aria-hidden="true" />
             {!iconOnly && (inStock ? label : 'Épuisé')}
+        </button>
+    );
+};
+
+/** Goes straight to checkout with this product in the cart (added once if it is not there yet). */
+export const BuyNowButton = ({ product, className }: { product: Product; className?: string }) => {
+    const dispatch = useAppDispatch();
+    const router = useRouter();
+    const inCart = useAppSelector((state) => state.shop.cart.some((item) => item.id === product.id));
+    return (
+        <button
+            type="button"
+            className={className}
+            disabled={product.stock <= 0}
+            onClick={() => {
+                if (!inCart) dispatch(addToCart(toShopItem(product)));
+                router.push('/checkout');
+            }}
+        >
+            <ThunderboltOutlined aria-hidden="true" /> Acheter maintenant
         </button>
     );
 };

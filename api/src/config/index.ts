@@ -17,10 +17,6 @@ export default {
         key: process.env.CLOUDINARY_API_KEY,
         secret: process.env.CLOUDINARY_API_SECRET
     },
-    stripe:{
-        publishableKey: process.env.NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY,
-        secretKey: process.env.STRIPE_SECRET_KEY
-    },
     google: {
         clientId: process.env.GOOGLE_CLIENT_ID,
         clientSecret: process.env.GOOGLE_CLIENT_SECRET

@@ -43,7 +43,7 @@ const GeneratePayment = ({ params }: { params: any }) => {
           { label: "cusomters", link: `/${base}/customers` },
         ]}
       />
-      <h5 className='my-2'>Generate Payment Information</h5>
+      <h5 className='my-2'>Créer la facture de réparation</h5>
       <div className="d-flex justify-content-between card p-2 my-2 mb-4">
         <div>
           <h5>{data?.deviceType}</h5>

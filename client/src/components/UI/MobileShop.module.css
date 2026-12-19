@@ -356,3 +356,10 @@
   border-color: #ffc400;
   background: #ffc400;
 }
+
+.cartNote {
+  margin: 0;
+  color: #6b685f;
+  font-size: 12px;
+  text-align: center;
+}

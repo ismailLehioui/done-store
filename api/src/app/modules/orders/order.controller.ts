@@ -46,11 +46,11 @@ const getSingleOrder = catchAsync(async (req: Request, res: Response) => {
     })
 })
 
-const updateOrder = catchAsync(async (req: Request, res: Response) => {
-    const result = await OrdersServices.updateOrder(req.user, req.body);
+const markPaid = catchAsync(async (req: Request, res: Response) => {
+    const result = await OrdersServices.markPaid(req.params.id);
     sendResponse(res, {
         statusCode: httpStatus.OK,
-        message: "Order Updated Successfully",
+        message: "Invoice marked as paid",
         success: true,
         data: result
     })
@@ -69,6 +69,6 @@ export const OrderController = {
     getAllOder,
     getSingleOrder,
     deleteOrder,
-    updateOrder,
+    markPaid,
     getOrderByServiceId
 }

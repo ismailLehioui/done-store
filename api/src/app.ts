@@ -18,7 +18,7 @@ app.disable('x-powered-by');
 app.use(helmet({ crossOriginResourcePolicy: { policy: 'cross-origin' } }));
 
 // Only the site may call the API from a browser. Extra origins: CORS_ORIGINS="https://a.com,https://b.com".
-// Requests without an Origin header (server-side fetch, Stripe, health pings) are not affected.
+// Requests without an Origin header (server-side fetch, health pings) are not affected.
 const allowedOrigins = new Set([
     'https://done-tech.vercel.app',
     'http://localhost:3000',

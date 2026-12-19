@@ -40,11 +40,11 @@ const orderApi = baseApi.injectEndpoints({
             }),
             invalidatesTags: [tagTypes.order]
         }),
-        updateOrder: build.mutation({
-            query: ({ data }) => ({
-                url: `${ORDER_URL}/update-order`,
+        // Repairs are paid in the shop: staff records the payment.
+        markInvoicePaid: build.mutation({
+            query: (id: string) => ({
+                url: `${ORDER_URL}/${id}/paid`,
                 method: 'PATCH',
-                data: data
             }),
             invalidatesTags: [tagTypes.order]
         }),
@@ -52,4 +52,4 @@ const orderApi = baseApi.injectEndpoints({
     }),
 })
 
-export const { useGetOrderByServiceQuery, useAddOrderMutation, useDeleteOrderMutation, useOrderQuery, useOrdersQuery, useUpdateOrderMutation } = orderApi;   
+export const { useGetOrderByServiceQuery, useAddOrderMutation, useDeleteOrderMutation, useOrderQuery, useOrdersQuery, useMarkInvoicePaidMutation } = orderApi;   

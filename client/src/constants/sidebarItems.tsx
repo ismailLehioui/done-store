@@ -8,6 +8,7 @@ import {
     DashboardOutlined,
     FileTextOutlined,
     NotificationOutlined,
+    ProfileOutlined,
     ReadOutlined,
     ShoppingOutlined,
     StarOutlined,
@@ -39,7 +40,12 @@ export const sidebarItems = (role?: string) => {
         },
         {
             icon: <ShoppingOutlined />,
-            label: <Link href="/admin/order">Commandes</Link>,
+            label: <Link href="/admin/shop-orders">Commandes boutique</Link>,
+            key: "/admin/shop-orders",
+        },
+        {
+            icon: <ProfileOutlined />,
+            label: <Link href="/admin/order">Factures réparation</Link>,
             key: "/admin/order",
         },
         {

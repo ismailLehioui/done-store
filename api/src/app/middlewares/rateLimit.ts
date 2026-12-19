@@ -21,3 +21,12 @@ export const signupLimiter = rateLimit({
     legacyHeaders: false,
     message: { success: false, message: 'Trop de comptes créés depuis cette adresse. Réessayez plus tard.' },
 });
+
+/** Checkout: stops scripts from flooding the shop with fake orders (and from emptying the stock). */
+export const orderLimiter = rateLimit({
+    windowMs: 60 * 60 * 1000,
+    limit: 10,
+    standardHeaders: 'draft-7',
+    legacyHeaders: false,
+    message: { success: false, message: 'Trop de commandes depuis cette adresse. Appelez-nous au 52 548 570.' },
+});

@@ -4,7 +4,6 @@ import prisma from "../../../shared/prisma";
 import ApiError from "../../errors/apiError";
 import { assertOwnerOrStaff, isStaff } from "../../../shared/access";
 import calculatePagination from "../../../shared/paginationHelper";
-import { stripe } from "../payment/payment.service";
 
 const toAmount = (value: unknown): number => {
     const amount = Math.round(Number(value) || 0);
@@ -81,48 +80,15 @@ const deleteOrder = async (id: string): Promise<Order | null> => {
     return result;
 };
 
-/**
- * Called after Stripe checkout. The browser only sends the checkout session id (invoiceNumber):
- * the API asks Stripe whether it is paid and which invoice it belongs to (metadata.orderId).
- * Idempotent: an already paid invoice is returned unchanged.
- */
-const updateOrder = async (user: any, payload: any): Promise<Order> => {
-    const sessionId = typeof payload?.invoiceNumber === "string" ? payload.invoiceNumber : "";
-    if (!sessionId) throw new ApiError(httpStatus.BAD_REQUEST, "invoiceNumber (checkout session id) is required");
-
-    let session: any;
-    try {
-        session = await stripe.checkout.sessions.retrieve(sessionId);
-    } catch {
-        throw new ApiError(httpStatus.BAD_REQUEST, "Unknown payment session");
-    }
-    if (session?.payment_status !== "paid") throw new ApiError(httpStatus.PAYMENT_REQUIRED, "Payment not completed");
-    const orderId = session.metadata?.orderId;
-    if (!orderId) throw new ApiError(httpStatus.BAD_REQUEST, "Payment session is not linked to an invoice");
-
-    const invoice = await prisma.order.findUnique({
-        where: { id: orderId },
-        include: { service: { select: { userId: true } } },
-    });
+/** Staff records a repair invoice as paid (customers pay in the shop). Idempotent. */
+const markPaid = async (id: string): Promise<Order> => {
+    const invoice = await prisma.order.findUnique({ where: { id } });
     if (!invoice) throw new ApiError(httpStatus.NOT_FOUND, "Invoice not found");
-    assertOwnerOrStaff(user, invoice.service.userId);
-    const { service, ...current } = invoice;
-    if (current.isPaid) return current;
+    if (invoice.isPaid) return invoice;
 
     return prisma.$transaction(async (tx) => {
-        const paid = await tx.order.update({
-            where: { id: current.id },
-            data: { isPaid: true, invoiceNumber: sessionId },
-        });
-        await tx.service.update({
-            where: { id: current.serviceId },
-            data: {
-                isPaid: true,
-                isReady: true,
-                isFixed: true,
-                status: ServiceStatus.ready_for_pickup,
-            },
-        });
+        const paid = await tx.order.update({ where: { id }, data: { isPaid: true } });
+        await tx.service.update({ where: { id: invoice.serviceId }, data: { isPaid: true } });
         return paid;
     });
 };
@@ -132,6 +98,6 @@ export const OrdersServices = {
     order,
     orders,
     deleteOrder,
-    updateOrder,
+    markPaid,
     getOrderByService
 }

@@ -82,7 +82,7 @@ const DashboarPage = () => {
           }
           {
             item?.status === 'payment_pending' ?
-              <Button type="primary" href={`/submit-payment/${item?.id}`}>{item?.status}</Button> :
+              <Button disabled>À régler en boutique</Button> :
               <Button type="primary" >{item?.status}</Button>
           }
         </div>

@@ -27,9 +27,10 @@ router.delete('/:id',
     auth(AuthUser.ADMIN, AuthUser.SUPER_ADMIN),
     OrderController.deleteOrder);
 
-router.patch('/update-order',
-    auth(AuthUser.ADMIN, AuthUser.SUPER_ADMIN, AuthUser.CUSTOMER),
-    OrderController.updateOrder);
+// Repairs are paid in the shop: staff marks the invoice as paid.
+router.patch('/:id/paid',
+    auth(AuthUser.ADMIN, AuthUser.SUPER_ADMIN),
+    OrderController.markPaid);
 
 
 export const OrderRoutes = router;

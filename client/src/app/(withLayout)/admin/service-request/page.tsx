@@ -109,7 +109,7 @@ const ServiceRequest = () => {
                             <>
                                 <Link href={`/admin/generate-payment/${data?.id}`}>
                                     <Button type='primary' className="bg-warning" style={{ margin: "0px 5px" }}>
-                                        Init Payment
+                                        Créer la facture
                                     </Button>
 
                                 </Link>

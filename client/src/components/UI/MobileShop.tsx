@@ -7,7 +7,7 @@ import {
   HeartOutlined,
   MenuOutlined,
   MinusOutlined,
-  PhoneOutlined,
+  LockOutlined,
   PlusOutlined,
   ShoppingCartOutlined,
 } from '@ant-design/icons';
@@ -20,6 +20,7 @@ import { useAppDispatch, useAppSelector } from '@/redux/hooks';
 import { addToCart, clearCart, removeFromCart, setCartQuantity, ShopItem, toggleFavorite, toShopItem } from '@/redux/slice/shopSlice';
 import { ProductCategory } from '@/types/products';
 import { formatPrice } from '@/utils/productPricing';
+import { SHIPPING_FEE } from '@/constants/shop';
 import styles from './MobileShop.module.css';
 
 export type ShopPanel = 'filters' | 'favorites' | 'cart' | 'menu' | null;
@@ -35,7 +36,6 @@ interface MobileShopProps {
   accountSlot: ReactNode;
 }
 
-const ORDER_PHONE = '+21652548570';
 
 const EmptyState = ({ icon, text, onClose }: { icon: ReactNode; text: string; onClose: () => void }) => (
   <div className={styles.empty}>
@@ -205,7 +205,8 @@ export default function MobileShop({ panel, onPanelChange, categories, navigatio
         footer={cart.length > 0 && (
           <div className={styles.cartFooter}>
             <div className={styles.total}><span>Total</span><strong>{formatPrice(cartTotal)}</strong></div>
-            <a href={`tel:${ORDER_PHONE}`} className={styles.primaryButton}><PhoneOutlined /> Commander par téléphone</a>
+            <Link href="/checkout" className={styles.primaryButton} onClick={close}><LockOutlined /> Passer la commande</Link>
+            <p className={styles.cartNote}>Paiement à la livraison · livraison {formatPrice(SHIPPING_FEE)}</p>
             <button type="button" className={styles.linkButton} onClick={() => dispatch(clearCart())}>Vider le panier</button>
           </div>
         )}

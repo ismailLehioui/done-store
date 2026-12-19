@@ -10,7 +10,7 @@ import { useGetProductQuery, useGetProductUpgradesQuery } from "@/redux/api/prod
 import { Product } from "@/types/products";
 import styles from "./product-detail.module.css";
 import SimilarProducts from "@/components/homepageUI/SimilarProducts";
-import { AddToCartButton, FavoriteButton } from "@/components/homepageUI/ShopButtons";
+import { AddToCartButton, BuyNowButton, FavoriteButton } from "@/components/homepageUI/ShopButtons";
 
 import { formatPrice, getActivePromo } from "@/utils/productPricing";
 import { shopFont } from "@/utils/fonts";
@@ -165,10 +165,14 @@ function ProductDetails({
                     <AddToCartButton product={product} className={styles.addToCart} />
                     <FavoriteButton product={product} className={styles.favorite} activeClassName={styles.favoriteActive} />
                 </div>
-                <a href="tel:+21652548570" className={styles.orderButton}>
-                    <PhoneOutlined aria-hidden="true" />
-                    {available ? "Commander par téléphone" : "Demander la disponibilité"} · 52 548 570
-                </a>
+                {available ? (
+                    <BuyNowButton product={product} className={styles.orderButton} />
+                ) : (
+                    <a href="tel:+21652548570" className={styles.orderButton}>
+                        <PhoneOutlined aria-hidden="true" />
+                        Demander la disponibilité · 52 548 570
+                    </a>
+                )}
 
                 <UpgradeOffer product={product} />
 

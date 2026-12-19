@@ -9,6 +9,7 @@ const discoveryLinks = [
     { label: 'Nos produits', href: '/products' },
     { label: 'Actualités', href: '/blog' },
     { label: 'À propos', href: '/about' },
+    { label: 'Conditions générales de vente', href: '/cgv' },
 ];
 
 const accountLinks = [
