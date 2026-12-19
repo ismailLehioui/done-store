@@ -13,22 +13,25 @@ import config from '../../../config';
 import crypto from 'crypto';
 
 const LoginUser = async (user: IProps): Promise<ILoginResponse> => {
-    const { email: IEmail } = user;
-    const isUserExist = await prisma.user.findUnique({
-        where: {
-            email: IEmail,
-        }
+    // Same answer for unknown e-mail and wrong password, so the API does not reveal which accounts exist.
+    const invalidCredentials = () => new ApiError(httpStatus.UNAUTHORIZED, 'E-mail ou mot de passe incorrect');
+    if (typeof user?.email !== 'string' || typeof user?.password !== 'string' || !user.email || !user.password) {
+        throw new ApiError(httpStatus.BAD_REQUEST, 'E-mail et mot de passe requis');
+    }
+    // Case-insensitive: older accounts may have been saved with capitals.
+    const isUserExist = await prisma.user.findFirst({
+        where: { email: { equals: user.email.trim(), mode: 'insensitive' } },
     })
-    if (!isUserExist) {
-        throw new ApiError(httpStatus.NOT_FOUND, 'User is not Found !!');
+    if (!isUserExist || !isUserExist.password) {
+        throw invalidCredentials();
     }
 
     const isPassMatched = await bcrypt.compare(user.password, isUserExist.password);
+    if (!isPassMatched) {
+        throw invalidCredentials();
+    }
 
     const { email, role, id, profileImg } = isUserExist
-    if (isUserExist && !isPassMatched) {
-        throw new ApiError(httpStatus.NOT_FOUND, 'Password is not mathced !!');
-    }
     const accessToken = JwtHelpers.createAccessToken(
         { email, role, id, profileImg }
     )

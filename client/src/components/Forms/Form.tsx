@@ -29,7 +29,7 @@ const Form = ({ children, submitHandler, defaultValues, resolver }: FormProps) =
     }, [defaultValues, reset, methods])
     return (
         <FormProvider {...methods} >
-            <form onSubmit={handleSubmit(onSubmit)}>
+            <form method="post" onSubmit={handleSubmit(onSubmit)}>
                 {children}
             </form>
         </FormProvider>
