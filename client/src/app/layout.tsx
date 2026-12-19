@@ -2,15 +2,8 @@ import 'remixicon/fonts/remixicon.css'
 import Providers from '@/lib/Providers'
 import './globals.css'
 import type { Metadata } from 'next'
-import { Roboto_Condensed } from 'next/font/google'
-
-// Dashboard font, self-hosted by Next (no render-blocking Google Fonts request). Public pages use Inter (PublicFont).
-const robotoCondensed = Roboto_Condensed({
-  subsets: ['latin'],
-  weight: ['300', '400', '700'],
-  display: 'swap',
-  variable: '--font-dashboard',
-})
+// One font for the whole app (public site and dashboard): Inter, self-hosted by Next.
+import { shopFont } from '@/utils/fonts'
 
 export const metadata: Metadata = {
   title: 'DONE TECH',
@@ -24,7 +17,7 @@ export default function RootLayout({
 }) {
   return (
     <html lang="fr">
-      <body className={robotoCondensed.variable}>
+      <body className={shopFont.variable}>
         <Providers>
           {children}
         </Providers>
