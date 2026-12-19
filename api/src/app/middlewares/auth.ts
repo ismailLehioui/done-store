@@ -13,7 +13,13 @@ const auth = (...authRules: string[]) => async (req:Request, res:Response, next:
         if(!token){
             throw new ApiError(httpStatus.UNAUTHORIZED, 'Token is not found !');
         }
-        const verifiedToken = JwtHelpers.verifiedAccessToken(token, config.jwt_secret as Secret);
+        let verifiedToken;
+        try {
+            verifiedToken = JwtHelpers.verifiedAccessToken(token, config.jwt_secret as Secret);
+        } catch {
+            // Expired, forged or malformed token: the client must sign in again (401), not a server error.
+            throw new ApiError(httpStatus.UNAUTHORIZED, 'Session expirée, reconnectez-vous');
+        }
 
         // The role in the token can be stale: read the account now, so a deleted user or a revoked admin loses access at once.
         const account = verifiedToken?.id
