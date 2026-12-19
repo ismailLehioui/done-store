@@ -1,3 +1,6 @@
+/* Bootstrap subset first (bundled at build time, no extra request) so the rules below override it. */
+@import '../styles/bootstrap-subset.css';
+
 * {
   box-sizing: border-box;
   padding: 0;
@@ -17,14 +20,6 @@ body {
   background-color: #f3f3f3fa;
 }
 
-.text-black {
-  color: #111111 !important
-}
-
-.bg-black {
-  background-color: #111111 !important
-}
-
 .text-primary {
   color: #ffc400 !important
 }
@@ -33,18 +28,8 @@ body {
   background-color: #ffc400 !important
 }
 
-.text-secondary {
-  color: #ffc400 !important
-}
-
 .bg-secondary {
   background-color: #111111 !important
-}
-
-.btn-secondary {
-  background-color: #ffc400 !important;
-  border-color: #ffc400 !important;
-  color: #111111 !important
 }
 
 .btn-primary {
@@ -52,14 +37,6 @@ body {
   border: none;
   color: #111111 !important;
   font-weight: 700;
-}
-
-.navbar-toggler {
-  border-color: #ffc400 !important;
-}
-
-.navbar-toggler-icon {
-  filter: invert(1);
 }
 
 .ant-layout-sider-children,
@@ -94,30 +71,6 @@ body {
 
 ul {
   list-style: none;
-}
-
-.image-hover {
-  transition: 0.5s ease;
-}
-
-.image-hover:hover {
-  transform: scale(1.5);
-}
-
-.has-search .form-control {
-  padding-left: 2.375rem;
-}
-
-.has-search .form-control-feedback {
-  position: absolute;
-  z-index: 2;
-  display: block;
-  width: 2.375rem;
-  height: 2.375rem;
-  line-height: 2.375rem;
-  text-align: center;
-  pointer-events: none;
-  color: #aaa;
 }
 
 /* keep public pages clear of the fixed mobile shop bar */
