@@ -8,15 +8,15 @@ datasource db {
 }
 
 model User {
-  id         String    @id @default(uuid())
+  id         String     @id @default(uuid())
   name       String
-  email      String    @unique
+  email      String     @unique
   password   String
-  role       UserRole? @default(customer)
+  role       UserRole?  @default(customer)
   address    String?
   profileImg String?
-  createdAt  DateTime  @default(now())
-  updatedAt  DateTime  @updatedAt
+  createdAt  DateTime   @default(now())
+  updatedAt  DateTime   @updatedAt
   reviews    Reviews[]
   blogs      Blogs[]
   service    Service[]
@@ -47,6 +47,7 @@ model Service {
   updatedAt DateTime @updatedAt
   order     Order[]
 
+  @@index([userId])
   @@map("services")
 }
 
@@ -92,6 +93,7 @@ model Order {
   createdAt       DateTime @default(now())
   updatedAt       DateTime @updatedAt
 
+  @@index([serviceId])
   @@map("orders")
 }
 
@@ -131,7 +133,7 @@ model Product {
   cartItems   CartItem[]
   favoritedBy Favorite[]
 
-  @@index([categoryId, isPublished])
+  @@index([categoryId, isPublished, createdAt])
   @@index([isPublished, createdAt])
   @@index([price])
   @@index([condition, stock])
@@ -140,19 +142,19 @@ model Product {
 }
 
 model Announcement {
-  id         String   @id @default(uuid())
-  title      String
-  subtitle   String?
-  badge      String?
-  image      String
-  ctaLabel   String?
-  ctaLink    String?
+  id        String   @id @default(uuid())
+  title     String
+  subtitle  String?
+  badge     String?
+  image     String
+  ctaLabel  String?
+  ctaLink   String?
   // "slider" (homepage carousel) or a section banner: "weekly-offers", "flash-sale", "new-arrivals"
-  placement  String   @default("slider")
-  sortOrder  Int      @default(0)
-  isActive   Boolean  @default(true)
-  createdAt  DateTime @default(now())
-  updatedAt  DateTime @updatedAt
+  placement String   @default("slider")
+  sortOrder Int      @default(0)
+  isActive  Boolean  @default(true)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
 
   @@index([placement, isActive, sortOrder])
   @@map("announcements")
@@ -194,6 +196,7 @@ model CartItem {
   updatedAt DateTime @updatedAt
 
   @@unique([userId, productId])
+  @@index([productId])
   @@map("cart_items")
 }
 
@@ -207,5 +210,6 @@ model Favorite {
   createdAt DateTime @default(now())
 
   @@unique([userId, productId])
+  @@index([productId])
   @@map("favorites")
 }

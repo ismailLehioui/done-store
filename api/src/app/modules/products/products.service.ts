@@ -119,6 +119,9 @@ const deleteCategory = async (id: string): Promise<void> => {
     await deleteImageIfUnused(deleted.image);
 };
 
+/** Category fields public product pages use: avoids repeating description/image/dates in every product. */
+const publicCategorySelect = { id: true, name: true, slug: true, isActive: true } satisfies Prisma.ProductCategorySelect;
+
 const productWhere = (query: ProductQuery, publicOnly = true): Prisma.ProductWhereInput => {
     const conditions: Prisma.ProductWhereInput[] = [];
     if (publicOnly) {
@@ -161,7 +164,7 @@ const getPublishedProducts = async (query: ProductQuery) => {
     const [data, total] = await Promise.all([
         prisma.product.findMany({
             where,
-            include: { category: true },
+            include: { category: { select: publicCategorySelect } },
             skip,
             take: query.limit,
             orderBy: { [query.sortBy]: query.sortOrder },
@@ -198,7 +201,7 @@ const getUpgrades = async (slug: string) => {
             brand: { equals: brand, mode: "insensitive" },
             price: { gt: price, lte: price.mul(1.6) },
         },
-        include: { category: true },
+        include: { category: { select: publicCategorySelect } },
         orderBy: { price: "asc" },
         take: 8,
     });
@@ -228,7 +231,7 @@ const getAdminProducts = async (query: ProductQuery) => {
 const getPublishedProduct = async (slug: string): Promise<Product | null> => {
     return prisma.product.findFirst({
         where: { slug, isPublished: true },
-        include: { category: true },
+        include: { category: { select: publicCategorySelect } },
     });
 };
 
