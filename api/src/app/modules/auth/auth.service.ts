@@ -78,11 +78,17 @@ const LoginWithGoogle = async (credential: string): Promise<ILoginResponse> => {
     }
 
     const client = new OAuth2Client(config.google.clientId);
-    const ticket = await client.verifyIdToken({
-        idToken: credential,
-        audience: config.google.clientId,
-    });
-    const payload = ticket.getPayload();
+    let payload;
+    try {
+        const ticket = await client.verifyIdToken({
+            idToken: credential,
+            audience: config.google.clientId,
+        });
+        payload = ticket.getPayload();
+    } catch {
+        // expired, forged or for another app: a sign-in failure, not a server error
+        throw new ApiError(httpStatus.UNAUTHORIZED, 'Connexion Google refusée, réessayez');
+    }
 
     if (!payload?.email || !payload.email_verified) {
         throw new ApiError(httpStatus.UNAUTHORIZED, 'Google account email is not verified');

@@ -16,7 +16,7 @@ import { IGenericResponse } from '../../../interfaces/common';
 
 const CreateService = async (req: Request): Promise<Service | null> => {
     const user = req.user;
-    const rawData = JSON.parse(req.body.data);
+    const rawData = parseServiceData(req.body.data);
     const data: any = isStaff(user) ? rawData : pickFields(rawData, CUSTOMER_SERVICE_FIELDS);
     const file = req.file;
 
@@ -42,6 +42,28 @@ const CreateService = async (req: Request): Promise<Service | null> => {
     return result;
 }
 
+/** Query-string filters are text: turn "true"/"false" into booleans and check the status. */
+const BOOLEAN_FILTERS = new Set(['isPaid', 'isAppointmented', 'isReady', 'isFixed']);
+const toFilterValue = (key: string, value: unknown) => {
+    if (BOOLEAN_FILTERS.has(key)) {
+        if (value !== 'true' && value !== 'false') throw new ApiError(httpStatus.BAD_REQUEST, `Filtre ${key} invalide`);
+        return value === 'true';
+    }
+    if (key === 'status' && !Object.values(ServiceStatus).includes(value as ServiceStatus)) {
+        throw new ApiError(httpStatus.BAD_REQUEST, 'Statut de réparation inconnu');
+    }
+    return value;
+};
+
+/** The repair form sends its fields as JSON in "data". */
+const parseServiceData = (raw: unknown): Record<string, unknown> => {
+    try {
+        const data = typeof raw === 'string' ? JSON.parse(raw) : null;
+        if (data && typeof data === 'object' && !Array.isArray(data)) return data;
+    } catch { /* handled below */ }
+    throw new ApiError(httpStatus.BAD_REQUEST, 'Données de la demande de réparation manquantes');
+};
+
 const getServices = async (
     user: any,
     filters: any,
@@ -65,7 +87,7 @@ const getServices = async (
     if (Object.keys(filterData).length > 0) {
         andConditions.push({
             AND: Object.entries(filterData).map(([key, value]) => ({
-                [key]: { equals: value }
+                [key]: { equals: toFilterValue(key, value) }
             }))
         });
     }
@@ -145,7 +167,7 @@ const updateService = async (req: Request): Promise<Service | null> => {
     const existing = await prisma.service.findUnique({ where: { id }, select: { userId: true } });
     if (!existing) throw new ApiError(httpStatus.NOT_FOUND, 'Service not found');
     assertOwnerOrStaff(user, existing.userId);
-    const rawData = JSON.parse(req.body.data);
+    const rawData = parseServiceData(req.body.data);
     const data: any = isStaff(user) ? rawData : pickFields(rawData, CUSTOMER_SERVICE_FIELDS);
     if(data.status === ServiceStatus.completed){
         data['isReady'] = true

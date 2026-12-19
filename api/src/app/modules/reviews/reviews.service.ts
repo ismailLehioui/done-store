@@ -4,17 +4,29 @@ import { UserInstance } from "../../../constant";
 import { IBlogFilters } from "../blog/blog.interface";
 import { IPaginationOtpions } from "../../../interfaces/pagination";
 import { IGenericResponse } from "../../../interfaces/common";
-import { assertOwnerOrStaff, pickFields } from "../../../shared/access";
+import { assertOwnerOrStaff } from "../../../shared/access";
 import ApiError from "../../errors/apiError";
 import httpStatus from "http-status";
 import calculatePagination, { safeSortField } from "../../../shared/paginationHelper";
 
-const createReview = async (user: any, payload: Reviews): Promise<Reviews> => {
-    if (user) {
-        payload['userId'] = user.id
+/** Title and text only (trimmed, bounded); the author, id and dates are set by the server. */
+const reviewText = (payload: any, partial: boolean) => {
+    const data: { title?: string; description?: string } = {};
+    const limits = { title: 120, description: 2000 } as const;
+    for (const field of ['title', 'description'] as const) {
+        const value = payload?.[field];
+        if (value === undefined && partial) continue;
+        if (typeof value !== 'string' || !value.trim() || value.trim().length > limits[field]) {
+            throw new ApiError(httpStatus.BAD_REQUEST, `Avis invalide : ${field === 'title' ? 'titre' : 'texte'} requis (${limits[field]} caractères maximum)`);
+        }
+        data[field] = value.trim();
     }
+    return data;
+};
+
+const createReview = async (user: any, payload: Reviews): Promise<Reviews> => {
     const result = await prisma.reviews.create({
-        data: payload
+        data: { ...reviewText(payload, false), userId: user.id } as Reviews,
     })
     return result
 }
@@ -129,7 +141,7 @@ const updateReview = async (id: string, payload: Partial<Reviews>, user?: any): 
         where: {
             id: id
         },
-        data: pickFields(payload, ['title', 'description'])
+        data: reviewText(payload, true)
     })
     return result;
 }

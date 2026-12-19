@@ -6,6 +6,11 @@
 process.env.JWT_SECRET = "api-test-secret";
 process.env.DATABASE_PROD_URL = "postgresql://test:test@127.0.0.1:1/none?connect_timeout=1";
 process.env.NODE_ENV = "test";
+// Fake Cloudinary account: a forgotten stub can never upload to or delete from the real one.
+process.env.CLOUDINARY_CLOUD_NAME = "testcloud";
+process.env.CLOUDINARY_API_KEY = "000";
+process.env.CLOUDINARY_API_SECRET = "test";
+process.env.GOOGLE_CLIENT_ID = "test-client.apps.googleusercontent.com";
 
 const { once } = require("node:events");
 const jwt = require("jsonwebtoken");
