@@ -15,7 +15,7 @@ router.get('/:id',
     OrderController.getSingleOrder);
 
 router.post('/',
-    auth(AuthUser.ADMIN, AuthUser.CUSTOMER, AuthUser.SUPER_ADMIN),
+    auth(AuthUser.ADMIN, AuthUser.SUPER_ADMIN), // only staff issues invoices
     OrderController.generateOrder);
 
 router.get('/',

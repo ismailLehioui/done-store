@@ -8,7 +8,7 @@ import ApiError from "../../errors/apiError";
 import httpStatus from "http-status";
 import { IGenericResponse, IUser } from "../../../interfaces/common";
 import { UserInstance } from "../../../constant";
-import calculatePagination from '../../../shared/paginationHelper';
+import calculatePagination, { safeSortField } from '../../../shared/paginationHelper';
 import { userFilterableField } from './users.constant';
 import { Prisma } from '@prisma/client';
 import bcrypt from 'bcrypt';
@@ -31,7 +31,7 @@ const getAllUser = async (
     filters: any,
     options: IPaginationOtpions
 ): Promise<IGenericResponse<IUser[]>> => {
-    const { limit, page, skip } = calculatePagination(options);
+    const { limit, page, skip, sortOrder } = calculatePagination(options);
     const { searchTerm, ...filterData } = filters;
 
     const andConditions: Prisma.UserWhereInput[] = [];
@@ -57,17 +57,16 @@ const getAllUser = async (
 
     const whereConditions = andConditions.length > 0 ? { AND: andConditions } : {};
 
-    const result = await prisma.user.findMany({
-        skip,
-        take: limit,
-        where: whereConditions,
-        select: safeUserSelect,
-        orderBy: options.sortBy && options.sortOrder
-            ? { [options.sortBy]: options.sortOrder }
-            : { createdAt: 'desc' },
-    });
-
-    const total = await prisma.user.count({ where: whereConditions });
+    const [result, total] = await Promise.all([
+        prisma.user.findMany({
+            skip,
+            take: limit,
+            where: whereConditions,
+            select: safeUserSelect,
+            orderBy: { [safeSortField(options.sortBy, ['createdAt', 'name', 'email', 'role'])]: sortOrder },
+        }),
+        prisma.user.count({ where: whereConditions }),
+    ]);
 
     return {
         meta: {

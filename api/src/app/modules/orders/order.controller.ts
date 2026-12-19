@@ -6,26 +6,28 @@ import httpStatus from "http-status";
 import { OrdersServices } from "./order.service";
 
 const generateOrder = catchAsync(async (req: Request, res: Response) => {
-    await OrdersServices.generateOrder(req.body);
+    const result = await OrdersServices.generateOrder(req.body);
     sendResponse(res, {
         statusCode: httpStatus.OK,
         message: "Order Initialized Successfully",
-        success: true
-    })
-})
-
-const getAllOder = catchAsync(async (req: Request, res: Response) => {
-    const result = await OrdersServices.orders(req.user);
-    sendResponse<Order[]>(res, {
-        statusCode: httpStatus.OK,
-        message: "Orders Retrive Successfully",
         success: true,
         data: result
     })
 })
 
+const getAllOder = catchAsync(async (req: Request, res: Response) => {
+    const result = await OrdersServices.orders(req.user, req.query);
+    sendResponse<Order[]>(res, {
+        statusCode: httpStatus.OK,
+        message: "Orders Retrive Successfully",
+        success: true,
+        meta: result.meta,
+        data: result.data
+    })
+})
+
 const getOrderByServiceId = catchAsync(async (req: Request, res: Response) => {
-    const result = await OrdersServices.getOrderByService(req.params.serviceId);
+    const result = await OrdersServices.getOrderByService(req.params.serviceId, req.user);
     sendResponse(res, {
         statusCode: httpStatus.OK,
         message: "Orders Retrive Successfully",
@@ -35,7 +37,7 @@ const getOrderByServiceId = catchAsync(async (req: Request, res: Response) => {
 })
 
 const getSingleOrder = catchAsync(async (req: Request, res: Response) => {
-    const result = await OrdersServices.getOrderByService(req.body);
+    const result = await OrdersServices.order(req.params.id, req.user);
     sendResponse<Order>(res, {
         statusCode: httpStatus.OK,
         message: "Order Retrive Successfully",
@@ -45,11 +47,12 @@ const getSingleOrder = catchAsync(async (req: Request, res: Response) => {
 })
 
 const updateOrder = catchAsync(async (req: Request, res: Response) => {
-    const result = await OrdersServices.updateOrder(req.params.id, req.body);
+    const result = await OrdersServices.updateOrder(req.user, req.body);
     sendResponse(res, {
         statusCode: httpStatus.OK,
         message: "Order Updated Successfully",
-        success: true
+        success: true,
+        data: result
     })
 })
 

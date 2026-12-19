@@ -4,7 +4,10 @@ import { UserInstance } from "../../../constant";
 import { IBlogFilters } from "../blog/blog.interface";
 import { IPaginationOtpions } from "../../../interfaces/pagination";
 import { IGenericResponse } from "../../../interfaces/common";
-import calculatePagination from "../../../shared/paginationHelper";
+import { assertOwnerOrStaff, pickFields } from "../../../shared/access";
+import ApiError from "../../errors/apiError";
+import httpStatus from "http-status";
+import calculatePagination, { safeSortField } from "../../../shared/paginationHelper";
 
 const createReview = async (user: any, payload: Reviews): Promise<Reviews> => {
     if (user) {
@@ -20,7 +23,7 @@ const getAllReviews = async (
     filters: IBlogFilters,
     options: IPaginationOtpions
 ): Promise<IGenericResponse<Reviews[]>> => {
-    const { limit, page, skip } = calculatePagination(options);
+    const { limit, page, skip, sortOrder } = calculatePagination(options);
     const { searchTerm, ...filterData } = filters;
 
     const andConditions = [];
@@ -45,22 +48,20 @@ const getAllReviews = async (
     };
     const whereConditions = andConditions.length > 0 ? { AND: andConditions } : {};
 
-    const result = await prisma.reviews.findMany({
-        skip,
-        take: limit,
-        where: whereConditions,
-        include: {
-            user: {
-                select: UserInstance
-            }
-        },
-        orderBy: options.sortBy && options.sortOrder ? {
-            [options.sortBy]: options.sortOrder
-        } : {
-            createdAt: 'desc'
-        }
-    })
-    const total = await prisma.blogs.count({ where: whereConditions });
+    const [result, total] = await Promise.all([
+        prisma.reviews.findMany({
+            skip,
+            take: limit,
+            where: whereConditions,
+            include: {
+                user: {
+                    select: UserInstance
+                }
+            },
+            orderBy: { [safeSortField(options.sortBy, ['createdAt', 'title'])]: sortOrder }
+        }),
+        prisma.reviews.count({ where: whereConditions }),
+    ]);
 
     return {
         meta: {
@@ -72,31 +73,28 @@ const getAllReviews = async (
     }
 }
 
-const getMyReviews = async (user: any): Promise<Reviews[] | null> => {
-    const { id } = user;
-    if (user.role === UserRole.customer) {
-        const result = await prisma.reviews.findMany({
-            where: {
-                userId: id
-            },
+/** A customer's own reviews (staff: all). Paginated (?page, ?limit, default 100), newest first. */
+const getMyReviews = async (user: any, options: { page?: unknown; limit?: unknown } = {}) => {
+    const { page, limit, skip } = calculatePagination({
+        page: options.page as number,
+        limit: (options.limit as number) || 100,
+    });
+    const where = user.role === UserRole.customer ? { userId: user.id } : {};
+    const [data, total] = await Promise.all([
+        prisma.reviews.findMany({
+            where,
+            skip,
+            take: limit,
+            orderBy: { createdAt: 'desc' },
             include: {
                 user: {
                     select: UserInstance
                 }
             }
-        });
-        return result;
-    }
-    else {
-        const result = await prisma.reviews.findMany({
-            include: {
-                user: {
-                    select: UserInstance
-                }
-            }
-        });
-        return result;
-    }
+        }),
+        prisma.reviews.count({ where }),
+    ]);
+    return { meta: { page: page as number, limit: limit as number, total }, data };
 }
 
 const getReview = async (id: string): Promise<Reviews | null> => {
@@ -111,19 +109,27 @@ const getReview = async (id: string): Promise<Reviews | null> => {
     return result;
 }
 
-const deleteReview = async (id: string): Promise<Reviews | null> => {
+const findOwnedReview = async (id: string, user: any) => {
+    const existing = await prisma.reviews.findUnique({ where: { id }, select: { userId: true } });
+    if (!existing) throw new ApiError(httpStatus.NOT_FOUND, 'Review not found');
+    assertOwnerOrStaff(user, existing.userId);
+};
+
+const deleteReview = async (id: string, user?: any): Promise<Reviews | null> => {
+    await findOwnedReview(id, user);
     const result = await prisma.reviews.delete({
         where: { id }
     });
     return result;
 }
 
-const updateReview = async (id: string, payload: Partial<Reviews>): Promise<Reviews | null> => {
+const updateReview = async (id: string, payload: Partial<Reviews>, user?: any): Promise<Reviews | null> => {
+    await findOwnedReview(id, user);
     const result = await prisma.reviews.update({
         where: {
             id: id
         },
-        data: payload
+        data: pickFields(payload, ['title', 'description'])
     })
     return result;
 }

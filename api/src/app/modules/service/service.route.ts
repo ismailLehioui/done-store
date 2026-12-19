@@ -6,7 +6,7 @@ import { AuthUser } from '../../../enums/user';
 
 const router = express.Router();
 
-router.get('/:id', ServicesController.getSingleService);
+router.get('/:id', auth(AuthUser.ADMIN, AuthUser.SUPER_ADMIN, AuthUser.CUSTOMER), ServicesController.getSingleService);
 router.post('/create-service',
     auth(AuthUser.ADMIN, AuthUser.CUSTOMER, AuthUser.SUPER_ADMIN),
     CloudinaryHelper.upload.single('file'),

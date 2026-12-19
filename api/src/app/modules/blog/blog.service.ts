@@ -7,7 +7,7 @@ import httpStatus from "http-status";
 import { UserInstance } from "../../../constant";
 import { IPaginationOtpions } from "../../../interfaces/pagination";
 import { IBlogFilters, blogSearchablFields } from "./blog.interface";
-import calculatePagination from "../../../shared/paginationHelper";
+import calculatePagination, { safeSortField } from "../../../shared/paginationHelper";
 import { IGenericResponse } from "../../../interfaces/common";
 
 const createBlog = async (req: Request): Promise<Blogs> => {
@@ -35,7 +35,7 @@ const getAllBlogs = async (
     filters: IBlogFilters,
     options: IPaginationOtpions
 ): Promise<IGenericResponse<Blogs[]>> => {
-    const { limit, page, skip } = calculatePagination(options);
+    const { limit, page, skip, sortOrder } = calculatePagination(options);
     const { searchTerm, ...filterData } = filters;
 
     const andConditions = [];
@@ -58,22 +58,20 @@ const getAllBlogs = async (
     }
     const whereConditions = andConditions.length > 0 ? { AND: andConditions } : {};
 
-    const result = await prisma.blogs.findMany({
-        skip,
-        take: limit,
-        where: whereConditions,
-        include: {
-            user: {
-                select: UserInstance
-            }
-        },
-        orderBy: options.sortBy && options.sortOrder ? {
-            [options.sortBy]: options.sortOrder
-        } : {
-            createdAt: 'desc'
-        }
-    })
-    const total = await prisma.blogs.count({ where: whereConditions });
+    const [result, total] = await Promise.all([
+        prisma.blogs.findMany({
+            skip,
+            take: limit,
+            where: whereConditions,
+            include: {
+                user: {
+                    select: UserInstance
+                }
+            },
+            orderBy: { [safeSortField(options.sortBy, ['createdAt', 'title'])]: sortOrder }
+        }),
+        prisma.blogs.count({ where: whereConditions }),
+    ]);
 
     return {
         meta: {

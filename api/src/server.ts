@@ -8,6 +8,9 @@ async function bootstrap() {
         console.log(`Server running on port ${config.port}`);
     });
 
+    // Drop requests stuck longer than 60 s (uploads included) instead of Node's 5-minute default.
+    server.requestTimeout = 60_000;
+
     let shuttingDown = false;
 
     /** Stops accepting requests, lets running ones finish, closes the DB pool, then exits. */

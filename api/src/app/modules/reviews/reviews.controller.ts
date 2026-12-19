@@ -38,7 +38,7 @@ const getReview = catchAsync(async (req: Request, res: Response) => {
 })
 
 const updateReview = catchAsync(async (req: Request, res: Response) => {
-    const result = await ReviewService.updateReview(req.params.id, req.body);
+    const result = await ReviewService.updateReview(req.params.id, req.body, req.user);
     sendResponse<Reviews>(res, {
         statusCode: httpStatus.OK,
         message: "Review Updated Successfully",
@@ -48,7 +48,7 @@ const updateReview = catchAsync(async (req: Request, res: Response) => {
 })
 
 const deleteReview = catchAsync(async (req: Request, res: Response) => {
-    await ReviewService.deleteReview(req.params.id);
+    await ReviewService.deleteReview(req.params.id, req.user);
     sendResponse<Reviews>(res, {
         statusCode: httpStatus.OK,
         message: "Review deleted Successfully",
@@ -57,12 +57,13 @@ const deleteReview = catchAsync(async (req: Request, res: Response) => {
 })
 
 const getMyReviews = catchAsync(async (req: Request, res: Response) => {
-    const result = await ReviewService.getMyReviews(req.user);
+    const result = await ReviewService.getMyReviews(req.user, req.query);
     sendResponse<Reviews[]>(res, {
         statusCode: httpStatus.OK,
         message: "Review retrieve Successfully",
         success: true,
-        data: result
+        meta: result.meta,
+        data: result.data
     })
 })
 

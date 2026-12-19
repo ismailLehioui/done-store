@@ -1,18 +1,23 @@
 import { Prisma, Service, ServiceStatus, UserRole } from '@prisma/client';
 import prisma from "../../../shared/prisma";
 import ApiError from "../../errors/apiError";
+import { assertOwnerOrStaff, isStaff, pickFields } from "../../../shared/access";
+
+/** Fields a customer may set on their own repair request (status, payment, technician stay staff-only). */
+const CUSTOMER_SERVICE_FIELDS = ["appointment_date", "deviceType", "issueDescription", "deviceIssue", "img"] as const;
 import httpStatus from "http-status";
 import { CloudinaryHelper } from '../../../helpers/uploadHelper';
 import { Request } from 'express';
 import { UserInstance } from '../../../constant';
 import { IPaginationOtpions } from '../../../interfaces/pagination';
-import calculatePagination from '../../../shared/paginationHelper';
+import calculatePagination, { safeSortField } from '../../../shared/paginationHelper';
 import { serviceSearchTermField } from './service.constant';
 import { IGenericResponse } from '../../../interfaces/common';
 
 const CreateService = async (req: Request): Promise<Service | null> => {
     const user = req.user;
-    const data = JSON.parse(req.body.data);
+    const rawData = JSON.parse(req.body.data);
+    const data: any = isStaff(user) ? rawData : pickFields(rawData, CUSTOMER_SERVICE_FIELDS);
     const file = req.file;
 
     if (file) {
@@ -42,7 +47,7 @@ const getServices = async (
     filters: any,
     options: IPaginationOtpions
 ): Promise<IGenericResponse<Service[]>> => {
-    const { limit, page, skip } = calculatePagination(options);
+    const { limit, page, skip, sortOrder } = calculatePagination(options);
     const { searchTerm, ...filterData } = filters;
     const andConditions = [];
 
@@ -66,7 +71,6 @@ const getServices = async (
     }
     const whereConditions: Prisma.ServiceWhereInput = andConditions.length > 0 ? { AND: andConditions } : {};
     
-    const total = await prisma.service.count({ where: whereConditions });
     if (user.role === UserRole.customer) {
         const result = await prisma.service.findMany({
             where: {
@@ -78,16 +82,17 @@ const getServices = async (
                 }
             }
         })
+        // customers get all their own requests: total = list length (no extra count query)
         return {
             meta: {
-                total,
+                total: result.length,
                 page,
                 limit
             },
             data: result
         };
     } else {
-        const result = await prisma.service.findMany({
+        const [result, total] = await Promise.all([prisma.service.findMany({
             skip,
             take: limit,
             include: {
@@ -96,12 +101,8 @@ const getServices = async (
                 }
             },
             where: whereConditions,
-            orderBy: options.sortBy && options.sortOrder ? {
-                [options.sortBy]: options.sortOrder
-            } : {
-                createdAt: 'desc'
-            }
-        });
+            orderBy: { [safeSortField(options.sortBy, ['createdAt', 'updatedAt', 'status', 'deviceType'])]: sortOrder }
+        }), prisma.service.count({ where: whereConditions })]);
         return {
             meta: {
                 total,
@@ -114,7 +115,7 @@ const getServices = async (
 
 }
 
-const getSingleService = async (id: string): Promise<Service | null> => {
+const getSingleService = async (id: string, user?: any): Promise<Service | null> => {
     const result = await prisma.service.findUnique({
         where: { id },
         include: {
@@ -123,10 +124,14 @@ const getSingleService = async (id: string): Promise<Service | null> => {
             }
         }
     });
+    if (result) assertOwnerOrStaff(user, result.userId);
     return result;
 }
 
-const deleteService = async (id: string): Promise<Service | null> => {
+const deleteService = async (id: string, user?: any): Promise<Service | null> => {
+    const existing = await prisma.service.findUnique({ where: { id }, select: { userId: true } });
+    if (!existing) throw new ApiError(httpStatus.NOT_FOUND, 'Service not found');
+    assertOwnerOrStaff(user, existing.userId);
     const result = await prisma.service.delete({
         where: { id }
     });
@@ -136,7 +141,12 @@ const deleteService = async (id: string): Promise<Service | null> => {
 const updateService = async (req: Request): Promise<Service | null> => {
     const file = req.file;
     const id = req.params.id;
-    const data: Service = JSON.parse(req.body.data);
+    const user = req.user as any;
+    const existing = await prisma.service.findUnique({ where: { id }, select: { userId: true } });
+    if (!existing) throw new ApiError(httpStatus.NOT_FOUND, 'Service not found');
+    assertOwnerOrStaff(user, existing.userId);
+    const rawData = JSON.parse(req.body.data);
+    const data: any = isStaff(user) ? rawData : pickFields(rawData, CUSTOMER_SERVICE_FIELDS);
     if(data.status === ServiceStatus.completed){
         data['isReady'] = true
         data['isFixed'] = true

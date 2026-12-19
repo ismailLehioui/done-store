@@ -30,7 +30,7 @@ const getAllServices = catchAsync(async (req: Request, res: Response) => {
 })
 
 const getSingleService = catchAsync(async (req: Request, res: Response) => {
-    const result = await ServicesService.getSingleService(req.params.id);
+    const result = await ServicesService.getSingleService(req.params.id, req.user);
     sendResponse<Service>(res, {
         statusCode: httpStatus.OK,
         message: "Services Retrive Successfully",
@@ -49,7 +49,7 @@ const updateService = catchAsync(async (req: Request, res: Response) => {
 })
 
 const deleteService = catchAsync(async (req: Request, res: Response) => {
-    await ServicesService.deleteService(req.params.id);
+    await ServicesService.deleteService(req.params.id, req.user);
     sendResponse<Service>(res, {
         statusCode: httpStatus.OK,
         message: "Service deleted Successfully",

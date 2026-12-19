@@ -28,6 +28,7 @@ const PaymentPage = ({ params }: { params: any }) => {
     const PlaceOrder = async (values: any) => {
         message.loading("Creating ...");
         const obj = ({
+            serviceId: id, // the API reads the amount from this invoice, not from the browser
             price: data?.totalAmount,
             name: service?.deviceIssue,
             description: service?.issueDescription,
