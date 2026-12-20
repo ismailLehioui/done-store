@@ -12,7 +12,15 @@ French phone-repair service + product catalogue. Roles: `customer`, `admin`, `su
 ## Token economy (budget is limited)
 - Answer briefly in French. No recaps, no restating the plan, no long explanations unless asked.
 - Read only the files needed; use Grep/Glob to locate code, read with offset/limit instead of whole files. Never read `node_modules`, `.next`, `dist`, lockfiles, or `*.sql` seeds.
-- No broad exploration, no re-reading files just edited. For locating/understanding code across several files, delegate to the `token-saver` agent (Haiku, read-only, short summaries); no other subagents.
+- No broad exploration, no re-reading files just edited.
+
+## Agents (`.claude/agents/`) — use only when the user asks or the task clearly fits
+- `token-saver` (Haiku, read-only): locate/understand code across several files, short summary.
+- `dev` (Sonnet): implement one precise change; smallest diff; updates the doc sheet; returns a commit message.
+- `tester` (Sonnet): write and run tests with the existing helpers; reports real bugs as findings.
+- `perf` (Sonnet, read-only): ranked performance findings with evidence; local measurements only.
+- `security` (Sonnet, read-only): authorization, ownership, input, uploads, XSS, leaks; no attacks on prod.
+- Give each agent a precise brief (what, where, done when); never spawn several for the same files at once.
 - Make the smallest focused change; no unrelated refactors.
 - Run only the smallest relevant check (`npm run lint` in client, `npm test` in api); skip `npm run build` unless asked. Say if a check was skipped.
 
