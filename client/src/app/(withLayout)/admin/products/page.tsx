@@ -337,11 +337,11 @@ export default function AdminProductsPage() {
                     {product.images?.[0] ? (
                         <Image src={product.images[0]} alt="" width={44} height={44} style={{ objectFit: "cover", borderRadius: 8 }} preview={false} />
                     ) : (
-                        <span style={{ display: "inline-block", width: 44, height: 44, borderRadius: 8, background: "#f4f3ef" }} />
+                        <span style={{ display: "inline-block", width: 44, height: 44, borderRadius: 8, background: "var(--color-bg-alt)" }} />
                     )}
                     <span>
                         <strong style={{ display: "block" }}>{name}</strong>
-                        <small style={{ color: "#8a8780" }}>{[product.brand, product.model].filter(Boolean).join(" · ") || product.slug}</small>
+                        <small style={{ color: "var(--color-text-subtle)" }}>{[product.brand, product.model].filter(Boolean).join(" · ") || product.slug}</small>
                     </span>
                 </Space>
             ),
@@ -493,7 +493,7 @@ export default function AdminProductsPage() {
                                 <div className="d-flex flex-wrap align-items-center gap-2 mb-3">
                                     <Input
                                         allowClear
-                                        prefix={<SearchOutlined style={{ color: "#8a8780" }} />}
+                                        prefix={<SearchOutlined style={{ color: "var(--color-text-subtle)" }} />}
                                         placeholder="Rechercher : nom, marque, modèle…"
                                         value={productSearch}
                                         onChange={(event) => withFirstPage(setProductSearch)(event.target.value)}
@@ -543,7 +543,7 @@ export default function AdminProductsPage() {
                                             Réinitialiser
                                         </Button>
                                     )}
-                                    <span className="ms-auto" style={{ color: "#6b685f" }}>
+                                    <span className="ms-auto" style={{ color: "var(--color-text-muted)" }}>
                                         {productResponse?.meta.total ?? 0} produit(s)
                                     </span>
                                     <Button type="primary" icon={<PlusOutlined />} onClick={startCreateProduct} disabled={catalogUnauthorized}>
@@ -698,7 +698,7 @@ export default function AdminProductsPage() {
                                 setNewImages((files) => files.filter((item) => item.uid !== file.uid));
                                 return true;
                             }}
-                            style={{ background: "#fbfaf7" }}
+                            style={{ background: "var(--color-bg)" }}
                         >
                             <p className="ant-upload-drag-icon" style={{ marginBottom: 6 }}><CloudUploadOutlined /></p>
                             <p className="ant-upload-text" style={{ fontSize: 14 }}>Glissez-déposez vos images ici ou cliquez pour choisir</p>

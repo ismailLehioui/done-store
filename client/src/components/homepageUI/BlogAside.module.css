@@ -1,7 +1,7 @@
 .panel {
-    border: 1px solid #e8e5de;
-    border-radius: 14px;
-    background: #fff;
+    border: 1px solid var(--color-border-soft);
+    border-radius: var(--radius-lg);
+    background: var(--color-surface);
     padding: 20px;
 }
 
@@ -12,7 +12,7 @@
 .eyebrow {
     display: block;
     margin-bottom: 5px;
-    color: #947000;
+    color: var(--color-primary-text);
     font-size: 10px;
     font-weight: 750;
     letter-spacing: 0.1em;
@@ -21,7 +21,7 @@
 
 .header h2 {
     margin: 0;
-    color: #191919;
+    color: var(--color-text);
     font-size: 17px;
     font-weight: 750;
 }
@@ -43,15 +43,15 @@
 }
 
 .articleLink:hover strong {
-    color: #806100;
+    color: var(--color-primary-text-strong);
 }
 
 .thumbnail,
 .thumbnailPlaceholder {
     width: 68px;
     height: 68px;
-    border-radius: 8px;
-    background: #f0efec;
+    border-radius: var(--radius-sm);
+    background: var(--color-bg-alt);
 }
 
 .thumbnail {
@@ -61,7 +61,7 @@
 .thumbnailPlaceholder {
     display: grid;
     place-items: center;
-    color: #9a790d;
+    color: var(--color-primary-text);
     font-size: 13px;
     font-weight: 800;
 }
@@ -75,7 +75,7 @@
 .articleInfo strong {
     display: -webkit-box;
     overflow: hidden;
-    color: #292822;
+    color: var(--color-text);
     font-size: 12px;
     font-weight: 700;
     line-height: 1.45;
@@ -85,13 +85,13 @@
 }
 
 .articleInfo time {
-    color: #77746c;
+    color: var(--color-text-muted);
     font-size: 10px;
 }
 
 .message {
     margin: 0;
-    color: #77746c;
+    color: var(--color-text-muted);
     font-size: 13px;
 }
 
@@ -105,7 +105,7 @@
 .skeleton > span {
     width: 68px;
     height: 68px;
-    border-radius: 8px;
+    border-radius: var(--radius-sm);
 }
 
 .skeleton > div {
@@ -115,12 +115,12 @@
 
 .skeleton > div span {
     height: 10px;
-    border-radius: 8px;
+    border-radius: var(--radius-sm);
 }
 
 .skeleton > span,
 .skeleton > div span {
-    background: linear-gradient(90deg, #eee 25%, #f6f6f6 50%, #eee 75%);
+    background: linear-gradient(90deg, var(--color-divider) 25%, var(--color-bg) 50%, var(--color-divider) 75%);
     background-size: 200% 100%;
     animation: shimmer 1.4s infinite linear;
 }

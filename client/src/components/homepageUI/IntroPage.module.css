@@ -1,6 +1,6 @@
 .section {
     padding: 64px 0;
-    background: #f8f7f4;
+    background: var(--color-bg);
 }
 
 .container {
@@ -16,8 +16,8 @@
     position: relative;
     min-height: 430px;
     overflow: hidden;
-    border-radius: 14px;
-    background: #e8e4d8;
+    border-radius: var(--radius-lg);
+    background: var(--color-border-soft);
 }
 
 .image {
@@ -30,7 +30,7 @@
 }
 
 .eyebrow {
-    color: #8d6e00;
+    color: var(--color-primary-text);
     font-size: 0.8rem;
     font-weight: 700;
     letter-spacing: 0.15em;
@@ -39,19 +39,19 @@
 
 .content h2 {
     margin: 0.65rem 0 1rem;
-    color: #171717;
+    color: var(--color-text);
     font-size: clamp(2.1rem, 4vw, 3.25rem);
     font-weight: 700;
     line-height: 1.08;
 }
 
 .content h2 span {
-    color: #8d6e00;
+    color: var(--color-primary-text);
 }
 
 .description {
     margin: 0;
-    color: #5d5d5d;
+    color: var(--color-text-muted);
     font-size: 1.05rem;
     line-height: 1.75;
 }
@@ -68,25 +68,25 @@
     display: flex;
     align-items: center;
     gap: 0.7rem;
-    color: #292929;
+    color: var(--color-text);
     font-weight: 700;
 }
 
 .highlights li svg {
     flex: 0 0 auto;
-    color: #a88400;
+    color: var(--color-primary-text);
 }
 
 .aboutLink {
     display: inline-flex;
     align-items: center;
     gap: 0.65rem;
-    color: #171717;
+    color: var(--color-text);
     font-weight: 700;
 }
 
 .aboutLink:hover {
-    color: #8d6e00;
+    color: var(--color-primary-text);
 }
 
 @media (max-width: 800px) {

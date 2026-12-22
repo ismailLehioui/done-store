@@ -1,6 +1,6 @@
 .section {
     padding: 44px 0 52px;
-    background: #f8f7f4;
+    background: var(--color-bg);
 }
 
 .container {
@@ -18,7 +18,7 @@
 .eyebrow {
     display: block;
     margin-bottom: 6px;
-    color: #947000;
+    color: var(--color-primary-text);
     font-size: 11px;
     font-weight: 750;
     letter-spacing: 0.1em;
@@ -27,7 +27,7 @@
 
 .heading h2 {
     margin: 0;
-    color: #171717;
+    color: var(--color-text);
     font-size: clamp(23px, 2.5vw, 30px);
     font-weight: 800;
 }
@@ -37,13 +37,13 @@
     flex: 0 0 auto;
     align-items: center;
     gap: 8px;
-    color: #705500;
+    color: var(--color-primary-text-strong);
     font-size: 13px;
     font-weight: 700;
 }
 
 .allProducts:hover {
-    color: #171717;
+    color: var(--color-text);
 }
 
 .productGrid {
@@ -58,14 +58,14 @@
     display: flex;
     flex-direction: column;
     min-width: 0;
-    color: #171717;
+    color: var(--color-text);
 }
 
 .productMedia {
     position: relative;
     overflow: hidden;
-    border-radius: 14px;
-    background: #fff;
+    border-radius: var(--radius-lg);
+    background: var(--color-surface);
 }
 
 .productImage {
@@ -84,8 +84,8 @@
     width: 100%;
     height: 100%;
     place-items: center;
-    background: #f6f6f4;
-    color: #c4c1b9;
+    background: var(--color-bg);
+    color: var(--color-border-neutral);
     font-size: 34px;
 }
 
@@ -101,17 +101,17 @@
 
 .discountBadge,
 .condition {
-    border-radius: 999px;
-    background: #fff;
+    border-radius: var(--radius-pill);
+    background: var(--color-surface);
     padding: 4px 11px;
-    color: #171717;
+    color: var(--color-text);
     font-size: 13px;
     font-weight: 400;
-    box-shadow: 0 1px 6px rgb(0 0 0 / 10%);
+    box-shadow: var(--shadow-sm);
 }
 
 .discountBadge {
-    color: #d6332a;
+    color: var(--color-error);
 }
 
 .favoriteButton,
@@ -123,10 +123,10 @@
     width: 40px;
     height: 40px;
     place-items: center;
-    border: 1px solid #e6e4df;
+    border: 1px solid var(--color-border);
     border-radius: 50%;
-    background: #fff;
-    color: #171717;
+    background: var(--color-surface);
+    color: var(--color-text);
     font-size: 17px;
     cursor: pointer;
     transition: opacity 160ms ease, background 160ms ease, border-color 160ms ease;
@@ -142,12 +142,12 @@
 
 .favoriteButton:hover,
 .cartButton:hover:not(:disabled) {
-    border-color: #ffc400;
-    background: #ffc400;
+    border-color: var(--color-primary);
+    background: var(--color-primary);
 }
 
 .favoriteActive {
-    color: #d6332a;
+    color: var(--color-error);
 }
 
 .cartButton:disabled {
@@ -190,7 +190,7 @@
     display: -webkit-box;
     overflow: hidden;
     margin: 0 0 6px;
-    color: #171717;
+    color: var(--color-text);
     font-size: 16px;
     font-weight: 400;
     line-height: 1.45;
@@ -206,44 +206,44 @@
 }
 
 .price {
-    color: #171717;
+    color: var(--color-text);
     font-size: 15px;
     font-weight: 400;
 }
 
 .oldPrice {
-    color: #8a8780;
+    color: var(--color-text-subtle);
     font-size: 14px;
     font-weight: 400;
 }
 
 .stockNote {
     margin-top: 4px;
-    color: #8a8780;
+    color: var(--color-text-subtle);
     font-size: 13px;
     font-weight: 400;
 }
 
 .emptyState {
     margin: 0;
-    border: 1px solid #e8e5de;
-    border-radius: 10px;
-    background: #fff;
+    border: 1px solid var(--color-border-soft);
+    border-radius: var(--radius-md);
+    background: var(--color-surface);
     padding: 20px;
-    color: #686868;
+    color: var(--color-text-muted);
     text-align: center;
 }
 
 .skeletonCard {
     overflow: hidden;
-    border: 1px solid #e8e5de;
+    border: 1px solid var(--color-border-soft);
     border-radius: 12px;
-    background: #fff;
+    background: var(--color-surface);
 }
 
 .skeletonImage {
     aspect-ratio: 4 / 3;
-    background: linear-gradient(90deg, #eee 25%, #f6f6f6 50%, #eee 75%);
+    background: linear-gradient(90deg, var(--color-divider) 25%, var(--color-bg) 50%, var(--color-divider) 75%);
     background-size: 200% 100%;
     animation: shimmer 1.4s infinite linear;
 }
@@ -256,8 +256,8 @@
 
 .skeletonBody span {
     height: 12px;
-    border-radius: 8px;
-    background: linear-gradient(90deg, #eee 25%, #f6f6f6 50%, #eee 75%);
+    border-radius: var(--radius-sm);
+    background: linear-gradient(90deg, var(--color-divider) 25%, var(--color-bg) 50%, var(--color-divider) 75%);
     background-size: 200% 100%;
     animation: shimmer 1.4s infinite linear;
 }
@@ -311,7 +311,7 @@
 
 /* favourites + cart actions on product cards */
 .sectionAlt {
-    background: #fff;
+    background: var(--color-surface);
 }
 
 @media (max-width: 900px) {

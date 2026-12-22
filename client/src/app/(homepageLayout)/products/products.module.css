@@ -1,6 +1,6 @@
 .page {
     min-height: 60vh;
-    background: #f7f7f5;
+    background: var(--color-bg);
 }
 
 .catalogue {
@@ -10,7 +10,7 @@
 
 .catalogueTitle {
     margin: 0 0 18px;
-    color: #171717;
+    color: var(--color-text);
     font-size: 25px;
     font-weight: 800;
 }
@@ -25,9 +25,9 @@
 .filterPanel {
     display: flex;
     flex-direction: column;
-    border: 1px solid #e9e9e6;
-    border-radius: 14px;
-    background: #fff;
+    border: 1px solid var(--color-divider);
+    border-radius: var(--radius-lg);
+    background: var(--color-surface);
     padding: 20px;
     box-shadow: 0 8px 26px rgba(17, 17, 17, 0.04);
 }
@@ -55,7 +55,7 @@
     }
 
     .filterBlock h3 {
-        color: #8a8780 !important;
+        color: var(--color-text-subtle) !important;
         font-size: 12px !important;
         font-weight: 600 !important;
         letter-spacing: 0.06em;
@@ -66,7 +66,7 @@
         min-width: 0 !important;
         border: 0 !important;
         padding: 0 !important;
-        color: #a19e96 !important;
+        color: var(--color-text-subtle) !important;
     }
 
     .optionList .optionActive {
@@ -75,14 +75,14 @@
     }
 
     .optionList .optionActive span:first-child {
-        border-bottom: 2px solid #ffc400;
+        border-bottom: 2px solid var(--color-primary);
     }
 }
 
 .filterBlock {
     padding-bottom: 14px;
     margin-bottom: 14px;
-    border-bottom: 1px solid #efede6;
+    border-bottom: 1px solid var(--color-border-subtle);
 }
 
 .filterBlock:last-child {
@@ -93,7 +93,7 @@
 
 .filterBlock h3 {
     margin: 0 0 8px;
-    color: #1d1d1d;
+    color: var(--color-text);
     font-size: 15px;
     font-weight: 700;
 }
@@ -114,7 +114,7 @@
     border-radius: 7px;
     background: none;
     padding: 5px 8px;
-    color: #4a4740;
+    color: var(--color-text-secondary);
     font-size: 14px;
     text-align: left;
     cursor: pointer;
@@ -122,21 +122,21 @@
 }
 
 .optionList button:hover {
-    background: #f6f5f1;
+    background: var(--color-footer-bg);
 }
 
 .optionList .optionActive {
-    background: #fff6d6;
-    color: #171717;
+    background: var(--color-primary-soft);
+    color: var(--color-text);
     font-weight: 700;
 }
 
 .optionCount {
     min-width: 32px;
-    border: 1px solid #e4e0d7;
-    border-radius: 999px;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-pill);
     padding: 1px 8px;
-    color: #6b685f;
+    color: var(--color-text-muted);
     font-size: 12px;
     font-weight: 500;
     text-align: center;
@@ -144,7 +144,7 @@
 
 .optionHint {
     padding: 7px 8px;
-    color: #8a8780;
+    color: var(--color-text-subtle);
     font-size: 13px;
 }
 
@@ -155,19 +155,19 @@
 }
 
 .chips button {
-    border: 1px solid #e4e0d7;
-    border-radius: 999px;
-    background: #fff;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-pill);
+    background: var(--color-surface);
     padding: 5px 12px;
-    color: #4a4740;
+    color: var(--color-text-secondary);
     font-size: 13px;
     cursor: pointer;
 }
 
 .chips .chipActive {
-    border-color: #171717;
-    background: #171717;
-    color: #fff;
+    border-color: var(--color-text);
+    background: var(--color-text);
+    color: var(--color-on-dark);
 }
 
 .filterHeading {
@@ -184,13 +184,13 @@
 }
 
 .filterHeading :global(.anticon) {
-    color: #a98200;
+    color: var(--color-primary-text);
     font-size: 17px;
 }
 
 .filterHeading h2 {
     margin: 0;
-    color: #191919;
+    color: var(--color-text);
     font-size: 17px;
     font-weight: 700;
 }
@@ -207,7 +207,7 @@
 .resetLink {
     border: 0;
     background: transparent;
-    color: #806100;
+    color: var(--color-primary-text-strong);
     cursor: pointer;
     font-size: 12px;
     font-weight: 600;
@@ -219,17 +219,17 @@
 
 .priceInput :global(.ant-input-number) {
     min-height: 42px;
-    border-color: #e2e2e2 !important;
+    border-color: var(--color-border-neutral) !important;
     border-radius: 8px !important;
     box-shadow: none !important;
 }
 
 .priceInput:hover :global(.ant-input-number) {
-    border-color: #d7b43a !important;
+    border-color: var(--color-primary-border) !important;
 }
 
 .priceInput :global(.ant-input-number-focused) {
-    border-color: #c99b00 !important;
+    border-color: var(--color-warning) !important;
     box-shadow: 0 0 0 2px rgba(255, 196, 0, 0.12) !important;
 }
 
@@ -237,7 +237,7 @@
     display: flex;
     align-items: center;
     gap: 8px;
-    color: #999;
+    color: var(--color-text-subtle);
 }
 
 .priceInput {
@@ -259,9 +259,9 @@
     justify-content: space-between;
     gap: 16px;
     margin-bottom: 16px;
-    border: 1px solid #e9e9e6;
+    border: 1px solid var(--color-divider);
     border-radius: 12px;
-    background: #fff;
+    background: var(--color-surface);
     padding: 8px 14px;
 }
 
@@ -269,12 +269,12 @@
     display: flex;
     align-items: baseline;
     gap: 6px;
-    color: #777;
+    color: var(--color-text-subtle);
     font-size: 13px;
 }
 
 .resultsCount strong {
-    color: #171717;
+    color: var(--color-text);
     font-size: 17px;
 }
 
@@ -282,7 +282,7 @@
     display: flex;
     align-items: center;
     gap: 10px;
-    color: #777;
+    color: var(--color-text-subtle);
     font-size: 12px;
 }
 
@@ -292,7 +292,7 @@
 
 .sortControl :global(.ant-select-selector) {
     border-color: transparent !important;
-    background: #f7f7f5 !important;
+    background: var(--color-bg) !important;
     font-weight: 600;
 }
 
@@ -314,15 +314,15 @@
     align-items: center;
     justify-content: center;
     flex-direction: column;
-    border: 1px dashed #dedbd0;
-    border-radius: 14px;
-    background: #fff;
+    border: 1px dashed var(--color-border);
+    border-radius: var(--radius-lg);
+    background: var(--color-surface);
     padding: 32px 18px;
 }
 
 .emptyState :global(.ant-empty-description) {
     max-width: 360px;
-    color: #6f6f6f;
+    color: var(--color-text-muted);
     line-height: 1.6;
 }
 
@@ -342,42 +342,42 @@
     align-items: center;
     justify-content: center;
     gap: 8px;
-    border: 1px solid #dfcf8a;
-    border-radius: 8px;
-    background: #fff;
+    border: 1px solid var(--color-primary-light);
+    border-radius: var(--radius-sm);
+    background: var(--color-surface);
     padding: 0 13px;
-    color: #654d00;
+    color: var(--color-primary-text-strong);
     cursor: pointer;
     font-size: 13px;
     font-weight: 700;
 }
 
 .emptyContact {
-    border-color: #ffc400;
-    background: #ffc400;
-    color: #111;
+    border-color: var(--color-primary);
+    background: var(--color-primary);
+    color: var(--color-text-strong);
 }
 
 .emptyReset:hover {
-    border-color: #c99b00;
-    color: #111;
+    border-color: var(--color-warning);
+    color: var(--color-text-strong);
 }
 
 .emptyContact:hover {
-    background: #ffd84d;
-    color: #111;
+    background: var(--color-primary-hover);
+    color: var(--color-text-strong);
 }
 
 .skeletonCard {
     overflow: hidden;
-    border: 1px solid #e9e9e6;
+    border: 1px solid var(--color-divider);
     border-radius: 13px;
-    background: #fff;
+    background: var(--color-surface);
 }
 
 .skeletonImage {
     height: 210px;
-    background: linear-gradient(90deg, #eee 25%, #f6f6f6 50%, #eee 75%);
+    background: linear-gradient(90deg, var(--color-divider) 25%, var(--color-bg) 50%, var(--color-divider) 75%);
     background-size: 200% 100%;
     animation: shimmer 1.4s infinite linear;
 }
@@ -393,8 +393,8 @@
 .skeletonLineShort,
 .skeletonPrice {
     height: 13px;
-    border-radius: 8px;
-    background: linear-gradient(90deg, #eee 25%, #f6f6f6 50%, #eee 75%);
+    border-radius: var(--radius-sm);
+    background: linear-gradient(90deg, var(--color-divider) 25%, var(--color-bg) 50%, var(--color-divider) 75%);
     background-size: 200% 100%;
     animation: shimmer 1.4s infinite linear;
 }
@@ -442,11 +442,11 @@
         min-height: 34px;
         align-items: center;
         justify-content: center;
-        border: 1px solid #e2dcc8;
+        border: 1px solid var(--color-border);
         border-radius: 7px;
-        background: #fff;
+        background: var(--color-surface);
         padding: 0 11px;
-        color: #51461f;
+        color: var(--color-primary-text-strong);
         cursor: pointer;
         font-size: 12px;
         font-weight: 650;

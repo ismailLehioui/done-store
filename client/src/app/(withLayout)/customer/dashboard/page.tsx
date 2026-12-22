@@ -60,7 +60,7 @@ const DashboarPage = () => {
             </div>
 
             <div className="col-md-4">
-              <div className="card shadow text-white text-center border-0" style={{ background: '#c1121f' }}>
+              <div className="card shadow text-white text-center border-0" style={{ background: 'var(--color-error)' }}>
                 <div className="card-header border-0">
                   Is Paid
                 </div>

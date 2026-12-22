@@ -2,8 +2,8 @@
   position: sticky;
   top: 0;
   z-index: 20;
-  border-bottom: 1px solid #ece8de;
-  background: rgba(255, 255, 255, 0.97);
+  border-bottom: 1px solid var(--color-border-soft);
+  background: var(--color-header-bg);
   box-shadow: 0 4px 18px rgba(32, 29, 21, 0.06);
   backdrop-filter: blur(14px);
   transition: transform 220ms ease, box-shadow 220ms ease;
@@ -17,7 +17,7 @@
   gap: 4px;
   padding-right: 12px;
   margin-right: 4px;
-  border-right: 1px solid #ece8de;
+  border-right: 1px solid var(--color-border-soft);
 }
 
 .shopIcon {
@@ -29,14 +29,14 @@
   border: 0;
   border-radius: 50%;
   background: transparent;
-  color: #1d1d1d;
+  color: var(--color-text);
   font-size: 20px;
   cursor: pointer;
   transition: background 160ms ease;
 }
 
 .shopIcon:hover {
-  background: #f4f3ef;
+  background: var(--color-bg-alt);
 }
 
 .shopBadge {
@@ -47,10 +47,10 @@
   min-width: 18px;
   height: 18px;
   place-items: center;
-  border-radius: 999px;
-  background: #ffc400;
+  border-radius: var(--radius-pill);
+  background: var(--color-primary);
   padding: 0 4px;
-  color: #171717;
+  color: var(--color-text);
   font-size: 11px;
   font-weight: 800;
   line-height: 1;
@@ -72,7 +72,7 @@
   display: inline-flex;
   flex: 0 0 auto;
   align-items: center;
-  border-radius: 8px;
+  border-radius: var(--radius-sm);
 }
 
 .logo {
@@ -115,24 +115,24 @@
 .searchInput {
   width: 100%;
   height: 40px;
-  border: 1px solid #e4e0d7;
+  border: 1px solid var(--color-border);
   border-radius: 9px;
   outline: none;
-  background: #fff;
+  background: var(--color-surface);
   padding: 0 42px 0 12px;
-  color: #302e28;
+  color: var(--color-text-secondary);
   font: inherit;
   font-size: 12px;
   transition: border-color 160ms ease, box-shadow 160ms ease;
 }
 
 .searchInput:focus {
-  border-color: #c99b00;
+  border-color: var(--color-warning);
   box-shadow: 0 0 0 2px rgba(255, 196, 0, 0.14);
 }
 
 .searchInput::placeholder {
-  color: #89867f;
+  color: var(--color-text-subtle);
 }
 
 .searchButton {
@@ -144,15 +144,15 @@
   place-items: center;
   border: 0;
   border-radius: 7px;
-  background: #ffc400;
-  color: #171717;
+  background: var(--color-primary);
+  color: var(--color-text);
   cursor: pointer;
   font-size: 14px;
   transition: background-color 160ms ease;
 }
 
 .searchButton:hover {
-  background: #ffd84d;
+  background: var(--color-primary-hover);
 }
 
 .links {
@@ -172,7 +172,7 @@
   justify-content: center;
   gap: 7px;
   padding: 0 11px;
-  color: #46433d;
+  color: var(--color-text-secondary);
   font-size: 13px;
   font-weight: 650;
   white-space: nowrap;
@@ -186,7 +186,7 @@
   left: 11px;
   height: 2px;
   border-radius: 2px;
-  background: #d7a900;
+  background: var(--color-primary-active);
   content: "";
   opacity: 0;
   transform: scaleX(0.55);
@@ -194,12 +194,12 @@
 }
 
 .navLink:hover {
-  color: #181818;
+  color: var(--color-text);
 }
 
 .navLinkActive,
 .navLinkActive:hover {
-  color: #181818;
+  color: var(--color-text);
   font-weight: 750;
 }
 
@@ -228,9 +228,9 @@
   grid-template-columns: 230px 1fr;
   gap: 18px;
   margin-top: 8px;
-  border: 1px solid #ece8de;
-  border-radius: 18px;
-  background: #fff;
+  border: 1px solid var(--color-border-soft);
+  border-radius: var(--radius-xl);
+  background: var(--color-surface);
   padding: 16px;
   box-shadow: 0 24px 50px -24px rgb(32 29 21 / 35%);
   animation: megaIn 180ms ease;
@@ -255,10 +255,10 @@
   flex-direction: column;
   align-items: flex-start;
   gap: 4px;
-  border-radius: 14px;
-  background: linear-gradient(150deg, #fff8e1 0%, #ffe9a8 100%);
+  border-radius: var(--radius-lg);
+  background: linear-gradient(150deg, var(--color-primary-softer) 0%, var(--color-primary-light) 100%);
   padding: 18px;
-  color: #171717;
+  color: var(--color-text);
 }
 
 .megaFeatureIcon {
@@ -268,7 +268,7 @@
   margin-bottom: 10px;
   place-items: center;
   border-radius: 12px;
-  background: #ffc400;
+  background: var(--color-primary);
   font-size: 18px;
 }
 
@@ -278,7 +278,7 @@
 }
 
 .megaFeature small {
-  color: #6b685f;
+  color: var(--color-text-muted);
   font-size: 12px;
 }
 
@@ -304,15 +304,15 @@
   display: flex;
   align-items: center;
   gap: 12px;
-  border: 1px solid #f6d3cf;
+  border: 1px solid var(--color-error-border);
   border-radius: 12px;
-  background: #fff5f4;
+  background: var(--color-error-soft);
   padding: 12px 14px;
-  color: #171717;
+  color: var(--color-text);
 }
 
 .megaPromo > :global(.anticon) {
-  color: #d6332a;
+  color: var(--color-error);
   font-size: 20px;
 }
 
@@ -326,17 +326,17 @@
 }
 
 .megaPromo small {
-  color: #6b685f;
+  color: var(--color-text-muted);
   font-size: 12px;
 }
 
 .megaPromo:hover {
-  border-color: #d6332a;
+  border-color: var(--color-error);
 }
 
 .megaHeading {
   margin: 4px 6px 10px;
-  color: #8a8780;
+  color: var(--color-text-subtle);
   font-size: 11px;
   font-weight: 700;
   letter-spacing: 0.12em;
@@ -358,13 +358,13 @@
   gap: 12px;
   border-radius: 12px;
   padding: 8px;
-  color: #171717;
+  color: var(--color-text);
   transition: background-color 150ms ease;
 }
 
 .megaCategory:hover {
-  background: #f8f7f4;
-  color: #171717;
+  background: var(--color-bg);
+  color: var(--color-text);
 }
 
 .megaThumb {
@@ -376,8 +376,8 @@
   place-items: center;
   overflow: hidden;
   border-radius: 12px;
-  background: #f4f3ef;
-  color: #b38900;
+  background: var(--color-bg-alt);
+  color: var(--color-warning);
   font-size: 20px;
 }
 
@@ -405,7 +405,7 @@
 }
 
 .megaCategoryText small {
-  color: #8a8780;
+  color: var(--color-text-subtle);
   font-size: 12px;
 }
 
@@ -418,7 +418,7 @@
 }
 
 .categoryToggle:global(.ant-dropdown-open) {
-  color: #181818;
+  color: var(--color-text);
 }
 
 .categoryToggle:global(.ant-dropdown-open)::after {
@@ -429,8 +429,8 @@
 .categoryDropdown:global(.ant-dropdown) :global(.ant-dropdown-menu) {
   width: 272px;
   padding: 8px;
-  border: 1px solid #eee9dc;
-  border-radius: 14px;
+  border: 1px solid var(--color-border-soft);
+  border-radius: var(--radius-lg);
   box-shadow: 0 3px 12px rgba(25, 27, 31, 0.1);
 }
 
@@ -452,7 +452,7 @@
 }
 
 .categoryMenuHeading {
-  color: #77736a;
+  color: var(--color-text-muted);
   font-size: 10px;
   font-weight: 750;
   letter-spacing: 0.08em;
@@ -464,7 +464,7 @@
   display: flex;
   width: 100%;
   align-items: center;
-  color: #302e28;
+  color: var(--color-text-secondary);
   text-decoration: none;
   transition: background-color 160ms ease, color 160ms ease;
 }
@@ -473,13 +473,13 @@
   min-height: 58px;
   gap: 11px;
   padding: 8px 10px;
-  border-radius: 10px;
-  background: #fff8df;
+  border-radius: var(--radius-md);
+  background: var(--color-primary-soft);
 }
 
 .allProductsLink:hover {
-  color: #302e28;
-  background: #fff1bd;
+  color: var(--color-text-secondary);
+  background: var(--color-primary-light);
 }
 
 .allProductsIcon {
@@ -492,8 +492,8 @@
 .allProductsIcon {
   width: 36px;
   height: 36px;
-  color: #29261e;
-  background: #ffc400;
+  color: var(--color-text);
+  background: var(--color-primary);
   font-size: 16px;
 }
 
@@ -508,7 +508,7 @@
 }
 
 .allProductsText small {
-  color: #77736a;
+  color: var(--color-text-muted);
   font-size: 10px;
 }
 
@@ -522,26 +522,26 @@
 }
 
 .categoryMenuLink:hover {
-  color: #4a3b08;
-  background: #fff8df;
+  color: var(--color-primary-text-strong);
+  background: var(--color-primary-soft);
 }
 
 .categoryMenuArrow {
   margin-left: auto;
-  color: #a49f91;
+  color: var(--color-text-subtle);
   font-size: 10px;
   transition: color 160ms ease, transform 160ms ease;
 }
 
 .allProductsLink:hover .categoryMenuArrow,
 .categoryMenuLink:hover .categoryMenuArrow {
-  color: #705500;
+  color: var(--color-primary-text-strong);
   transform: translateX(2px);
 }
 
 .allProductsLink:focus-visible,
 .categoryMenuLink:focus-visible {
-  outline: 2px solid #d5a500;
+  outline: 2px solid var(--color-primary-active);
   outline-offset: -2px;
 }
 
@@ -561,7 +561,7 @@
   justify-content: center;
   padding: 0 13px;
   border: 1px solid transparent;
-  border-radius: 8px;
+  border-radius: var(--radius-sm);
   font-size: 12px;
   font-weight: 700;
   white-space: nowrap;
@@ -569,29 +569,29 @@
 }
 
 .loginLink {
-  border-color: #e4e0d7;
-  color: #36332c;
-  background: #fff;
+  border-color: var(--color-border);
+  color: var(--color-text-secondary);
+  background: var(--color-surface);
 }
 
 .loginLink:hover {
-  border-color: #d6c27b;
-  color: #705500;
-  background: #fffdf7;
+  border-color: var(--color-primary-border);
+  color: var(--color-primary-text-strong);
+  background: var(--color-bg);
 }
 
 .signupLink,
 .dashboardLink {
-  border-color: #f0bd00;
-  color: #171717;
-  background: #ffc400;
+  border-color: var(--color-primary);
+  color: var(--color-text);
+  background: var(--color-primary);
 }
 
 .signupLink:hover,
 .dashboardLink:hover {
-  border-color: #e3ad00;
-  color: #171717;
-  background: #ffd84d;
+  border-color: var(--color-primary-active);
+  color: var(--color-text);
+  background: var(--color-primary-hover);
 }
 
 .profileButton {
@@ -601,22 +601,22 @@
   align-items: center;
   justify-content: center;
   gap: 4px;
-  border: 1px solid #e4e0d7;
+  border: 1px solid var(--color-border);
   border-radius: 50%;
-  background: #fff;
+  background: var(--color-surface);
   cursor: pointer;
   transition: border-color 160ms ease, background-color 160ms ease;
 }
 
 .profileButton:hover {
-  border-color: #d6c27b;
-  background: #fffdf7;
+  border-color: var(--color-primary-border);
+  background: var(--color-bg);
 }
 
 .profileImage {
   width: 29px;
   height: 29px;
-  border: 1px solid #e8d27a;
+  border: 1px solid var(--color-primary-border);
   border-radius: 50%;
   object-fit: cover;
 }
@@ -625,15 +625,15 @@
   width: 7px;
   height: 7px;
   margin-top: -4px;
-  border-right: 1.5px solid #52504a;
-  border-bottom: 1.5px solid #52504a;
+  border-right: 1.5px solid var(--color-text-secondary);
+  border-bottom: 1.5px solid var(--color-text-secondary);
   transform: rotate(45deg);
 }
 
 .logoutButton {
   border: 0;
   background: transparent;
-  color: #cf1322;
+  color: var(--color-error);
   cursor: pointer;
   font: inherit;
 }
@@ -650,7 +650,7 @@
 .menuToggle:focus-visible,
 .brand:focus-visible,
 .searchButton:focus-visible {
-  outline: 3px solid #d5a500;
+  outline: 3px solid var(--color-primary-active);
   outline-offset: 3px;
 }
 
@@ -668,9 +668,9 @@
     align-items: center;
     justify-content: center;
     gap: 5px;
-    border: 1px solid #e5dfcd;
-    border-radius: 10px;
-    background: #fff;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    background: var(--color-surface);
     cursor: pointer;
   }
 
@@ -678,7 +678,7 @@
     width: 19px;
     height: 2px;
     border-radius: 2px;
-    background: #6f5700;
+    background: var(--color-primary-text-strong);
     transition: transform 160ms ease, opacity 160ms ease;
   }
 
@@ -705,9 +705,9 @@
     max-height: calc(100vh - 100px);
     overflow-y: auto;
     padding: 14px;
-    border: 1px solid #ebe6da;
-    border-radius: 14px;
-    background: #fff;
+    border: 1px solid var(--color-border-soft);
+    border-radius: var(--radius-lg);
+    background: var(--color-surface);
     box-shadow: 0 18px 38px rgba(20, 20, 20, 0.16);
   }
 
@@ -741,8 +741,8 @@
     min-height: 44px;
     justify-content: flex-start;
     padding: 0 13px;
-    border-radius: 8px;
-    color: #36342e;
+    border-radius: var(--radius-sm);
+    color: var(--color-text-secondary);
   }
 
   .navLink::after {
@@ -758,21 +758,21 @@
   .navLinkActive,
   .navLinkActive:hover,
   .categoryToggle:global(.ant-dropdown-open) {
-    color: #171717;
-    background: #fff8df;
+    color: var(--color-text);
+    background: var(--color-primary-soft);
   }
 
   .categoryToggle {
     min-height: 44px;
     justify-content: flex-start;
     padding: 0 13px;
-    border-radius: 8px;
+    border-radius: var(--radius-sm);
   }
 
   .actions {
     flex-wrap: wrap;
     padding-top: 10px;
-    border-top: 1px solid #efede6;
+    border-top: 1px solid var(--color-border-subtle);
   }
 }
 
@@ -837,15 +837,15 @@
   .searchInput {
     height: 40px;
     border: 1px solid transparent;
-    border-radius: 999px;
-    background: #f4f3ef;
+    border-radius: var(--radius-pill);
+    background: var(--color-bg-alt);
     padding: 0 44px 0 14px;
     font-size: 14px;
   }
 
   .searchInput:focus {
-    border-color: #e3c25a;
-    background: #fff;
+    border-color: var(--color-primary-border);
+    background: var(--color-surface);
   }
 
   .searchButton {
@@ -870,9 +870,9 @@
     flex: 0 0 auto;
     width: 40px;
     height: 40px;
-    border-color: #eee9da;
+    border-color: var(--color-border-soft);
     border-radius: 12px;
-    background: #fffaf0;
+    background: var(--color-primary-softer);
   }
 }
 

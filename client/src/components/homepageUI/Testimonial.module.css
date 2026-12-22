@@ -1,6 +1,6 @@
 .section {
     padding: 64px 0;
-    background: #f8f7f4;
+    background: var(--color-bg);
 }
 
 .container {
@@ -16,7 +16,7 @@
 .eyebrow {
     display: inline-block;
     margin-bottom: 10px;
-    color: #a67e00;
+    color: var(--color-primary-text);
     font-size: 12px;
     font-weight: 700;
     letter-spacing: 0.15em;
@@ -25,7 +25,7 @@
 
 .title {
     margin: 0;
-    color: #161616;
+    color: var(--color-text);
     font-size: clamp(28px, 3vw, 38px);
     font-weight: 800;
     line-height: 1.15;
@@ -33,7 +33,7 @@
 
 .description {
     margin: 12px 0 0;
-    color: #6b6b6b;
+    color: var(--color-text-muted);
     font-size: 16px;
     line-height: 1.65;
 }
@@ -53,9 +53,9 @@
     min-height: 240px;
     flex-direction: column;
     overflow: hidden;
-    border: 1px solid #ece8dc;
-    border-radius: 14px;
-    background: #fff;
+    border: 1px solid var(--color-border-soft);
+    border-radius: var(--radius-lg);
+    background: var(--color-surface);
     padding: 26px;
     box-shadow: 0 14px 34px -22px rgb(32 29 21 / 35%);
 }
@@ -74,7 +74,7 @@
 .reviewTopic {
     z-index: 1;
     align-self: flex-start;
-    color: #947000;
+    color: var(--color-primary-text);
     font-size: 11px;
     font-weight: 700;
     letter-spacing: 0.08em;
@@ -85,7 +85,7 @@
     display: -webkit-box;
     overflow: hidden;
     margin: 22px 0 26px;
-    color: #2f2d28;
+    color: var(--color-text);
     font-size: 16px;
     line-height: 1.75;
     -webkit-box-orient: vertical;
@@ -97,7 +97,7 @@
     align-items: center;
     gap: 12px;
     margin-top: auto;
-    border-top: 1px solid #f0eee8;
+    border-top: 1px solid var(--color-border-subtle);
     padding-top: 18px;
 }
 
@@ -105,7 +105,7 @@
     width: 52px;
     height: 52px;
     flex: 0 0 auto;
-    border: 2px solid #ffcf25;
+    border: 2px solid var(--color-primary);
     border-radius: 50%;
     object-fit: cover;
 }
@@ -119,14 +119,14 @@
 
 .reviewerDetails strong {
     overflow: hidden;
-    color: #1a1a1a;
+    color: var(--color-text);
     font-size: 15px;
     text-overflow: ellipsis;
     white-space: nowrap;
 }
 
 .reviewerDetails span {
-    color: #777;
+    color: var(--color-text-subtle);
     font-size: 13px;
 }
 
@@ -149,9 +149,9 @@
     flex-direction: column;
     align-items: flex-start;
     gap: 16px;
-    border: 1px solid #eee;
-    border-radius: 14px;
-    background: #fff;
+    border: 1px solid var(--color-divider);
+    border-radius: var(--radius-lg);
+    background: var(--color-surface);
     padding: 26px;
 }
 
@@ -159,8 +159,8 @@
 .skeletonLine,
 .skeletonParagraph {
     display: block;
-    border-radius: 8px;
-    background: linear-gradient(90deg, #eee 25%, #f6f6f6 50%, #eee 75%);
+    border-radius: var(--radius-sm);
+    background: linear-gradient(90deg, var(--color-divider) 25%, var(--color-bg) 50%, var(--color-divider) 75%);
     background-size: 200% 100%;
     animation: shimmer 1.4s infinite linear;
 }
@@ -186,12 +186,12 @@
 }
 
 .swiper :global(.swiper-pagination-bullet-active) {
-    background: #c99b00;
+    background: var(--color-warning);
 }
 
 .swiper :global(.swiper-button-next),
 .swiper :global(.swiper-button-prev) {
-    color: #9c7800;
+    color: var(--color-primary-text);
 }
 
 @keyframes shimmer {

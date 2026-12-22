@@ -1,6 +1,60 @@
 /* Bootstrap subset first (bundled at build time, no extra request) so the rules below override it. */
 @import '../styles/bootstrap-subset.css';
 
+/* Design tokens: single source of truth for colours, radii and shadows.
+   Keep in sync with src/styles/theme.ts (Ant Design). See docs/design.md. */
+:root {
+  /* Colours */
+  --color-primary: #ffc400;                                /* Gold accent: badges, highlights, primary marks */
+  --color-primary-hover: #ffd84d;                          /* Accent hover */
+  --color-primary-active: #d7a900;                         /* Accent pressed / darker accent */
+  --color-primary-text: #947000;                           /* Gold readable on light backgrounds (links, labels) */
+  --color-primary-text-strong: #705500;                    /* Darker gold text */
+  --color-primary-soft: #fff6d6;                           /* Light gold background */
+  --color-primary-softer: #fffbeb;                         /* Very light gold background, row hover */
+  --color-primary-light: #ffe9a8;                          /* Light gold fill, badges */
+  --color-primary-border: #d7bd56;                         /* Gold border */
+  --color-text: #171717;                                   /* Main text and black buttons */
+  --color-text-strong: #111111;                            /* Deepest black */
+  --color-text-secondary: #4a4740;                         /* Secondary text */
+  --color-text-muted: #6b685f;                             /* Muted text */
+  --color-text-subtle: #8a8780;                            /* Hints, captions, icons */
+  --color-on-dark: #ffffff;                                /* Text on dark backgrounds */
+  --color-surface: #ffffff;                                /* Cards, panels, inputs */
+  --color-bg: #f8f7f4;                                     /* Page background */
+  --color-bg-alt: #f4f3ef;                                 /* Alternate background, hover */
+  --color-border: #e4e0d7;                                 /* Default border */
+  --color-border-soft: #ece8de;                            /* Light border */
+  --color-border-subtle: #efede6;                          /* Very light border, dividers */
+  --color-border-neutral: #d9d9d9;                         /* Neutral grey border (form fields) */
+  --color-divider: #eeeeee;                                /* Neutral grey divider */
+  --color-header-bg: rgba(255, 255, 255, 0.97);            /* Sticky header background */
+  --color-footer-bg: #f7f6f2;                              /* Footer background */
+  --color-success: #2f7d4b;                                /* Success */
+  --color-success-border: #b7eb8f;                         /* Success border */
+  --color-error: #d6332a;                                  /* Error, destructive */
+  --color-error-soft: #fff5f4;                             /* Error background */
+  --color-error-border: #f3c2c2;                           /* Error border */
+  --color-warning: #c99b00;                                /* Warning */
+  --color-info: #1d3557;                                   /* Info, dark blue accent */
+  --color-danger: #c83341;                                 /* Strong red (dashboard alert card) */
+  --color-danger-light: #e95a64;                           /* Light red (gradient start) */
+  --color-banner-bg: #3f4152;                              /* Dark section banner background */
+
+  /* Radii */
+  --radius-sm: 8px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --radius-xl: 18px;
+  --radius-pill: 999px;
+
+  /* Shadows */
+  --shadow-sm: 0 1px 6px rgb(0 0 0 / 10%);
+  --shadow-md: 0 2px 10px rgb(0 0 0 / 12%);
+  --focus-ring: 0 0 0 3px rgb(23 23 23 / 8%);
+}
+
+
 * {
   box-sizing: border-box;
   padding: 0;
@@ -21,27 +75,27 @@ body {
 }
 
 .text-primary {
-  color: #ffc400 !important
+  color: var(--color-primary) !important
 }
 
 .bg-primary {
-  background-color: #ffc400 !important
+  background-color: var(--color-primary) !important
 }
 
 .bg-secondary {
-  background-color: #111111 !important
+  background-color: var(--color-text-strong) !important
 }
 
 .btn-primary {
-  background-color: #ffc400 !important;
+  background-color: var(--color-primary) !important;
   border: none;
-  color: #111111 !important;
+  color: var(--color-text-strong) !important;
   font-weight: 700;
 }
 
 .ant-layout-sider-children,
 .ant-menu-dark {
-  background: linear-gradient(318deg, #111111 51%, #2b2b2b 87%);
+  background: linear-gradient(318deg, var(--color-text-strong) 51%, var(--color-text) 87%);
 }
 
 :where(.css-dev-only-do-not-override-amq5gd).ant-menu-dark.ant-menu-root.ant-menu-inline,
@@ -62,7 +116,7 @@ body {
 }
 
 :where(.css-dev-only-do-not-override-amq5gd).ant-modal .ant-modal-title {
-  color: #fff;
+  color: var(--color-on-dark);
 }
 
 :where(.css-dev-only-do-not-override-amq5gd).ant-modal .ant-modal-header {

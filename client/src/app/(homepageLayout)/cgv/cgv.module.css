@@ -1,22 +1,22 @@
 .page {
   padding: 48px 20px 72px;
-  background: #faf9f6;
+  background: var(--color-bg);
 }
 
 .article {
   max-width: 780px;
   margin: 0 auto;
   padding: 40px clamp(20px, 5vw, 56px);
-  border: 1px solid #ece8de;
-  border-radius: 18px;
-  background: #fff;
-  color: #2b2a27;
+  border: 1px solid var(--color-border-soft);
+  border-radius: var(--radius-xl);
+  background: var(--color-surface);
+  color: var(--color-text);
   line-height: 1.7;
 }
 
 .eyebrow {
   margin: 0;
-  color: #947000;
+  color: var(--color-primary-text);
   font-size: 13px;
   font-weight: 700;
   letter-spacing: 0.12em;
@@ -25,7 +25,7 @@
 
 .article h1 {
   margin: 6px 0 4px;
-  color: #171717;
+  color: var(--color-text);
   font-size: clamp(26px, 4vw, 36px);
   font-weight: 800;
   line-height: 1.2;
@@ -33,18 +33,18 @@
 
 .updated {
   margin: 0 0 28px;
-  color: #6b685f;
+  color: var(--color-text-muted);
   font-size: 14px;
 }
 
 .section {
   padding-top: 20px;
-  border-top: 1px solid #f0ede6;
+  border-top: 1px solid var(--color-border-subtle);
 }
 
 .section h2 {
   margin: 0 0 8px;
-  color: #171717;
+  color: var(--color-text);
   font-size: 18px;
   font-weight: 700;
 }
@@ -55,7 +55,7 @@
 }
 
 .section a {
-  color: #947000;
+  color: var(--color-primary-text);
   font-weight: 600;
 }
 

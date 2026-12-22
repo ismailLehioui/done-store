@@ -21,7 +21,7 @@ const MembershipPlan = () => {
                 <p className="form-text">Lorem ipsum dolor sit amet consectetur adipisicing elit. Quaerat, vitae.</p>
             </div>
 
-            <div className="container text-center px-4 py-5 rounded" style={{ background: '#fff4c4' }}>
+            <div className="container text-center px-4 py-5 rounded" style={{ background: 'var(--color-primary-soft)' }}>
                 <div className="row align-items-center justify-content-center">
                     <div className="col" style={{ maxWidth: '20rem' }}>
                         <div className="card shadow text-center border-0">

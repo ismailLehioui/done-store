@@ -31,7 +31,7 @@ const stickyBar: React.CSSProperties = {
     gap: 8,
     margin: "12px -12px -12px",
     padding: "10px 12px calc(10px + env(safe-area-inset-bottom))",
-    borderTop: "1px solid #ece8de",
+    borderTop: "1px solid var(--color-border-soft)",
     background: "rgb(255 255 255 / 96%)",
     backdropFilter: "blur(8px)",
     boxShadow: "0 -8px 18px -14px rgb(32 29 21 / 35%)",
@@ -461,7 +461,7 @@ const ProductImporterPage = () => {
                                                                 size="small"
                                                                 hoverable
                                                                 onClick={() => setPicked((current) => checked ? current.filter((slug) => slug !== result.slug) : [...current, result.slug])}
-                                                                style={{ borderColor: checked ? "#171717" : undefined, background: checked ? "#fffbeb" : undefined }}
+                                                                style={{ borderColor: checked ? "var(--color-text)" : undefined, background: checked ? "var(--color-primary-softer)" : undefined }}
                                                             >
                                                                 <Checkbox checked={checked} style={{ float: "right" }} />
                                                                 <Typography.Text type="secondary" style={{ fontSize: 11, textTransform: "uppercase" }}>{result.brand}</Typography.Text>
@@ -579,7 +579,7 @@ const ProductImporterPage = () => {
                                         key={draft.key}
                                         size="small"
                                         onMouseEnter={() => setPasteKey(draft.key)}
-                                        style={{ borderColor: done ? "#b7eb8f" : draft.status ? "#ffccc7" : undefined, opacity: done ? 0.75 : 1 }}
+                                        style={{ borderColor: done ? "var(--color-success-border)" : draft.status ? "var(--color-error-border)" : undefined, opacity: done ? 0.75 : 1 }}
                                         title={
                                             <Space wrap>
                                                 <Checkbox
@@ -650,7 +650,7 @@ const ProductImporterPage = () => {
                                                     status={draft.oldPrice && draft.price && draft.oldPrice <= draft.price ? "error" : undefined}
                                                     onChange={(value) => updateDraft(draft.key, { oldPrice: value ?? undefined, ...(value ? {} : { promoEndsAt: undefined }) })}
                                                 />
-                                                <small style={{ color: "#8a8780" }}>Laisser vide s’il n’y a pas de promotion.</small>
+                                                <small style={{ color: "var(--color-text-subtle)" }}>Laisser vide s’il n’y a pas de promotion.</small>
                                             </label>
                                             <label>Fin de la promo (vente flash)
                                                 <DatePicker
@@ -662,7 +662,7 @@ const ProductImporterPage = () => {
                                                     value={draft.promoEndsAt ? dayjs(draft.promoEndsAt) : null}
                                                     onChange={(value) => updateDraft(draft.key, { promoEndsAt: value ? value.toISOString() : undefined })}
                                                 />
-                                                <small style={{ color: "#8a8780" }}>Optionnel : affiche un compte à rebours.</small>
+                                                <small style={{ color: "var(--color-text-subtle)" }}>Optionnel : affiche un compte à rebours.</small>
                                             </label>
                                             <label>Stock<InputNumber style={{ width: "100%" }} min={0} precision={0} value={draft.stock} onChange={(value) => updateDraft(draft.key, { stock: Number(value ?? 0) })} /></label>
                                             <label>État
@@ -691,7 +691,7 @@ const ProductImporterPage = () => {
                                                     const checked = draft.selectedImages.includes(image.url);
                                                     const isMain = draft.selectedImages[0] === image.url;
                                                     return (
-                                                        <div key={image.url} style={{ width: 112, border: `2px solid ${isMain ? "#ffc400" : checked ? "#171717" : "#ece8de"}`, borderRadius: 10, padding: 4 }}>
+                                                        <div key={image.url} style={{ width: 112, border: `2px solid ${isMain ? "var(--color-primary)" : checked ? "var(--color-text)" : "var(--color-border-soft)"}`, borderRadius: 10, padding: 4 }}>
                                                             <Image src={image.url} alt="" width={100} height={100} style={{ objectFit: "contain" }} />
                                                             <Checkbox disabled={done} checked={checked} onChange={(event) => updateDraft(draft.key, {
                                                                 selectedImages: event.target.checked ? [...draft.selectedImages, image.url] : draft.selectedImages.filter((url) => url !== image.url),
@@ -703,7 +703,7 @@ const ProductImporterPage = () => {
                                                             )}
                                                             {isMain && <Tag color="gold" style={{ marginTop: 2 }}>Principale</Tag>}
                                                             <Tooltip title={image.attribution || "Licence non précisée"}>
-                                                                <div style={{ fontSize: 10, color: "#8a8780", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{image.license || "Licence inconnue"}</div>
+                                                                <div style={{ fontSize: 10, color: "var(--color-text-subtle)", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{image.license || "Licence inconnue"}</div>
                                                             </Tooltip>
                                                             {!done && (
                                                                 <Button size="small" type="text" danger style={{ padding: 0 }} onClick={() => updateDraft(draft.key, {
@@ -727,7 +727,7 @@ const ProductImporterPage = () => {
                                                             if (file === fileList[0]) addImageFiles(draft, fileList as File[]);
                                                             return false;
                                                         }}
-                                                        style={{ background: "#fbfaf7" }}
+                                                        style={{ background: "var(--color-bg)" }}
                                                     >
                                                         <p className="ant-upload-drag-icon" style={{ marginBottom: 6 }}>
                                                             {uploadingKey === draft.key ? <ReloadOutlined spin /> : <CloudUploadOutlined />}
