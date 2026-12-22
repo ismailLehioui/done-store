@@ -9,9 +9,9 @@
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
     overflow: hidden;
-    border: 1px solid #eee9dc;
+    border: 1px solid var(--color-border-soft);
     border-radius: 1rem;
-    background: #fff;
+    background: var(--color-surface);
     box-shadow: 0 1.25rem 3rem rgb(17 17 17 / 12%);
 }
 
@@ -21,17 +21,17 @@
     align-items: center;
     gap: 1rem;
     padding: 1.4rem 1.5rem;
-    color: #171717;
+    color: var(--color-text);
     transition: background-color 160ms ease;
 }
 
 .card + .card {
-    border-left: 1px solid #eee9dc;
+    border-left: 1px solid var(--color-border-soft);
 }
 
 .card:hover {
-    color: #171717;
-    background: #fff9e6;
+    color: var(--color-text);
+    background: var(--color-primary-softer);
 }
 
 .icon {
@@ -41,8 +41,8 @@
     flex: 0 0 3rem;
     place-items: center;
     border-radius: 0.8rem;
-    color: #111;
-    background: #ffc400;
+    color: var(--color-text-strong);
+    background: var(--color-primary);
     font-size: 1.25rem;
 }
 
@@ -57,14 +57,14 @@
 }
 
 .copy span {
-    color: #656565;
+    color: var(--color-text-muted);
     font-size: 0.9rem;
     line-height: 1.4;
 }
 
 .arrow {
     margin-left: auto;
-    color: #9b7800;
+    color: var(--color-primary-text);
     transition: transform 160ms ease;
 }
 
@@ -87,7 +87,7 @@
     }
 
     .card + .card {
-        border-top: 1px solid #eee9dc;
+        border-top: 1px solid var(--color-border-soft);
         border-left: 0;
     }
 }

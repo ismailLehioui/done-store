@@ -1,7 +1,7 @@
 .section {
     padding: 0 24px 64px;
-    background: #f8f7f4;
-    color: #171717;
+    background: var(--color-bg);
+    color: var(--color-text);
 }
 
 .content {
@@ -11,14 +11,14 @@
     align-items: center;
     gap: 28px;
     margin: 0 auto;
-    border: 1px solid #ece9e1;
-    border-radius: 14px;
-    background: #fff;
+    border: 1px solid var(--color-border-soft);
+    border-radius: var(--radius-lg);
+    background: var(--color-surface);
     padding: 26px 30px;
 }
 
 .eyebrow {
-    color: #947000;
+    color: var(--color-primary-text);
     font-size: 0.73rem;
     font-weight: 800;
     letter-spacing: 0.14em;
@@ -27,7 +27,7 @@
 
 .content h2 {
     margin: 7px 0 6px;
-    color: #1b1b1b;
+    color: var(--color-text);
     font-size: clamp(1.5rem, 3vw, 2rem);
     font-weight: 750;
     line-height: 1.2;
@@ -35,7 +35,7 @@
 
 .content p {
     margin: 0;
-    color: #6b675e;
+    color: var(--color-text-muted);
     font-size: 0.95rem;
     line-height: 1.6;
 }
@@ -56,30 +56,30 @@
     gap: 0.65rem;
     padding: 0.75rem 1.15rem;
     border: 1px solid transparent;
-    border-radius: 8px;
+    border-radius: var(--radius-sm);
     font-weight: 700;
 }
 
 .primaryAction {
-    color: #111;
-    background: #ffc400;
+    color: var(--color-text-strong);
+    background: var(--color-primary);
 }
 
 .primaryAction:hover {
-    color: #111;
-    background: #ffd43b;
+    color: var(--color-text-strong);
+    background: var(--color-primary-hover);
 }
 
 .phoneAction {
-    color: #38352d;
-    border-color: #e4e0d5;
-    background: #fff;
+    color: var(--color-text-secondary);
+    border-color: var(--color-border);
+    background: var(--color-surface);
 }
 
 .phoneAction:hover {
-    color: #705500;
-    border-color: #d7bd56;
-    background: #fffdf7;
+    color: var(--color-primary-text-strong);
+    border-color: var(--color-primary-border);
+    background: var(--color-bg);
 }
 
 @media (max-width: 760px) {

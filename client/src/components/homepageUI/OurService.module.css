@@ -1,6 +1,6 @@
 .section {
     padding: 64px 0;
-    background: #f8f7f4;
+    background: var(--color-bg);
 }
 
 .container {
@@ -15,7 +15,7 @@
 }
 
 .eyebrow {
-    color: #9b7800;
+    color: var(--color-primary-text);
     font-size: 0.8rem;
     font-weight: 700;
     letter-spacing: 0.15em;
@@ -24,7 +24,7 @@
 
 .heading h2 {
     margin: 0.55rem 0 0.65rem;
-    color: #161616;
+    color: var(--color-text);
     font-size: clamp(2rem, 4vw, 3rem);
     font-weight: 700;
     line-height: 1.1;
@@ -32,7 +32,7 @@
 
 .heading p {
     margin: 0;
-    color: #626262;
+    color: var(--color-text-muted);
     font-size: 1.05rem;
     line-height: 1.65;
 }
@@ -45,14 +45,14 @@
 
 .card {
     overflow: hidden;
-    border: 1px solid #ececec;
-    border-radius: 14px;
-    background: #fff;
+    border: 1px solid var(--color-divider);
+    border-radius: var(--radius-lg);
+    background: var(--color-surface);
     transition: border-color 180ms ease;
 }
 
 .card:hover {
-    border-color: #d7bd56;
+    border-color: var(--color-primary-border);
 }
 
 .imageLink {
@@ -60,7 +60,7 @@
     display: block;
     aspect-ratio: 16 / 10;
     overflow: hidden;
-    background: #f3f1ea;
+    background: var(--color-border-subtle);
 }
 
 .image {
@@ -78,7 +78,7 @@
 
 .cardBody h3 {
     margin: 0;
-    color: #171717;
+    color: var(--color-text);
     font-size: 1.3rem;
     font-weight: 700;
 }
@@ -86,7 +86,7 @@
 .cardBody p {
     min-height: 4.5rem;
     margin: 0.65rem 0 1rem;
-    color: #626262;
+    color: var(--color-text-muted);
     line-height: 1.55;
 }
 
@@ -94,12 +94,12 @@
     display: inline-flex;
     align-items: center;
     gap: 0.55rem;
-    color: #755c00;
+    color: var(--color-primary-text-strong);
     font-weight: 700;
 }
 
 .cardLink:hover {
-    color: #111;
+    color: var(--color-text-strong);
 }
 
 @media (max-width: 800px) {

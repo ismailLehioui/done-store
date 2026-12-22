@@ -16,7 +16,7 @@
 
 .pageHeader h1 {
   margin: 0;
-  color: #171717;
+  color: var(--color-text);
   font-size: clamp(26px, 3vw, 34px);
   font-weight: 750;
   letter-spacing: -0.035em;
@@ -24,7 +24,7 @@
 
 .eyebrow {
   margin: 0 0 8px;
-  color: #957000;
+  color: var(--color-primary-text);
   font-size: 11px;
   font-weight: 800;
   letter-spacing: 0.13em;
@@ -32,7 +32,7 @@
 
 .subtitle {
   margin: 8px 0 0;
-  color: #777;
+  color: var(--color-text-subtle);
   font-size: 14px;
 }
 
@@ -45,10 +45,10 @@
 
 .chartCard {
   min-width: 0;
-  border: 1px solid #e9ebef;
+  border: 1px solid var(--color-divider);
   border-radius: 16px;
   padding: 20px;
-  background: #fff;
+  background: var(--color-surface);
   box-shadow: 0 8px 24px rgba(20, 25, 35, 0.045);
 }
 
@@ -62,14 +62,14 @@
 
 .chartHeader h2 {
   margin: 0;
-  color: #202124;
+  color: var(--color-text);
   font-size: 16px;
   font-weight: 750;
 }
 
 .chartHeader p {
   margin: 5px 0 0;
-  color: #858991;
+  color: var(--color-text-subtle);
   font-size: 12px;
 }
 
@@ -77,8 +77,8 @@
   flex: 0 0 auto;
   border-radius: 7px;
   padding: 6px 9px;
-  background: #f5f6f8;
-  color: #62666d;
+  background: var(--color-bg);
+  color: var(--color-text-muted);
   font-size: 11px;
   font-weight: 700;
 }

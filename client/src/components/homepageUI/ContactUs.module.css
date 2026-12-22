@@ -1,8 +1,8 @@
 /* Contact page: sober header, three contact channels, form + map side by side. */
 .page {
-    background: #fff;
+    background: var(--color-surface);
     padding: 48px 0 64px;
-    color: #171717;
+    color: var(--color-text);
 }
 
 .container {
@@ -18,7 +18,7 @@
 
 .eyebrow {
     margin: 0 0 10px;
-    color: #a07800;
+    color: var(--color-primary-text);
     font-size: 12px;
     font-weight: 500;
     letter-spacing: 0.12em;
@@ -27,7 +27,7 @@
 
 .header h1 {
     margin: 0 0 12px;
-    color: #171717;
+    color: var(--color-text);
     font-size: clamp(32px, 4vw, 44px);
     font-weight: 500;
     letter-spacing: -0.02em;
@@ -36,7 +36,7 @@
 
 .lead {
     margin: 0;
-    color: #5f5c55;
+    color: var(--color-text-muted);
     font-size: 16px;
     line-height: 1.6;
 }
@@ -56,17 +56,17 @@
     height: 100%;
     flex-direction: column;
     gap: 4px;
-    border: 1px solid #ecebe6;
+    border: 1px solid var(--color-border-subtle);
     border-radius: 16px;
     padding: 20px;
-    color: #171717;
+    color: var(--color-text);
     transition: border-color 160ms ease, box-shadow 160ms ease;
 }
 
 .channel:hover {
-    border-color: #d9d5ca;
+    border-color: var(--color-border);
     box-shadow: 0 10px 26px -18px rgb(23 23 23 / 40%);
-    color: #171717;
+    color: var(--color-text);
 }
 
 .channelIcon {
@@ -76,13 +76,13 @@
     margin-bottom: 10px;
     place-items: center;
     border-radius: 50%;
-    background: #fff6d6;
-    color: #a07800;
+    background: var(--color-primary-soft);
+    color: var(--color-primary-text);
     font-size: 18px;
 }
 
 .channelLabel {
-    color: #8a8780;
+    color: var(--color-text-subtle);
     font-size: 13px;
 }
 
@@ -98,7 +98,7 @@
     gap: 6px;
     margin-top: auto;
     padding-top: 12px;
-    color: #171717;
+    color: var(--color-text);
     font-size: 14px;
 }
 
@@ -117,9 +117,9 @@
 
 .formCard,
 .mapCard {
-    border: 1px solid #ecebe6;
+    border: 1px solid var(--color-border-subtle);
     border-radius: 16px;
-    background: #fff;
+    background: var(--color-surface);
 }
 
 .formCard {
@@ -134,7 +134,7 @@
 
 .formIntro {
     margin: 0 0 20px;
-    color: #8a8780;
+    color: var(--color-text-subtle);
     font-size: 14px;
 }
 
@@ -155,12 +155,12 @@
 }
 
 .field > span {
-    color: #4a4740;
+    color: var(--color-text-secondary);
     font-size: 14px;
 }
 
 .field em {
-    color: #a19e96;
+    color: var(--color-text-subtle);
     font-style: normal;
 }
 
@@ -168,11 +168,11 @@
 .field select,
 .field textarea {
     width: 100%;
-    border: 1px solid #e2dfd6;
-    border-radius: 10px;
-    background: #fff;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    background: var(--color-surface);
     padding: 11px 13px;
-    color: #171717;
+    color: var(--color-text);
     font-size: 15px;
     outline: none;
     transition: border-color 150ms ease, box-shadow 150ms ease;
@@ -185,8 +185,8 @@
 .field input:focus,
 .field select:focus,
 .field textarea:focus {
-    border-color: #171717;
-    box-shadow: 0 0 0 3px rgb(23 23 23 / 8%);
+    border-color: var(--color-text);
+    box-shadow: var(--focus-ring);
 }
 
 .submitButton {
@@ -197,9 +197,9 @@
     min-height: 48px;
     margin-top: 4px;
     border: 0;
-    border-radius: 999px;
-    background: #171717;
-    color: #fff;
+    border-radius: var(--radius-pill);
+    background: var(--color-text);
+    color: var(--color-on-dark);
     font-size: 15px;
     font-weight: 500;
     cursor: pointer;
@@ -207,8 +207,8 @@
 }
 
 .submitButton:hover {
-    background: #ffc400;
-    color: #171717;
+    background: var(--color-primary);
+    color: var(--color-text);
 }
 
 .mapCard {
@@ -220,7 +220,7 @@
 .mapFrame {
     flex: 1;
     min-height: 340px;
-    background: #f3f2ee;
+    background: var(--color-bg-alt);
 }
 
 .mapFrame iframe {
@@ -236,7 +236,7 @@
     align-items: center;
     justify-content: space-between;
     gap: 14px;
-    border-top: 1px solid #ecebe6;
+    border-top: 1px solid var(--color-border-subtle);
     padding: 16px 20px;
 }
 
@@ -252,23 +252,23 @@
 }
 
 .mapFooter span {
-    color: #8a8780;
+    color: var(--color-text-subtle);
     font-size: 13px;
 }
 
 .directions {
     flex-shrink: 0;
-    border-radius: 999px;
-    background: #ffc400;
+    border-radius: var(--radius-pill);
+    background: var(--color-primary);
     padding: 10px 18px;
-    color: #171717;
+    color: var(--color-text);
     font-size: 14px;
     transition: background 160ms ease, color 160ms ease;
 }
 
 .directions:hover {
-    background: #171717;
-    color: #fff;
+    background: var(--color-text);
+    color: var(--color-on-dark);
 }
 
 /* ---- responsive ---- */

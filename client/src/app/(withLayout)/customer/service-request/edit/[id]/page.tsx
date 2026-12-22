@@ -58,7 +58,7 @@ const EditService = ({ params }: { params: any }) => {
             <Form submitHandler={handleOnSubmit} defaultValues={defaultValues}>
                 <div
                     style={{
-                        border: "1px solid #d9d9d9",
+                        border: "1px solid var(--color-border-neutral)",
                         borderRadius: "5px",
                         padding: "15px",
                         marginBottom: "10px",

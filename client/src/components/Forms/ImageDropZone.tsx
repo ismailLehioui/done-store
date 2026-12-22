@@ -96,7 +96,7 @@ const ImageDropZone = ({
                 onChange(fileList.filter((item) => item.uid !== file.uid));
                 return true;
             }}
-            style={{ background: "#fbfaf7" }}
+            style={{ background: "var(--color-bg)" }}
         >
             <p className="ant-upload-drag-icon" style={{ marginBottom: 6 }}><CloudUploadOutlined /></p>
             <p className="ant-upload-text" style={{ fontSize: 14 }}>Glissez-déposez votre image ici ou cliquez pour choisir</p>

@@ -1,6 +1,6 @@
 .page {
     padding: 3rem 0 0;
-    background: #f7f6f2;
+    background: var(--color-footer-bg);
 }
 
 .container {
@@ -14,9 +14,9 @@
     align-items: center;
     gap: clamp(2rem, 5vw, 4rem);
     padding: clamp(2rem, 5vw, 4rem);
-    border: 1px solid #eee5c9;
+    border: 1px solid var(--color-primary-soft);
     border-radius: 1.25rem;
-    background: linear-gradient(120deg, #fff 0%, #fff9e8 58%, #fff1c4 100%);
+    background: linear-gradient(120deg, var(--color-surface) 0%, var(--color-primary-softer) 58%, var(--color-primary-soft) 100%);
     box-shadow: 0 1rem 2.5rem rgb(70 55 10 / 6%);
 }
 
@@ -25,7 +25,7 @@
 }
 
 .eyebrow {
-    color: #856600;
+    color: var(--color-primary-text);
     font-size: 0.78rem;
     font-weight: 700;
     letter-spacing: 0.15em;
@@ -34,7 +34,7 @@
 
 .heroCopy h1 {
     margin: 0.8rem 0 1rem;
-    color: #171717;
+    color: var(--color-text);
     font-size: clamp(2.5rem, 5vw, 4.3rem);
     font-weight: 700;
     line-height: 1.04;
@@ -42,18 +42,18 @@
 }
 
 .heroCopy h1 span {
-    color: #997400;
+    color: var(--color-primary-text);
 }
 
 .heroDescription {
     margin: 0 0 0.9rem;
-    color: #5f5d56;
+    color: var(--color-text-muted);
     font-size: 1.03rem;
     line-height: 1.7;
 }
 
 .heroDescription strong {
-    color: #171717;
+    color: var(--color-text);
 }
 
 .heroActions {
@@ -78,26 +78,26 @@
 }
 
 .primaryAction {
-    color: #171717;
-    background: #ffc400;
+    color: var(--color-text);
+    background: var(--color-primary);
 }
 
 .primaryAction:hover {
-    color: #171717;
-    background: #ffd43b;
+    color: var(--color-text);
+    background: var(--color-primary-hover);
     transform: translateY(-1px);
 }
 
 .secondaryAction {
-    color: #171717;
-    border-color: #d7d2c5;
+    color: var(--color-text);
+    border-color: var(--color-border);
     background: rgb(255 255 255 / 70%);
 }
 
 .secondaryAction:hover {
-    color: #171717;
-    border-color: #b69215;
-    background: #fff;
+    color: var(--color-text);
+    border-color: var(--color-warning);
+    background: var(--color-surface);
 }
 
 .heroVisual {
@@ -105,7 +105,7 @@
     min-height: 390px;
     overflow: hidden;
     border-radius: 1rem;
-    background: #e8e4d8;
+    background: var(--color-border-soft);
 }
 
 .heroImage {
@@ -126,14 +126,14 @@
     padding: 0.8rem 1rem;
     border: 1px solid rgb(255 255 255 / 70%);
     border-radius: 0.7rem;
-    color: #5f5d56;
+    color: var(--color-text-muted);
     background: rgb(255 255 255 / 92%);
     box-shadow: 0 0.5rem 1.5rem rgb(17 17 17 / 8%);
     font-size: 0.85rem;
 }
 
 .locationBadge svg {
-    color: #856600;
+    color: var(--color-primary-text);
     font-size: 1.25rem;
 }
 
@@ -143,7 +143,7 @@
 }
 
 .locationBadge strong {
-    color: #171717;
+    color: var(--color-text);
 }
 
 .expertiseSection,
@@ -160,7 +160,7 @@
 
 .sectionHeading h2 {
     margin: 0.55rem 0 0.65rem;
-    color: #171717;
+    color: var(--color-text);
     font-size: clamp(2rem, 4vw, 3rem);
     font-weight: 700;
     line-height: 1.1;
@@ -168,7 +168,7 @@
 
 .sectionHeading p {
     margin: 0;
-    color: #62615c;
+    color: var(--color-text-muted);
     font-size: 1.02rem;
     line-height: 1.65;
 }
@@ -181,9 +181,9 @@
 
 .expertiseCard {
     padding: 1.65rem;
-    border: 1px solid #eae7df;
+    border: 1px solid var(--color-border-soft);
     border-radius: 1rem;
-    background: #fff;
+    background: var(--color-surface);
     box-shadow: 0 0.7rem 1.8rem rgb(17 17 17 / 4%);
 }
 
@@ -194,14 +194,14 @@
     height: 3rem;
     place-items: center;
     border-radius: 0.8rem;
-    color: #775c00;
-    background: #fff1bd;
+    color: var(--color-primary-text-strong);
+    background: var(--color-primary-light);
     font-size: 1.25rem;
 }
 
 .expertiseCard h3 {
     margin: 1rem 0 0.55rem;
-    color: #171717;
+    color: var(--color-text);
     font-size: 1.25rem;
     font-weight: 700;
     line-height: 1.25;
@@ -210,7 +210,7 @@
 .expertiseCard > p,
 .advantageCard p {
     margin: 0;
-    color: #62615c;
+    color: var(--color-text-muted);
     line-height: 1.6;
 }
 
@@ -219,7 +219,7 @@
     gap: 0.45rem;
     margin: 1rem 0 0;
     padding: 0;
-    color: #35342f;
+    color: var(--color-text-secondary);
     font-size: 0.92rem;
     list-style: none;
 }
@@ -232,7 +232,7 @@
 .deviceList li::before {
     position: absolute;
     left: 0;
-    color: #997400;
+    color: var(--color-primary-text);
     content: "•";
     font-weight: 700;
 }
@@ -249,14 +249,14 @@
 
 .advantageCard {
     padding: 1.4rem;
-    border: 1px solid #eee5c9;
+    border: 1px solid var(--color-primary-soft);
     border-radius: 0.9rem;
-    background: #fffaf0;
+    background: var(--color-primary-softer);
 }
 
 .advantageCard h3 {
     margin: 0.9rem 0 0.45rem;
-    color: #171717;
+    color: var(--color-text);
     font-size: 1.08rem;
     font-weight: 700;
     line-height: 1.3;
@@ -269,9 +269,9 @@
     gap: 2rem;
     padding: clamp(1.75rem, 4vw, 3rem);
     overflow: hidden;
-    border: 1px solid #eadb9f;
+    border: 1px solid var(--color-primary-light);
     border-radius: 1.1rem;
-    background: linear-gradient(120deg, #fff4c9, #fffaf0);
+    background: linear-gradient(120deg, var(--color-primary-soft), var(--color-primary-softer));
 }
 
 .commitmentMark {
@@ -280,9 +280,9 @@
     height: clamp(5rem, 10vw, 8rem);
     flex: 0 0 auto;
     place-items: center;
-    border: 1px solid #e6cb5c;
+    border: 1px solid var(--color-primary-border);
     border-radius: 50%;
-    color: #856600;
+    color: var(--color-primary-text);
     background: rgb(255 255 255 / 70%);
     font-size: clamp(1.6rem, 4vw, 2.5rem);
     font-weight: 700;
@@ -294,7 +294,7 @@
 
 .commitmentCopy h2 {
     margin: 0.55rem 0 0.7rem;
-    color: #171717;
+    color: var(--color-text);
     font-size: clamp(1.7rem, 3.5vw, 2.5rem);
     font-weight: 700;
     line-height: 1.14;
@@ -302,20 +302,20 @@
 
 .commitmentCopy p {
     margin: 0 0 1rem;
-    color: #5f5d56;
+    color: var(--color-text-muted);
     font-size: 1.02rem;
     line-height: 1.7;
 }
 
 .commitmentCopy > strong {
     display: block;
-    color: #282720;
+    color: var(--color-text);
 }
 
 .signature {
     display: block;
     margin-top: 0.45rem;
-    color: #856600;
+    color: var(--color-primary-text);
     font-weight: 700;
 }
 
@@ -328,16 +328,16 @@
 .galleryCard {
     overflow: hidden;
     margin: 0;
-    border: 1px solid #eae7df;
+    border: 1px solid var(--color-border-soft);
     border-radius: 0.9rem;
-    background: #fff;
+    background: var(--color-surface);
 }
 
 .galleryImageFrame {
     position: relative;
     aspect-ratio: 4 / 3;
     overflow: hidden;
-    background: #e8e4d8;
+    background: var(--color-border-soft);
 }
 
 .galleryImage {
@@ -351,19 +351,19 @@
 
 .galleryCard figcaption {
     padding: 0.85rem 1rem;
-    color: #34332f;
+    color: var(--color-text-secondary);
     font-size: 0.95rem;
     font-weight: 700;
 }
 
 .blogSection {
     margin-top: 5.5rem;
-    background: #fff;
+    background: var(--color-surface);
 }
 
 .primaryAction:focus-visible,
 .secondaryAction:focus-visible {
-    outline: 3px solid #856600;
+    outline: 3px solid var(--color-primary-text);
     outline-offset: 3px;
 }
 

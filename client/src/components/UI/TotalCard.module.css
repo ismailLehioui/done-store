@@ -18,33 +18,33 @@
 }
 
 .gold {
-  border-color: #efc94e;
-  background: linear-gradient(135deg, #ffdc65, #ffc400);
-  color: #171717;
+  border-color: var(--color-primary-hover);
+  background: linear-gradient(135deg, var(--color-primary-hover), var(--color-primary));
+  color: var(--color-text);
 }
 
 .yellow {
-  border-color: #f1df99;
-  background: linear-gradient(135deg, #fff5cd, #ffdf71);
-  color: #171717;
+  border-color: var(--color-primary-light);
+  background: linear-gradient(135deg, var(--color-primary-soft), var(--color-primary-hover));
+  color: var(--color-text);
 }
 
 .navy {
-  border-color: #1d3557;
-  background: linear-gradient(135deg, #294a72, #172b46);
-  color: #fff;
+  border-color: var(--color-info);
+  background: linear-gradient(135deg, var(--color-info), var(--color-info));
+  color: var(--color-on-dark);
 }
 
 .red {
-  border-color: #c93442;
-  background: linear-gradient(135deg, #e95a64, #c83341);
-  color: #fff;
+  border-color: var(--color-danger);
+  background: linear-gradient(135deg, var(--color-danger-light), var(--color-danger));
+  color: var(--color-on-dark);
 }
 
 .light {
-  border-color: #ece8de;
-  background: #fff;
-  color: #171717;
+  border-color: var(--color-border-soft);
+  background: var(--color-surface);
+  color: var(--color-text);
 }
 
 .note {
@@ -82,7 +82,7 @@
   height: 46px;
   flex: 0 0 auto;
   place-items: center;
-  border-radius: 14px;
+  border-radius: var(--radius-lg);
   background: rgba(255, 255, 255, 0.28);
   font-size: 23px;
 }

@@ -107,10 +107,10 @@ const Dashboard = () => {
                 {stats.recentRepairs.map((repair) => {
                   const status = STATUS_LABELS[repair.status] || { label: repair.status };
                   return (
-                    <li key={repair.id} style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 12, padding: '10px 0', borderTop: '1px solid #f0ede6' }}>
+                    <li key={repair.id} style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 12, padding: '10px 0', borderTop: '1px solid var(--color-border-subtle)' }}>
                       <div style={{ minWidth: 0 }}>
                         <div style={{ fontWeight: 600 }}>{repair.deviceType}</div>
-                        <small style={{ color: '#8a8780' }}>{repair.user?.name || 'Client'} · {dayjs(repair.createdAt).format('DD/MM/YYYY')}</small>
+                        <small style={{ color: 'var(--color-text-subtle)' }}>{repair.user?.name || 'Client'} · {dayjs(repair.createdAt).format('DD/MM/YYYY')}</small>
                       </div>
                       <Tag color={status.color}>{status.label}</Tag>
                     </li>

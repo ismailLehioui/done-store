@@ -1,6 +1,6 @@
 .page {
     min-height: 60vh;
-    background: #fff;
+    background: var(--color-surface);
 }
 
 .container {
@@ -11,10 +11,10 @@
 .hero {
     position: relative;
     overflow: hidden;
-    border-bottom: 1px solid #f0e7c7;
+    border-bottom: 1px solid var(--color-primary-soft);
     background:
         radial-gradient(circle at 88% 8%, rgba(255, 213, 58, 0.24), transparent 26rem),
-        linear-gradient(120deg, #fffaf0 0%, #fff8df 100%);
+        linear-gradient(120deg, var(--color-primary-softer) 0%, var(--color-primary-soft) 100%);
     padding: 28px 0 56px;
 }
 
@@ -36,7 +36,7 @@
     display: flex;
     align-items: center;
     gap: 10px;
-    color: #77736a;
+    color: var(--color-text-muted);
     font-size: 13px;
 }
 
@@ -44,12 +44,12 @@
     display: inline-flex;
     align-items: center;
     gap: 7px;
-    color: #6f5b1d;
+    color: var(--color-primary-text-strong);
     transition: color 160ms ease;
 }
 
 .breadcrumbs a:hover {
-    color: #161616;
+    color: var(--color-text);
 }
 
 .heroContent {
@@ -68,7 +68,7 @@
 
 .eyebrow,
 .sectionEyebrow {
-    color: #947000;
+    color: var(--color-primary-text);
     font-size: 12px;
     font-weight: 800;
     letter-spacing: 0.14em;
@@ -77,7 +77,7 @@
 
 .heroCopy h1 {
     margin: 13px 0 16px;
-    color: #191919;
+    color: var(--color-text);
     font-size: clamp(38px, 5vw, 60px);
     font-weight: 800;
     letter-spacing: -0.045em;
@@ -85,20 +85,20 @@
 }
 
 .heroCopy h1 span {
-    color: #a47d00;
+    color: var(--color-primary-text);
 }
 
 .heroCopy p {
     max-width: 580px;
     margin: 0;
-    color: #666158;
+    color: var(--color-text-muted);
     font-size: 17px;
     line-height: 1.75;
 }
 
 .searchPanel {
     border: 1px solid rgba(222, 203, 140, 0.7);
-    border-radius: 18px;
+    border-radius: var(--radius-xl);
     background: rgba(255, 255, 255, 0.88);
     padding: 24px;
     box-shadow: 0 16px 40px rgba(67, 55, 19, 0.08);
@@ -107,7 +107,7 @@
 .searchPanel label {
     display: block;
     margin-bottom: 12px;
-    color: #28251c;
+    color: var(--color-text);
     font-size: 15px;
     font-weight: 700;
 }
@@ -117,16 +117,16 @@
     min-height: 52px;
     align-items: center;
     gap: 12px;
-    border: 1px solid #e8e4d8;
-    border-radius: 10px;
-    background: #fff;
+    border: 1px solid var(--color-border-soft);
+    border-radius: var(--radius-md);
+    background: var(--color-surface);
     padding: 0 14px;
-    color: #a17b00;
+    color: var(--color-primary-text);
     transition: border-color 160ms ease, box-shadow 160ms ease;
 }
 
 .searchField:focus-within {
-    border-color: #d2aa2a;
+    border-color: var(--color-warning);
     box-shadow: 0 0 0 3px rgba(242, 202, 71, 0.2);
 }
 
@@ -136,13 +136,13 @@
     border: 0;
     outline: 0;
     background: transparent;
-    color: #202020;
+    color: var(--color-text);
     font: inherit;
     font-size: 14px;
 }
 
 .searchField input::placeholder {
-    color: #9a978e;
+    color: var(--color-text-subtle);
 }
 
 .searchField button {
@@ -153,14 +153,14 @@
     place-items: center;
     border: 0;
     border-radius: 50%;
-    background: #f5f2e9;
-    color: #5b574c;
+    background: var(--color-border-subtle);
+    color: var(--color-text-muted);
     cursor: pointer;
 }
 
 .searchPanel p {
     margin: 12px 0 0;
-    color: #77736a;
+    color: var(--color-text-muted);
     font-size: 12px;
     line-height: 1.6;
 }
@@ -183,7 +183,7 @@
 
 .sectionHeading h2 {
     margin: 8px 0 0;
-    color: #1c1c1c;
+    color: var(--color-text);
     font-size: clamp(25px, 3vw, 34px);
     font-weight: 800;
     letter-spacing: -0.035em;
@@ -191,7 +191,7 @@
 
 .articleCount {
     padding-bottom: 4px;
-    color: #77736a;
+    color: var(--color-text-muted);
     font-size: 14px;
 }
 
@@ -200,9 +200,9 @@
     min-height: 360px;
     overflow: hidden;
     grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.88fr);
-    border: 1px solid #ece9e1;
-    border-radius: 18px;
-    background: #fff;
+    border: 1px solid var(--color-border-soft);
+    border-radius: var(--radius-xl);
+    background: var(--color-surface);
     box-shadow: 0 12px 38px rgba(20, 20, 20, 0.07);
 }
 
@@ -211,7 +211,7 @@
     position: relative;
     display: block;
     overflow: hidden;
-    background: linear-gradient(135deg, #292720, #111);
+    background: linear-gradient(135deg, var(--color-text), var(--color-text-strong));
 }
 
 .featuredImage {
@@ -233,10 +233,10 @@
     top: 18px;
     left: 18px;
     border: 1px solid rgba(255, 255, 255, 0.4);
-    border-radius: 999px;
+    border-radius: var(--radius-pill);
     background: rgba(24, 23, 19, 0.82);
     padding: 7px 12px;
-    color: #ffda4c;
+    color: var(--color-primary-hover);
     font-size: 11px;
     font-weight: 800;
     letter-spacing: 0.08em;
@@ -248,7 +248,7 @@
     inset: 0;
     display: grid;
     place-items: center;
-    color: #ffda4c;
+    color: var(--color-primary-hover);
     font-size: 21px;
     font-weight: 800;
     letter-spacing: 0.12em;
@@ -264,10 +264,10 @@
 
 .articleCategory {
     margin-bottom: 15px;
-    border-radius: 999px;
-    background: #fff6d6;
+    border-radius: var(--radius-pill);
+    background: var(--color-primary-soft);
     padding: 7px 11px;
-    color: #856500;
+    color: var(--color-primary-text);
     font-size: 11px;
     font-weight: 700;
 }
@@ -276,7 +276,7 @@
     display: flex;
     flex-wrap: wrap;
     gap: 9px 18px;
-    color: #77736a;
+    color: var(--color-text-muted);
     font-size: 12px;
 }
 
@@ -287,12 +287,12 @@
 }
 
 .articleMeta :global(.anticon) {
-    color: #9d7900;
+    color: var(--color-primary-text);
 }
 
 .featuredTitle {
     margin: 18px 0 11px;
-    color: #1d1d1d;
+    color: var(--color-text);
     font-size: clamp(24px, 3vw, 34px);
     font-weight: 800;
     letter-spacing: -0.035em;
@@ -307,13 +307,13 @@
 
 .featuredTitle a:hover,
 .cardTitle a:hover {
-    color: #947000;
+    color: var(--color-primary-text);
 }
 
 .featuredExcerpt,
 .cardExcerpt {
     margin: 0;
-    color: #68665f;
+    color: var(--color-text-muted);
     font-size: 14px;
     line-height: 1.75;
 }
@@ -323,7 +323,7 @@
     align-items: center;
     gap: 9px;
     margin-top: 22px;
-    color: #826200;
+    color: var(--color-primary-text-strong);
     font-size: 14px;
     font-weight: 800;
     transition: gap 160ms ease, color 160ms ease;
@@ -331,7 +331,7 @@
 
 .readMore:hover {
     gap: 13px;
-    color: #161616;
+    color: var(--color-text);
 }
 
 .articleGrid {
@@ -346,9 +346,9 @@
     min-width: 0;
     overflow: hidden;
     flex-direction: column;
-    border: 1px solid #ece9e1;
+    border: 1px solid var(--color-border-soft);
     border-radius: 15px;
-    background: #fff;
+    background: var(--color-surface);
     box-shadow: 0 8px 24px rgba(20, 20, 20, 0.05);
     transition: transform 180ms ease, box-shadow 180ms ease;
 }
@@ -372,7 +372,7 @@
 
 .cardTitle {
     margin: 14px 0 9px;
-    color: #202020;
+    color: var(--color-text);
     font-size: 19px;
     font-weight: 750;
     line-height: 1.35;
@@ -397,11 +397,11 @@
 }
 
 .pagination :global(.ant-pagination-item-active) {
-    border-color: #d6ad2e;
+    border-color: var(--color-warning);
 }
 
 .pagination :global(.ant-pagination-item-active a) {
-    color: #705600;
+    color: var(--color-primary-text-strong);
 }
 
 .stateMessage {
@@ -415,9 +415,9 @@
     align-items: center;
     flex-direction: column;
     justify-content: center;
-    border: 1px dashed #ded9ca;
+    border: 1px dashed var(--color-border);
     border-radius: 16px;
-    background: #fdfcf9;
+    background: var(--color-bg);
     padding: 32px 20px;
 }
 
@@ -425,7 +425,7 @@
     margin-top: 4px;
     border: 0;
     background: transparent;
-    color: #826200;
+    color: var(--color-primary-text-strong);
     font: inherit;
     font-size: 14px;
     font-weight: 700;
@@ -441,7 +441,7 @@
 .skeletonCard {
     min-height: 290px;
     border-radius: 16px;
-    background: linear-gradient(100deg, #f1efe9 20%, #faf9f6 45%, #f1efe9 70%);
+    background: linear-gradient(100deg, var(--color-border-subtle) 20%, var(--color-bg) 45%, var(--color-border-subtle) 70%);
     background-size: 200% 100%;
     animation: shimmer 1.5s infinite linear;
 }

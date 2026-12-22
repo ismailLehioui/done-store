@@ -1,14 +1,14 @@
 .shell {
   display: flex;
   min-height: 100vh;
-  background: #f8f7f4;
+  background: var(--color-bg);
 }
 
 .sidebar {
   flex: 0 0 280px;
   padding: 20px 16px;
-  border-right: 1px solid #ece8de;
-  background: #fff;
+  border-right: 1px solid var(--color-border-soft);
+  background: var(--color-surface);
 }
 
 .main {
@@ -18,8 +18,8 @@
 
 .header {
   height: 72px;
-  border-bottom: 1px solid #ece8de;
-  background: #fff;
+  border-bottom: 1px solid var(--color-border-soft);
+  background: var(--color-surface);
 }
 
 .content {
@@ -28,8 +28,8 @@
 
 .block,
 .line {
-  border-radius: 10px;
-  background: linear-gradient(90deg, #efede6 25%, #f7f5f0 50%, #efede6 75%);
+  border-radius: var(--radius-md);
+  background: linear-gradient(90deg, var(--color-border-subtle) 25%, var(--color-footer-bg) 50%, var(--color-border-subtle) 75%);
   background-size: 200% 100%;
   animation: shimmer 1.2s ease-in-out infinite;
 }
@@ -60,12 +60,12 @@
 
 .card {
   height: 96px;
-  border-radius: 14px;
+  border-radius: var(--radius-lg);
 }
 
 .panel {
   height: 320px;
-  border-radius: 14px;
+  border-radius: var(--radius-lg);
 }
 
 @keyframes shimmer {

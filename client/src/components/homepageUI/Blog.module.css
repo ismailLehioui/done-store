@@ -1,6 +1,6 @@
 .section {
     padding: 64px 0;
-    background: #f8f7f4;
+    background: var(--color-bg);
 }
 
 .container {
@@ -23,7 +23,7 @@
 .eyebrow {
     display: inline-block;
     margin-bottom: 9px;
-    color: #a67e00;
+    color: var(--color-primary-text);
     font-size: 12px;
     font-weight: 700;
     letter-spacing: 0.15em;
@@ -32,7 +32,7 @@
 
 .title {
     margin: 0;
-    color: #161616;
+    color: var(--color-text);
     font-size: clamp(28px, 3vw, 38px);
     font-weight: 800;
     line-height: 1.15;
@@ -40,7 +40,7 @@
 
 .description {
     margin: 11px 0 0;
-    color: #6b6b6b;
+    color: var(--color-text-muted);
     font-size: 16px;
     line-height: 1.6;
 }
@@ -50,7 +50,7 @@
     display: inline-flex;
     align-items: center;
     gap: 9px;
-    color: #806100;
+    color: var(--color-primary-text-strong);
     font-size: 14px;
     font-weight: 700;
     white-space: nowrap;
@@ -65,7 +65,7 @@
 .allArticlesLink:hover,
 .readMore:hover {
     gap: 13px;
-    color: #111;
+    color: var(--color-text-strong);
 }
 
 .articleGrid {
@@ -90,14 +90,14 @@
     min-width: 0;
     flex-direction: column;
     overflow: hidden;
-    border: 1px solid #e7e3d9;
-    border-radius: 14px;
-    background: #fff;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    background: var(--color-surface);
     transition: border-color 180ms ease;
 }
 
 .articleCard:hover {
-    border-color: #d7bd56;
+    border-color: var(--color-primary-border);
 }
 
 .imageLink {
@@ -105,7 +105,7 @@
     display: block;
     aspect-ratio: 16 / 10;
     overflow: hidden;
-    background: linear-gradient(135deg, #242424, #111);
+    background: linear-gradient(135deg, var(--color-text), var(--color-text-strong));
 }
 
 .articleImage {
@@ -122,10 +122,10 @@
     top: 14px;
     left: 14px;
     border: 1px solid rgba(255, 255, 255, 0.3);
-    border-radius: 999px;
+    border-radius: var(--radius-pill);
     background: rgba(17, 17, 17, 0.78);
     padding: 6px 11px;
-    color: #ffda4c;
+    color: var(--color-primary-hover);
     font-size: 11px;
     font-weight: 700;
     letter-spacing: 0.04em;
@@ -137,7 +137,7 @@
     inset: 0;
     display: grid;
     place-items: center;
-    color: #ffcf25;
+    color: var(--color-primary);
     font-size: 22px;
     font-weight: 800;
     letter-spacing: 0.12em;
@@ -154,7 +154,7 @@
     display: flex;
     flex-wrap: wrap;
     gap: 8px 16px;
-    color: #777;
+    color: var(--color-text-subtle);
     font-size: 12px;
 }
 
@@ -165,12 +165,12 @@
 }
 
 .articleMeta :global(.anticon) {
-    color: #a67e00;
+    color: var(--color-primary-text);
 }
 
 .articleTitle {
     margin: 14px 0 9px;
-    color: #171717;
+    color: var(--color-text);
     font-size: 20px;
     font-weight: 700;
     line-height: 1.35;
@@ -182,14 +182,14 @@
 }
 
 .articleTitle a:hover {
-    color: #9b7600;
+    color: var(--color-primary-text);
 }
 
 .articleExcerpt {
     display: -webkit-box;
     overflow: hidden;
     margin: 0 0 18px;
-    color: #686868;
+    color: var(--color-text-muted);
     font-size: 14px;
     line-height: 1.7;
     -webkit-box-orient: vertical;
@@ -206,20 +206,20 @@
     max-width: 700px;
     margin: 0 auto;
     border-radius: 12px;
-    background: #fafafa;
+    background: var(--color-surface);
     padding: 24px;
 }
 
 .skeletonCard {
     overflow: hidden;
-    border: 1px solid #eee;
-    border-radius: 14px;
-    background: #fff;
+    border: 1px solid var(--color-divider);
+    border-radius: var(--radius-lg);
+    background: var(--color-surface);
 }
 
 .skeletonImage {
     aspect-ratio: 16 / 10;
-    background: linear-gradient(90deg, #eee 25%, #f6f6f6 50%, #eee 75%);
+    background: linear-gradient(90deg, var(--color-divider) 25%, var(--color-bg) 50%, var(--color-divider) 75%);
     background-size: 200% 100%;
     animation: shimmer 1.4s infinite linear;
 }
@@ -235,8 +235,8 @@
 .skeletonParagraph {
     display: block;
     height: 14px;
-    border-radius: 8px;
-    background: linear-gradient(90deg, #eee 25%, #f6f6f6 50%, #eee 75%);
+    border-radius: var(--radius-sm);
+    background: linear-gradient(90deg, var(--color-divider) 25%, var(--color-bg) 50%, var(--color-divider) 75%);
     background-size: 200% 100%;
     animation: shimmer 1.4s infinite linear;
 }

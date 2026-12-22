@@ -8,22 +8,23 @@ import { ConfigProvider, Layout, ThemeConfig } from "antd";
 import DashboardSkeleton from "@/components/UI/DashboardSkeleton";
 import { useRouter } from "next/navigation";
 import React, { useEffect, useState } from "react";
+import { colors, radius } from "@/styles/theme";
 
 /** Same palette as the storefront: black primary actions, warm greys, gold accents. */
 const dashboardTheme: ThemeConfig = {
   token: {
-    colorPrimary: "#171717",
-    colorLink: "#947000",
-    colorLinkHover: "#d4a200",
-    borderRadius: 10,
-    colorBorder: "#e4e0d7",
-    colorBorderSecondary: "#efede6",
-    colorBgLayout: "#f8f7f4",
+    colorPrimary: colors.text,
+    colorLink: colors.primaryText,
+    colorLinkHover: colors.primaryTextHover,
+    borderRadius: radius.md,
+    colorBorder: colors.border,
+    colorBorderSecondary: colors.borderSubtle,
+    colorBgLayout: colors.bg,
   },
   components: {
     Button: { primaryShadow: "none", fontWeight: 600 },
-    Table: { headerBg: "#faf9f6", headerColor: "#6b685f", rowHoverBg: "#fffbeb" },
-    Card: { borderRadiusLG: 14 },
+    Table: { headerBg: colors.tableHeaderBg, headerColor: colors.textMuted, rowHoverBg: colors.primarySofter },
+    Card: { borderRadiusLG: radius.lg },
     Tag: { borderRadiusSM: 999 },
   },
 };

@@ -1,8 +1,8 @@
 /* Product page: two clean columns, thin type, no boxes. */
 .page {
-    background: #fff;
+    background: var(--color-surface);
     padding: 26px 0 40px;
-    color: #171717;
+    color: var(--color-text);
 }
 
 .container {
@@ -16,22 +16,22 @@
     align-items: center;
     gap: 8px;
     margin-bottom: 22px;
-    color: #8a8780;
+    color: var(--color-text-subtle);
     font-size: 13px;
 }
 
 .breadcrumb a {
-    color: #8a8780;
+    color: var(--color-text-subtle);
 }
 
 .breadcrumb a:hover {
-    color: #171717;
+    color: var(--color-text);
 }
 
 .breadcrumbCurrent {
     overflow: hidden;
     max-width: 320px;
-    color: #171717;
+    color: var(--color-text);
     text-overflow: ellipsis;
     white-space: nowrap;
 }
@@ -55,8 +55,8 @@
     overflow: hidden;
     aspect-ratio: 1 / 1;
     border-radius: 16px;
-    background: #fff;
-    border: 1px solid #f0efeb;
+    background: var(--color-surface);
+    border: 1px solid var(--color-bg-alt);
 }
 
 .mainImageContent {
@@ -69,8 +69,8 @@
     width: 100%;
     height: 100%;
     place-items: center;
-    background: #f6f6f4;
-    color: #c4c1b9;
+    background: var(--color-bg);
+    color: var(--color-border-neutral);
     font-size: 54px;
 }
 
@@ -78,12 +78,12 @@
     position: absolute;
     top: 14px;
     left: 14px;
-    border-radius: 999px;
-    background: #fff;
+    border-radius: var(--radius-pill);
+    background: var(--color-surface);
     padding: 5px 12px;
-    color: #d6332a;
+    color: var(--color-error);
     font-size: 14px;
-    box-shadow: 0 1px 6px rgb(0 0 0 / 10%);
+    box-shadow: var(--shadow-sm);
 }
 
 .thumbnails {
@@ -98,20 +98,20 @@
     overflow: hidden;
     width: 72px;
     height: 72px;
-    border: 1px solid #ecebe6;
-    border-radius: 10px;
-    background: #fff;
+    border: 1px solid var(--color-border-subtle);
+    border-radius: var(--radius-md);
+    background: var(--color-surface);
     padding: 0;
     cursor: pointer;
     transition: border-color 150ms ease;
 }
 
 .thumbnail:hover {
-    border-color: #c9c6bd;
+    border-color: var(--color-border-neutral);
 }
 
 .thumbnailSelected {
-    border-color: #171717;
+    border-color: var(--color-text);
 }
 
 .thumbnailImage {
@@ -127,13 +127,13 @@
 
 .eyebrow {
     margin: 0 0 8px;
-    color: #8a8780;
+    color: var(--color-text-subtle);
     font-size: 14px;
 }
 
 .productName {
     margin: 0 0 16px;
-    color: #171717;
+    color: var(--color-text);
     font-family: inherit;
     font-size: clamp(26px, 3vw, 34px);
     font-weight: 400;
@@ -154,13 +154,13 @@
 }
 
 .oldPrice {
-    color: #8a8780;
+    color: var(--color-text-subtle);
     font-size: 17px;
 }
 
 .promoEnds {
     margin: 6px 0 0;
-    color: #d6332a;
+    color: var(--color-error);
     font-size: 14px;
 }
 
@@ -180,11 +180,11 @@
 }
 
 .inStock {
-    color: #2f7d4b;
+    color: var(--color-success);
 }
 
 .outOfStock {
-    color: #8a8780;
+    color: var(--color-text-subtle);
 }
 
 /* ---- actions ---- */
@@ -201,9 +201,9 @@
     gap: 9px;
     min-height: 50px;
     border: 0;
-    border-radius: 999px;
-    background: #171717;
-    color: #fff;
+    border-radius: var(--radius-pill);
+    background: var(--color-text);
+    color: var(--color-on-dark);
     font-family: inherit;
     font-size: 15px;
     font-weight: 500;
@@ -212,13 +212,13 @@
 }
 
 .addToCart:hover:not(:disabled) {
-    background: #ffc400;
-    color: #171717;
+    background: var(--color-primary);
+    color: var(--color-text);
 }
 
 .addToCart:disabled {
-    background: #ecebe6;
-    color: #8a8780;
+    background: var(--color-border-subtle);
+    color: var(--color-text-subtle);
     cursor: not-allowed;
 }
 
@@ -228,21 +228,21 @@
     height: 50px;
     flex: 0 0 50px;
     place-items: center;
-    border: 1px solid #e2dfd6;
+    border: 1px solid var(--color-border);
     border-radius: 50%;
-    background: #fff;
-    color: #171717;
+    background: var(--color-surface);
+    color: var(--color-text);
     font-size: 19px;
     cursor: pointer;
     transition: border-color 160ms ease;
 }
 
 .favorite:hover {
-    border-color: #171717;
+    border-color: var(--color-text);
 }
 
 .favoriteActive {
-    color: #d6332a;
+    color: var(--color-error);
 }
 
 .orderButton {
@@ -253,10 +253,10 @@
     width: 100%;
     min-height: 50px;
     margin-top: 10px;
-    border: 1px solid #e2dfd6;
-    border-radius: 999px;
-    background: #fff;
-    color: #171717;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-pill);
+    background: var(--color-surface);
+    color: var(--color-text);
     font-size: 15px;
     font-family: inherit;
     font-weight: 600;
@@ -265,21 +265,21 @@
 }
 
 .orderButton:hover {
-    border-color: #171717;
-    color: #171717;
+    border-color: var(--color-text);
+    color: var(--color-text);
 }
 
 /* ---- upsell ---- */
 .upgrade {
     margin-top: 22px;
-    border: 1px solid #ecebe6;
+    border: 1px solid var(--color-border-subtle);
     border-radius: 16px;
     padding: 14px 14px 6px;
 }
 
 .upgradeTitle {
     margin: 0 0 6px;
-    color: #8a8780;
+    color: var(--color-text-subtle);
     font-size: 13px;
 }
 
@@ -287,9 +287,9 @@
     display: flex;
     align-items: center;
     gap: 12px;
-    border-top: 1px solid #f3f2ee;
+    border-top: 1px solid var(--color-bg-alt);
     padding: 10px 0;
-    color: #171717;
+    color: var(--color-text);
 }
 
 .upgradeItem:first-of-type {
@@ -297,7 +297,7 @@
 }
 
 .upgradeItem:hover {
-    color: #171717;
+    color: var(--color-text);
 }
 
 .upgradeImage {
@@ -308,10 +308,10 @@
     height: 56px;
     flex: 0 0 56px;
     place-items: center;
-    border: 1px solid #f0efeb;
-    border-radius: 10px;
-    background: #fff;
-    color: #c4c1b9;
+    border: 1px solid var(--color-bg-alt);
+    border-radius: var(--radius-md);
+    background: var(--color-surface);
+    color: var(--color-border-neutral);
     font-size: 22px;
 }
 
@@ -348,26 +348,26 @@
 }
 
 .upgradePrice em {
-    color: #8a8780;
+    color: var(--color-text-subtle);
     font-size: 13px;
     font-style: normal;
 }
 
 .upgradeArrow {
-    color: #a19e96;
+    color: var(--color-text-subtle);
     font-size: 12px;
 }
 
 /* ---- description & specs ---- */
 .section {
     margin-top: 28px;
-    border-top: 1px solid #efeee9;
+    border-top: 1px solid var(--color-border-subtle);
     padding-top: 22px;
 }
 
 .section h2 {
     margin: 0 0 12px;
-    color: #171717;
+    color: var(--color-text);
     font-family: inherit;
     font-size: 16px;
     font-weight: 500;
@@ -375,7 +375,7 @@
 
 .description {
     margin: 0;
-    color: #4a4740;
+    color: var(--color-text-secondary);
     font-size: 15px;
     line-height: 1.7;
     white-space: pre-line;
@@ -389,19 +389,19 @@
     display: grid;
     grid-template-columns: 140px minmax(0, 1fr);
     gap: 12px;
-    border-bottom: 1px solid #f3f2ee;
+    border-bottom: 1px solid var(--color-bg-alt);
     padding: 10px 0;
     font-size: 14px;
 }
 
 .specifications dt {
-    color: #8a8780;
+    color: var(--color-text-subtle);
     font-weight: 400;
 }
 
 .specifications dd {
     margin: 0;
-    color: #171717;
+    color: var(--color-text);
 }
 
 /* ---- loading / states ---- */
@@ -413,8 +413,8 @@
 
 .loadingImage,
 .loadingInfo span {
-    border-radius: 14px;
-    background: linear-gradient(90deg, #f3f2ee 25%, #faf9f6 50%, #f3f2ee 75%);
+    border-radius: var(--radius-lg);
+    background: linear-gradient(90deg, var(--color-bg-alt) 25%, var(--color-bg) 50%, var(--color-bg-alt) 75%);
     background-size: 200% 100%;
     animation: shimmer 1.3s infinite;
 }
@@ -444,7 +444,7 @@
 
 .loadingInfo span:nth-child(4) {
     height: 50px;
-    border-radius: 999px;
+    border-radius: var(--radius-pill);
 }
 
 @keyframes shimmer {
@@ -463,7 +463,7 @@
     display: inline-block;
     margin-top: 12px;
     border-bottom: 1px solid currentColor;
-    color: #171717;
+    color: var(--color-text);
 }
 
 /* ---- responsive ---- */

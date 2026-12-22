@@ -6,6 +6,7 @@ Commencez par l'architecture, puis ouvrez la fiche de la fonctionnalité qui vou
 | Document | Contenu |
 |---|---|
 | [Architecture](architecture.md) | vue d'ensemble, chemin d'une requête, authentification, conventions |
+| [Design](design.md) | tokens CSS : couleurs, rayons, ombres |
 | [Modèle de données](modele-de-donnees.md) | tables, relations, statuts, règles stockées en base |
 | [Référence de l'API](api.md) | toutes les routes, le rôle requis et ce qu'elles font |
 | [Fonctionnalités](fonctionnalites/) | une fiche par fonctionnalité (parcours, pages, API, règles, tests) |

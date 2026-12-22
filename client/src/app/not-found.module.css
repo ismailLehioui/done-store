@@ -5,9 +5,9 @@
     align-items: center;
     justify-content: center;
     gap: 28px;
-    background: #f7f7f5;
+    background: var(--color-bg);
     padding: 32px 16px;
-    color: #171717;
+    color: var(--color-text);
 }
 
 .logo img {
@@ -17,16 +17,16 @@
 
 .card {
     width: min(560px, 100%);
-    border: 1px solid #ecebe6;
-    border-radius: 18px;
-    background: #fff;
+    border: 1px solid var(--color-border-subtle);
+    border-radius: var(--radius-xl);
+    background: var(--color-surface);
     padding: 40px 32px 28px;
     text-align: center;
 }
 
 .code {
     margin: 0;
-    color: #ffc400;
+    color: var(--color-primary);
     font-size: clamp(64px, 14vw, 96px);
     font-weight: 500;
     letter-spacing: -0.04em;
@@ -35,7 +35,7 @@
 
 .eyebrow {
     margin: 14px 0 6px;
-    color: #8a8780;
+    color: var(--color-text-subtle);
     font-size: 12px;
     letter-spacing: 0.12em;
     text-transform: uppercase;
@@ -51,7 +51,7 @@
 .lead {
     margin: 10px auto 0;
     max-width: 400px;
-    color: #6b6962;
+    color: var(--color-text-muted);
     font-size: 15px;
     line-height: 1.6;
 }
@@ -69,30 +69,30 @@
     display: inline-flex;
     align-items: center;
     gap: 8px;
-    border-radius: 999px;
+    border-radius: var(--radius-pill);
     padding: 11px 22px;
     font-size: 15px;
     transition: background 150ms ease, color 150ms ease, border-color 150ms ease;
 }
 
 .primary {
-    background: #ffc400;
-    color: #171717;
+    background: var(--color-primary);
+    color: var(--color-text);
 }
 
 .primary:hover {
-    background: #171717;
-    color: #fff;
+    background: var(--color-text);
+    color: var(--color-on-dark);
 }
 
 .secondary {
-    border: 1px solid #e2dfd6;
-    color: #171717;
+    border: 1px solid var(--color-border);
+    color: var(--color-text);
 }
 
 .secondary:hover {
-    border-color: #171717;
-    color: #171717;
+    border-color: var(--color-text);
+    color: var(--color-text);
 }
 
 .links {
@@ -101,7 +101,7 @@
     justify-content: center;
     gap: 8px 20px;
     margin-top: 28px;
-    border-top: 1px solid #f0efeb;
+    border-top: 1px solid var(--color-bg-alt);
     padding-top: 18px;
 }
 
@@ -109,12 +109,12 @@
     display: inline-flex;
     align-items: center;
     gap: 6px;
-    color: #6b6962;
+    color: var(--color-text-muted);
     font-size: 14px;
 }
 
 .links a:hover {
-    color: #171717;
+    color: var(--color-text);
 }
 
 @media (max-width: 480px) {
